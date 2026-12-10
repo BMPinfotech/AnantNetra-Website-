@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { JetBrains_Mono } from "next/font/google";
 import QuantiqenHero from "./QuantiqenHero";
 import ProblemAndSDI from "./ProblemAndSDI";
 import CapabilitiesAndWho from "./CapabilitiesAndWho";
 import PricingSection from "./PricingSection";
 import FaqSectionQ from "./FaqSectionQ";
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-jetbrains-mono",
-});
 
 const SignalIntakeEngine = dynamic(() => import("./SignalIntakeEngine"), {
   loading: () => <div className="min-h-[18rem]" />,
@@ -30,9 +23,6 @@ const Integrations = dynamic(() => import("./Integrations"), {
 });
 const QuantiqenFooter = dynamic(() => import("./QuantiqenFooter"), {
   loading: () => <div className="min-h-[12rem]" />,
-});
-const Footer = dynamic(() => import("../components/Footer"), {
-  loading: () => <div className="min-h-[6rem]" />,
 });
 
 export const metadata: Metadata = {
@@ -72,7 +62,7 @@ export const metadata: Metadata = {
 
 export default function QuantiqenPage() {
   return (
-    <div className={`pt-14 ${jetbrainsMono.variable} bg-[#030712]`}>
+    <div className="pt-14 bg-[#171426]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -95,16 +85,16 @@ export default function QuantiqenPage() {
       <QuantiqenHero />
       <ProblemAndSDI />
       <CoreLayer />
-      <CapabilitiesAndWho />
+      {/* <CapabilitiesAndWho /> */}
       <PricingSection />
       <FaqSectionQ />
       {/* Existing sections (preserved) */}
-      <SignalIntakeEngine />
+      {/* <SignalIntakeEngine /> */}
       <BuiltDifferent />
       <IndiaMoat />
       <Integrations />
       <QuantiqenFooter />
-      <Footer />
+      {/* <Footer /> */}
     </div>
   );
 }

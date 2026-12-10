@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
+import { EASE_OUT_EXPO, VIEWPORT_BIDIRECTIONAL } from "@/components/motion/MotionPrimitives";
 import { 
   Calendar, 
   Clock, 
@@ -46,6 +47,13 @@ interface Highlight {
   icon?: string;
 }
 
+interface EventRegistrationPayload {
+  fee: string;
+  title: string;
+  banner: string;
+  description: string;
+}
+
 interface EventCardProps {
   title: string;
   description: string;
@@ -63,7 +71,7 @@ interface EventCardProps {
   termsAndConditions?: string[];
   footerMessage?: string;
   contactEmail?: string;
-  onRegister?: (event: any) => void;
+  onRegister?: (event: EventRegistrationPayload) => void;
 }
 
 export default function EventCard({
@@ -86,11 +94,12 @@ export default function EventCard({
   onRegister,
 }: EventCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
+    <m.div
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      viewport={{ once: true }}
+      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+      viewport={VIEWPORT_BIDIRECTIONAL}
+      whileHover={isFeatured ? undefined : { y: -4 }}
       className={`group bg-white dark:bg-zinc-900 rounded-3xl overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-lg hover:shadow-xl transition-all duration-300 ${
         isFeatured ? "w-full" : "h-full flex flex-col justify-between"
       }`}
@@ -381,6 +390,6 @@ export default function EventCard({
           </div>
         </div>
       )}
-    </motion.div>
+    </m.div>
   );
 }

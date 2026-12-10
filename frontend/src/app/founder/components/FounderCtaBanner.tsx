@@ -1,41 +1,66 @@
+"use client";
+
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 import { ButtonLink } from "@/components/brand/ButtonLink";
-import { Card } from "@/components/brand/Card";
 import { Section } from "@/components/brand/Section";
+import { MotionPulseDot, MotionReveal } from "@/components/motion/MotionPrimitives";
 
 import { founderProfile } from "../founder.data";
 
 export function FounderCtaBanner() {
   const { bottom } = founderProfile.ctas;
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <Section className="pb-20 md:pb-28">
-      <Card className="relative overflow-hidden border-white/10 bg-brand-surface/50 px-6 py-10 text-center md:px-12 md:py-14">
-        <div className="brand-glow pointer-events-none absolute inset-0 opacity-60" />
-        <div className="brand-grid-pattern pointer-events-none absolute inset-0 opacity-20" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/50 to-transparent" />
+    <Section className="relative overflow-hidden py-14 md:py-24">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(244,123,53,0.12)_0%,rgba(155,139,191,0.06)_45%,transparent_72%)]"
+      />
 
-        <div className="relative mx-auto max-w-3xl">
-          <p className="brand-eyebrow text-brand-accent">Security Architecture</p>
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
-            {bottom.heading}
-          </h2>
-          <p className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-brand-muted md:text-lg">
-            {bottom.description}
-          </p>
+      <MotionReveal className="relative z-10 mx-auto max-w-3xl text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-brand-accent/35 bg-brand-accent/10 px-3.5 py-1.5 text-brand-accent">
+          <MotionPulseDot className="h-1.5 w-1.5 rounded-full bg-brand-accent" />
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">
+            Security Architecture
+          </span>
+        </div>
 
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <ButtonLink href={bottom.primary.href}>
+        <h2 className="mt-5 font-heading text-3xl font-semibold tracking-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+          {bottom.heading}
+        </h2>
+
+        <p className="mx-auto mt-4 max-w-prose text-base leading-relaxed text-brand-muted md:text-lg">
+          {bottom.description}
+        </p>
+
+        <div className="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row">
+          <m.div
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+          >
+            <ButtonLink href={bottom.primary.href} className="w-full rounded-full sm:w-auto">
               {bottom.primary.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href={bottom.secondary.href} variant="secondary">
+          </m.div>
+
+          <m.div
+            whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+          >
+            <ButtonLink
+              href={bottom.secondary.href}
+              variant="secondary"
+              className="w-full rounded-full sm:w-auto"
+            >
               {bottom.secondary.label}
             </ButtonLink>
-          </div>
+          </m.div>
         </div>
-      </Card>
+      </MotionReveal>
     </Section>
   );
 }

@@ -1,99 +1,67 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { ArrowRight, Shield } from "lucide-react";
+import { motion } from "framer-motion";
+import { useContactModal } from "@/app/components/ContactModal";
 
 export default function QuantiqenFooter() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const bannerRef = useRef<HTMLDivElement>(null);
-  const copyrightRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let ctx: gsap.Context | null = null;
-
-    const initGsap = async () => {
-      const gsap = (await import("gsap")).default;
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 85%",
-            end: "top 40%",
-            toggleActions: "play none none reverse",
-          },
-        });
-
-        tl.fromTo(
-          bannerRef.current,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
-        ).fromTo(
-          copyrightRef.current,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" },
-          "-=0.2",
-        );
-      }, sectionRef);
-    };
-
-    initGsap();
-
-    return () => ctx?.revert();
-  }, []);
-
+  const { openContactModal } = useContactModal();
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full py-16 md:py-24 overflow-hidden content-visibility-auto"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.05)_0%,transparent_70%)]" />
+    <section className="relative w-full pt-10 pb-16 md:pt-14 md:pb-24 overflow-hidden bg-[#171426] content-visibility-auto">
+      {/* Unbroken Grid Matching Rest of Page */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(155,139,191,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(155,139,191,0.035)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Glass CTA Banner */}
-        <div
-          ref={bannerRef}
-          className="relative rounded-2xl border border-slate-200 dark:border-white/10 bg-linear-to-br from-white/80 to-white/40 dark:from-white/5 dark:to-white/2 backdrop-blur-md p-8 md:p-12 lg:p-16 text-center shadow-xl"
+      {/* Centered Ambient Radial Glow (Matches Home PreFooterCTA) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(244,123,53,0.12)_0%,rgba(155,139,191,0.06)_45%,transparent_72%)]"
+      />
+
+      <div className="brand-container relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.08 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-3xl border-t border-white/10 pt-12 text-center"
         >
-          <div className="absolute inset-0 rounded-2xl bg-[radial-gradient(ellipse_at_top_right,rgba(0,240,255,0.06),transparent_60%)] pointer-events-none" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#f47b35]/35 bg-[#f47b35]/10 px-3.5 py-1.5 text-[#f47b35] mb-5">
+            <Shield className="w-4 h-4" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]">
+              Start With Decision Clarity
+            </span>
+          </div>
 
-          <Shield className="w-10 h-10 text-cyan-400 mx-auto mb-6" />
-
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-white max-w-2xl mx-auto leading-tight mb-4">
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-[#f5f3f8] leading-tight">
             Get the next decision,{" "}
-            <span className="text-cyan-400">not the next 400 alerts.</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f47b35] to-[#9b8bbf]">
+              not the next 400 alerts.
+            </span>
           </h2>
 
-          <p className="text-base md:text-lg text-slate-500 dark:text-slate-400 max-w-xl mx-auto mb-8">
-            Stop chasing noise. Start making decisions.
+          <p className="mt-4 text-base md:text-lg text-[#b7b0c5] max-w-xl mx-auto">
+            Stop chasing noise. Start making defensible security decisions.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button className="px-6 py-3 text-sm font-bold rounded-lg bg-cyan-500 text-white hover:bg-cyan-400 hover:shadow-[0_0_30px_-5px_rgba(0,240,255,0.5)] active:scale-95 transition-all duration-300 cursor-pointer">
-              REQUEST ACCESS
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <button
+              type="button"
+              onClick={() => openContactModal("sales")}
+              className="inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-full bg-[#f47b35] text-[#171426] hover:brightness-110 hover:shadow-[0_0_28px_-4px_rgba(244,123,53,0.6)] active:scale-95 transition-all duration-200"
+            >
+              <span>Request Access</span>
             </button>
 
-            <button className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-lg border border-slate-300 dark:border-white/20 text-slate-700 dark:text-slate-300 hover:border-cyan-400/40 hover:text-cyan-400 transition-all duration-300 cursor-pointer">
-              Talk to the team
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+            <button
+              type="button"
+              onClick={() => openContactModal()}
+              className="group inline-flex cursor-pointer items-center gap-2 px-6 py-3 text-sm font-semibold rounded-full border border-white/15 bg-transparent text-[#f5f3f8] hover:border-[#f47b35]/60 hover:text-[#f47b35] transition-all duration-200"
+            >
+              <span>Talk to the team</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>
-        </div>
-
-        {/* Copyright */}
-        {/* <div
-          ref={copyrightRef}
-          className="mt-8 text-center"
-        >
-          <p
-            className="text-xs text-slate-400 dark:text-slate-600"
-            style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-          >
-            &copy; 2026 ANANTNETRA TECHNOLOGIES PVT LTD. All rights reserved.
-          </p>
-        </div> */}
+        </motion.div>
       </div>
     </section>
   );

@@ -2,7 +2,6 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Linkedin, Twitter, Mail, Github, Sparkles } from "lucide-react";
-import Footer from "@/app/components/Footer";
 import { useRouter } from "next/navigation";
 
 interface TeamMember {
@@ -106,7 +105,7 @@ export default function MeetTheTeam() {
   return null;
 
     return (
-        <main className="min-h-screen pt-24 pb-2 bg-white dark:bg-black">
+        <div className="min-h-screen pt-24 pb-2 bg-white dark:bg-black">
             {/* Hero Section */}
             <section className="relative py-20 overflow-hidden">
                 <div className="absolute inset-0 bg-slate-50 dark:bg-black bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]">
@@ -179,7 +178,6 @@ Our People            </span>
 
 
 
-            <Footer />
-        </main>
+        </div>
     );
 }

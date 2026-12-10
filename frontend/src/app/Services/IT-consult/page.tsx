@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
 
-import Footer from "@/app/components/Footer";
 import { buildMetadata } from "@/lib/metadata";
 
 import ITConsultancyPage from "./IT-consultancy";
@@ -22,14 +21,9 @@ export const metadata: Metadata = buildMetadata({
 
 function Page() {
   return (
-    <>
-    <div className='mt-12'>
-
+    <div className='pt-12'>
      <ITConsultancyPage/>
-
     </div>
-    <Footer />
-    </>
   )
 }
 

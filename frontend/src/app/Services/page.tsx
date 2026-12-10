@@ -4,8 +4,8 @@ import React from "react";
 import { Rocket } from "lucide-react";
 
 import { buildMetadata } from "@/lib/metadata";
-
-import Footer from "../components/Footer";
+import { ContactModalTrigger } from "@/app/components/ContactModal";
+import { MotionFloat, MotionReveal } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = buildMetadata({
   title: "Services | AnantNetra Technologies",
@@ -22,51 +22,44 @@ export const metadata: Metadata = buildMetadata({
 
 export default function Page() {
   return (
-    <>
-      <div className="mt-12 min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          Coming Soon  <span
-  className="
-    mr-2 inline-flex
-    bg-gradient-to-r from-[#fc0915] via-[#ee3984] to-[#7800da]
-    p-2 rounded-full
-    drop-shadow-[0_0_25px_rgba(238,57,132,0.5)]
-    hover:drop-shadow-[0_0_40px_rgba(238,57,132,0.7)]
-    transition-all duration-500
-  "
->
-  <Rocket className="size-8 text-white" /> </span>
+    <div className="bg-brand-ink text-brand-text pt-24 pb-12 min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+      <MotionReveal className="flex flex-col items-center">
+        <h1 className="font-heading text-4xl md:text-5xl font-bold mb-4 text-brand-text flex items-center justify-center gap-3 flex-wrap">
+          <span>Coming Soon</span>
+          <MotionFloat distance={4} duration={3}>
+            <span className="inline-flex rounded-full border border-brand-accent/35 bg-brand-accent/15 p-2.5 text-brand-accent shadow-[0_0_24px_-6px_rgba(244,123,53,0.4)]">
+              <Rocket className="size-7" aria-hidden="true" />
+            </span>
+          </MotionFloat>
         </h1>
 
-        <p className="text-muted-foreground max-w-xl mb-6">
-          We’re working hard to bring you something amazing.  
+        <p className="brand-prose max-w-xl mb-6">
+          We’re working hard to bring you something amazing.
           This service will be available very soon.
         </p>
 
-        <div className="text-sm text-muted-foreground mb-8">
+        <div className="text-sm text-brand-muted mb-8">
           Stay tuned for updates.
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
-          <Link href="/quantiqen" className="text-brand-accent hover:text-brand-accent/80 underline-offset-4 hover:underline">
+          <Link href="/quantiqen" className="text-brand-accent hover:text-brand-text underline-offset-4 hover:underline transition-colors">
             QUANTIQEN
           </Link>
-          <span className="text-muted-foreground">•</span>
-          <Link href="/netrasecure-ai" className="text-brand-accent hover:text-brand-accent/80 underline-offset-4 hover:underline">
+          <span className="text-brand-muted">•</span>
+          <Link href="/netrasecure-ai" className="text-brand-accent hover:text-brand-text underline-offset-4 hover:underline transition-colors">
             NetraSecure AI
           </Link>
-          <span className="text-muted-foreground">•</span>
-          <Link href="/about-us" className="text-brand-accent hover:text-brand-accent/80 underline-offset-4 hover:underline">
+          <span className="text-brand-muted">•</span>
+          <Link href="/about-us" className="text-brand-accent hover:text-brand-text underline-offset-4 hover:underline transition-colors">
             About Us
           </Link>
-          <span className="text-muted-foreground">•</span>
-          <Link href="/contact" className="text-brand-accent hover:text-brand-accent/80 underline-offset-4 hover:underline">
+          <span className="text-brand-muted">•</span>
+          <ContactModalTrigger className="text-brand-accent hover:text-brand-text underline-offset-4 hover:underline transition-colors">
             Contact
-          </Link>
+          </ContactModalTrigger>
         </div>
-      </div>
-
-      <Footer />
-    </>
+      </MotionReveal>
+    </div>
   );
 }

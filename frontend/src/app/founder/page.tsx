@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { buildMetadata } from "@/lib/metadata";
 
-import Footer from "../components/Footer";
 import { FounderCoreFocus } from "./components/FounderCoreFocus";
 import { FounderCtaBanner } from "./components/FounderCtaBanner";
 import { FounderHero } from "./components/FounderHero";
@@ -32,7 +31,6 @@ export default function FounderPage() {
       <FounderCoreFocus />
       <FounderPrinciples />
       <FounderCtaBanner />
-      <Footer />
     </div>
   );
 }

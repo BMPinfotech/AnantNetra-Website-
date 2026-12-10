@@ -181,8 +181,8 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
         }
     };
 
-    const inputClass = "w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition-all dark:bg-zinc-800 dark:border-zinc-700 dark:focus:ring-indigo-500/20 dark:text-white";
-    const errorInputClass = "w-full px-4 py-3 rounded-xl bg-slate-50 border border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none transition-all dark:bg-zinc-800 dark:border-red-500 dark:focus:ring-red-500/20 dark:text-white";
+    const inputClass = "w-full px-4 py-3 rounded-xl bg-brand-ink/70 border border-line-dark focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-brand-text placeholder:text-brand-muted/70";
+    const errorInputClass = "w-full px-4 py-3 rounded-xl bg-brand-ink/70 border border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20 outline-none transition-all text-brand-text placeholder:text-brand-muted/70";
 
     const getInputClass = (field: keyof FormData) => errors[field] ? errorInputClass : inputClass;
 
@@ -194,7 +194,7 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+                        className="fixed inset-0 z-50 bg-brand-ink/80 backdrop-blur-sm"
                         onClick={onClose}
                     />
                     <motion.div
@@ -203,16 +203,16 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                         exit={{ opacity: 0, scale: 0.95, y: 20 }}
                         className="fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 p-4"
                     >
-                        <div className="relative h-150 overflow-y-auto rounded-3xl bg-white dark:bg-zinc-900 shadow-2xl border border-slate-200 dark:border-zinc-800">
+                        <div className="relative h-150 overflow-y-auto rounded-3xl bg-brand-surface text-brand-text shadow-2xl border border-line-dark">
                             <button
                                 onClick={onClose}
-                                className="absolute right-4 top-4 z-10 p-2 rounded-full text-white duration-300 bg-black hover:bg-slate-100 hover:text-black dark:text-white dark:hover:bg-zinc-800 transition-colors"
+                                className="absolute right-4 top-4 z-10 p-2 rounded-full text-brand-text duration-300 bg-brand-ink/80 hover:bg-brand-accent hover:text-brand-ink border border-line-dark transition-colors"
                             >
                                 <X className="w-5 h-5 " />
                             </button>
 
-                            <div className="bg-linear-to-r from-indigo-600 to-purple-600 p-6 text-center">
-                                <div className="inline-flex bg-white p-2 rounded-2xl mb-3">
+                            <div className="bg-linear-to-r from-brand-surface via-secondary to-brand-surface border-b border-line-dark p-6 text-center">
+                                <div className="inline-flex bg-brand-ink p-2 rounded-2xl mb-3 border border-line-dark">
                                     <Image 
                                     src={selectedEvent.banner}
                                     width={500}
@@ -220,8 +220,8 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                     alt={selectedEvent.title}
                                     />
                                 </div>
-                                <p className="text-indigo-100 text-lg mt-1">{selectedEvent.title}</p>
-                                <p className="text-indigo-200 text-xs mt-2">{selectedEvent.description}</p>
+                                <p className="text-brand-text font-semibold text-lg mt-1">{selectedEvent.title}</p>
+                                <p className="text-brand-muted text-xs mt-2">{selectedEvent.description}</p>
                             </div>
 
                             <div className="p-6">
@@ -231,19 +231,19 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                         animate={{ opacity: 1, scale: 1 }}
                                         className="py-12 text-center"
                                     >
-                                        <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <div className="w-16 h-16 bg-brand-accent/15 text-brand-accent border border-brand-accent/30 rounded-full flex items-center justify-center mx-auto mb-4">
                                             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                             </svg>
                                         </div>
-                                        <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Registration Successful!</h4>
-                                        <p className="text-slate-600 dark:text-slate-400">We&apos;ll send you more details shortly.</p>
+                                        <h4 className="text-xl font-bold text-brand-text mb-2">Registration Successful!</h4>
+                                        <p className="text-brand-muted">We&apos;ll send you more details shortly.</p>
                                     </motion.div>
                                 ) : (
                                     <form onSubmit={handleSubmit} className="space-y-4">
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                                                <label className="block text-sm font-medium text-brand-text mb-1">Full Name</label>
                                                 <input
                                                     type="text"
                                                     value={formData.fullName}
@@ -251,10 +251,10 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                     className={getInputClass("fullName")}
                                                     placeholder="John Doe"
                                                 />
-                                                {errors.fullName && <p className="text-red-500 text-xs mt-1">{errors.fullName}</p>}
+                                                {errors.fullName && <p className="text-destructive text-xs mt-1">{errors.fullName}</p>}
                                             </div>
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+                                                <label className="block text-sm font-medium text-brand-text mb-1">Email Address</label>
                                                 <input
                                                     type="email"
                                                     value={formData.email}
@@ -262,13 +262,13 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                     className={getInputClass("email")}
                                                     placeholder="john@example.com"
                                                 />
-                                                {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+                                                {errors.email && <p className="text-destructive text-xs mt-1">{errors.email}</p>}
                                             </div>
                                         </div>
 
                                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                             <div>
-                                                <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company / Organization</label>
+                                                <label className="block text-sm font-medium text-brand-text mb-1">Company / Organization</label>
                                                 <input
                                                     type="text"
                                                     value={formData.company}
@@ -276,10 +276,10 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                     className={getInputClass("company")}
                                                     placeholder="Company / Organization"
                                                 />
-                                                {errors.company && <p className="text-red-500 text-xs mt-1">{errors.company}</p>}
+                                                {errors.company && <p className="text-destructive text-xs mt-1">{errors.company}</p>}
                                             </div>
                                             <div>
-                                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Contact Number</label>
+                                            <label className="block text-sm font-medium text-brand-text mb-1">Contact Number</label>
                                             <input
                                                 type="tel"
                                                 value={formData.contactNumber}
@@ -287,11 +287,11 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                 className={getInputClass("contactNumber")}
                                                 placeholder="+1 234 567 8900"
                                             />
-                                                {errors.contactNumber && <p className="text-red-500 text-xs mt-1">{errors.contactNumber}</p>}
+                                                {errors.contactNumber && <p className="text-destructive text-xs mt-1">{errors.contactNumber}</p>}
                                         </div> 
                                         </div>
                                         <div>
-                                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">LinkedIn Profile</label>
+                                            <label className="block text-sm font-medium text-brand-text mb-1">LinkedIn Profile</label>
                                             <input
                                             type="url"
                                             value={formData.linkedin}
@@ -299,18 +299,18 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                             className={getInputClass("linkedin")}
                                             placeholder="https://linkedin.com/in/..."
                                             />
-                                            {errors.linkedin && <p className="text-red-500 text-xs mt-1">{errors.linkedin}</p>}
+                                            {errors.linkedin && <p className="text-destructive text-xs mt-1">{errors.linkedin}</p>}
                                         </div>
                                         
 
                                         <div className="flex flex-col sm:flex-row items-start gap-4">
                                             <div className="w-full sm:w-auto shrink-0 ">
                                                  <QRCodeSVG value={upiUrl} size={150} bgColor="#ffffff" fgColor="#000000" />
-                                                <p className="text-xs text-left lg:text-center mt-1.5 text-slate-500 dark:text-slate-400 font-medium">Scan to Pay</p>
+                                                <p className="text-xs text-left lg:text-center mt-1.5 text-brand-muted font-medium">Scan to Pay</p>
                                             </div>
                                             <div className="space-y-2 w-full">
                                                 <div className="flex-1 w-full">
-                                                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Transaction ID</label>
+                                                    <label className="block text-sm font-medium text-brand-text mb-1">Transaction ID</label>
                                                     <input
                                                         type="text"
                                                         value={formData.transactionId}
@@ -318,7 +318,7 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                         className={getInputClass("transactionId")}
                                                         placeholder="TXN123456789"
                                                     />
-                                                    {errors.transactionId && <p className="text-red-500 text-xs mt-1">{errors.transactionId}</p>}
+                                                    {errors.transactionId && <p className="text-destructive text-xs mt-1">{errors.transactionId}</p>}
                                                     </div>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     {upiApps.map((app) => (
@@ -326,20 +326,20 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                                             key={app.name}
                                                             href={buildPaymentUrl(app.pkg)}
                                                             onClick={handlePayNow}
-                                                            className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 transition-colors hover:scale-[1.02] active:scale-[0.98]"
+                                                            className="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-line-dark bg-brand-ink/50 hover:border-brand-accent/40 transition-colors hover:scale-[1.02] active:scale-[0.98]"
                                                         >
-                                                            <span className="w-8 h-8 rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center shrink-0">
+                                                            <span className="w-8 h-8 rounded-full bg-brand-surface flex items-center justify-center shrink-0">
                                                                 {app.icon}
                                                             </span>
                                                             <span className="flex flex-col leading-tight text-left">
-                                                                <span className="text-xs font-semibold text-slate-900 dark:text-white">{app.name}</span>
-                                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">Pay ₹{selectedEvent.fee}</span>
+                                                                <span className="text-xs font-semibold text-brand-text">{app.name}</span>
+                                                                <span className="text-[11px] text-brand-muted">Pay ₹{selectedEvent.fee}</span>
                                                             </span>
                                                         </a>
                                                     ))}
                                                 </div>
                                                 {showUpiFallback && (
-                                                    <p className="text-xs text-center mt-1.5 text-amber-600 dark:text-amber-400 font-medium">
+                                                    <p className="text-xs text-center mt-1.5 text-brand-accent font-medium">
                                                     No UPI app detected. Open your UPI app and scan the QR code to complete the payment.
                                                     </p>
                                                 )}
@@ -347,35 +347,41 @@ export default function RegistrationModal({ isOpen, onClose, eventTitle, selecte
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Idea / Product Working On</label>
+                                            <label className="block text-sm font-medium text-brand-text mb-1">Idea / Product Working On</label>
                                             <textarea
                                                 value={formData.idea}
                                                 onChange={handleChange("idea")}
                                                 className={`${getInputClass("idea")} min-h-25 resize-y`}
                                                 placeholder="Tell us about your idea or the product you're currently building..."
                                             />
-                                            {errors.idea && <p className="text-red-500 text-xs mt-1">{errors.idea}</p>}
+                                            {errors.idea && <p className="text-destructive text-xs mt-1">{errors.idea}</p>}
                                         </div>
 
                                         {serverErrorMessage && (
                                             <motion.div
                                                 initial={{ opacity: 0, y: -8 }}
                                                 animate={{ opacity: 1, y: 0 }}
-                                                className="flex items-start gap-3 p-4 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm"
+                                                className="flex items-start gap-3 p-4 rounded-xl bg-destructive/10 border border-destructive/30 text-destructive text-sm"
                                                 role="alert"
                                             >
-                                                <AlertCircle className="w-5 h-5 mt-0.5 shrink-0 text-red-500" />
+                                                <AlertCircle className="w-5 h-5 mt-0.5 shrink-0 text-destructive" />
                                                 <span>{serverErrorMessage}</span>
                                             </motion.div>
                                         )}
                                         <button
                                             type="submit"
                                             disabled={status === "submitting"}
-                                            className="w-full py-4 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+                                            className="w-full py-4 px-6 rounded-xl bg-brand-accent hover:bg-brand-accent/90 text-brand-ink font-bold transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
                                         >
                                             {status === "submitting" ? (
                                                 <>
-                                                    <Loader2 className="w-5 h-5 animate-spin" />
+                                                    <motion.span
+                                                        animate={{ rotate: 360 }}
+                                                        transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                                                        className="inline-flex"
+                                                    >
+                                                        <Loader2 className="w-5 h-5" />
+                                                    </motion.span>
                                                     Processing...
                                                 </>
                                             ) : (

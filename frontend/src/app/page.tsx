@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-
-import { buildMetadata } from "@/lib/metadata";
 
 import HomePage from "@/app/components/HomePage";
+import PageContent from "./page-content";
+import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
   title: "AnantNetra Technologies — AI, Cybersecurity & Product Engineering",
@@ -21,16 +20,18 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-const PageContent = dynamic(() => import("./page-content"), {
-  loading: () => <div className="min-h-screen" />,
-});
-
 export default function Page() {
   return (
-    <main className="relative">
-      <HomePage />
-      <PageContent />
-    </main>
+    <div className="relative overflow-x-clip bg-brand-ink text-brand-text">
+      {/* Continuous ambient grid running seamlessly across the entire home page */}
+      <div
+        aria-hidden="true"
+        className="brand-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-[0.14]"
+      />
+      <div className="relative z-10">
+        <HomePage />
+        <PageContent />
+      </div>
+    </div>
   );
 }
-

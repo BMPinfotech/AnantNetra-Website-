@@ -1,168 +1,489 @@
 "use client";
 
-import Link from "next/link";
-import { Check } from "lucide-react";
+import { useState } from "react";
+import { useContactModal } from "@/app/components/ContactModal";
+import {
+  Check,
+  ArrowRight,
+  Sparkles,
+  Building2,
+  Zap,
+  SlidersHorizontal,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const plans = [
   {
-    name: "SECURITY API STARTER",
-    priceMain: "₹1,499/month",
-    priceAlt: "₹15,000/year",
-    highlighted: true,
-    badge: "Currently available",
+    name: "Signal",
+    billingPeriod: "yearly" as const,
+    price: "₹3,999/Year",
+    highlighted: false,
+    accent: "#f47b35",
+    icon: Zap,
+    // badge: "Currently available",
     includes: [
-      "Security API access",
-      "API integration",
-      "Basic API documentation",
-      "No dashboard access",
+      "API key access",
+      "Basic security surveillances",
+      "restricted security gateway",
+      "Basic protection logs",
+      "Firewall style request filtering",
     ],
     cta: "Request Access",
     ctaHref: "/contact",
     note: null as string | null,
   },
   {
-    name: "GROWTH",
-    priceMain: "Coming Soon",
-    priceAlt: null,
+    name: "Context",
+    billingPeriod: "yearly" as const,
+    price: "₹9,999/Year",
     highlighted: false,
-    badge: "Future option",
-    includes: ["Details to be announced"],
-    cta: "Coming Soon",
-    ctaHref: null as string | null,
-    note: "Future pricing option (features and limits not yet announced).",
+    accent: "#9b8bbf",
+    icon: SlidersHorizontal,
+    includes: [
+      "Understand what matters",
+      "Advanced risk scoring",
+      "Security priortitization",
+      "Advanced configured security rules",
+      "Advanced basic protection logs",
+      "Two Audit'S in 1 year",
+    ],
+    cta: "Request Access",
+    ctaHref: "/contact",
+    note: null as string | null,
   },
   {
-    name: "PROFESSIONAL",
-    priceMain: "Coming Soon",
-    priceAlt: null,
+    name: "Command",
+    billingPeriod: "monthly" as const,
+    price: "₹14,499/Month",
     highlighted: false,
-    badge: "Future option",
-    includes: ["Details to be announced"],
-    cta: "Coming Soon",
-    ctaHref: null as string | null,
-    note: "Future pricing option (features and limits not yet announced).",
+    accent: "#9b8bbf",
+    icon: Sparkles,
+    includes: [
+      "Priorities Security Actions",
+      "Limited dashboard Access(upto 20)",
+      "Limited API Request Per Month",
+      "Full API Access",
+      "Unique Login Credentials provided",
+      "Overview & security reports",
+    ],
+    cta: "Request Access",
+    ctaHref: "/contact",
+    note: null as string | null,
   },
   {
-    name: "FULL PLATFORM",
-    priceMain: "Contact Us",
-    priceAlt: null,
+    name: "Decision",
+    billingPeriod: "monthly" as const,
+    price: "₹69,499/Month",
     highlighted: false,
-    badge: "For qualified needs",
-    includes: ["Intended for organizations requiring full dashboard access"],
-    cta: "Contact Sales",
+    accent: "#9b8bbf",
+    icon: Building2,
+    includes: [
+      "Manage decisions across the organization",
+      "Around 1 lakh API Request",
+      "Advanced security dashboard with full access",
+      "24/7 Priority Security Teams Support",
+      "Detailed Security Report with Security Decision Recommendation",
+      "Centralized asset visibility",
+    ],
+    cta: "Request Access",
     ctaHref: "/contact",
     note: null as string | null,
   },
 ];
 
 const comparisonRows = [
-  { feature: "Plan Name", values: ["Security API Starter", "Growth", "Professional", "Full Platform"] },
-  { feature: "Pricing", values: ["₹1,499/mo · ₹15,000/yr", "Coming Soon", "Coming Soon", "Contact Us"] },
-  { feature: "API Access", values: ["Included", "To Be Announced", "To Be Announced", "To Be Announced"] },
-  { feature: "Dashboard Access", values: ["Not included", "To Be Announced", "To Be Announced", "Included (intended)"] },
-  { feature: "Availability", values: ["Available", "Coming Soon", "Coming Soon", "Contact Sales"] },
+  {
+    feature: "Pricing",
+    values: [
+      "₹3,999/Yearly",
+      "₹9,999/Yearly",
+      "₹14,499/monthly",
+      "₹69,499/monthly",
+    ],
+  },
+  {
+    feature: "Plan Overview",
+    values: [
+      "Receive security signals",
+      "Understand what matters",
+      "Priorities security actions",
+      "Manage decisions across the organization",
+    ],
+  },
+  {
+    feature: "API Access",
+    values: [
+      "Suitable API access starting",
+      "Contact us for details",
+      "Contact us for details",
+      "Contact us for details",
+    ],
+  },
 ];
 
+const SWIPE_THRESHOLD = 50;
+
 export default function PricingSection() {
-  return (
-    <section id="pricing" className="relative w-full py-16 md:py-24 overflow-hidden content-visibility-auto scroll-mt-24">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.03)_0%,transparent_70%)]" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-12 md:mb-16">
+  const [showComparison, setShowComparison] = useState(false);
+  const [mobileIdx, setMobileIdx] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const { openContactModal } = useContactModal();
+
+  const goToPlan = (index: number) => {
+    const next = (index + plans.length) % plans.length;
+    setDirection(next > mobileIdx ? 1 : -1);
+    setMobileIdx(next);
+  };
+
+  const renderPlanCard = (plan: (typeof plans)[number], idx: number) => {
+    const Icon = plan.icon;
+
+    return (
+      <motion.div
+        key={plan.name}
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.08 }}
+        transition={{ delay: idx * 0.07, duration: 0.4 }}
+        whileHover={{ y: -5 }}
+        className={`relative rounded-2xl border backdrop-blur-xl p-6 sm:p-7 flex flex-col overflow-hidden transition-all duration-300 ${
+          plan.highlighted
+            ? "bg-[#272238] border-[#f47b35]/70 shadow-[0_20px_50px_-12px_rgba(244,123,53,0.28)]"
+            : "bg-[#272238]/65 border-white/10 hover:border-[#9b8bbf]/40 hover:bg-[#272238]/85"
+        }`}
+      >
+        {/* Top Accent Strip */}
+        <div
+          className="absolute top-0 left-0 right-0 h-1"
+          style={{
+            background: plan.highlighted
+              ? "linear-gradient(90deg, #f47b35, #9b8bbf, #f47b35)"
+              : "rgba(155, 139, 191, 0.25)",
+          }}
+        />
+
+        {/* Badge & Icon Row */}
+        <div className="flex items-center justify-between gap-2 mb-5">
           <span
-            className="text-xs font-semibold text-cyan-400 tracking-[0.2em] mb-4 block"
-            style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
+            className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold tracking-[0.15em] uppercase px-2.5 py-1 rounded-full border ${
+              plan.highlighted
+                ? "bg-[#f47b35]/15 text-[#f47b35] border-[#f47b35]/40"
+                : "bg-[#171426]/70 text-[#9b8bbf] border-white/10"
+            }`}
           >
-            PRICING
+            {plan.highlighted && <Sparkles className="w-3 h-3" />}
+            {/* {plan.badge || "Plan"} */}
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-white max-w-3xl mx-auto leading-tight">
-            Choose how you want to <span className="text-cyan-400">get started</span>
-          </h2>
-          <p className="mt-4 text-slate-400 max-w-2xl mx-auto text-sm leading-relaxed">
-            No online payment is available yet. Access is provided via request or conversation with our team.
-          </p>
+
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center border shrink-0"
+            style={{
+              backgroundColor: `${plan.accent}18`,
+              borderColor: `${plan.accent}45`,
+              color: plan.accent,
+            }}
+          >
+            <Icon className="w-4 h-4" />
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch mb-16">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`rounded-xl border bg-white/5 backdrop-blur-sm p-6 md:p-8 flex flex-col ${
-                plan.highlighted
-                  ? "border-cyan-400/60 shadow-[0_0_30px_-10px_rgba(0,240,255,0.25)]"
-                  : "border-white/10"
-              }`}
-            >
-              <div className="mb-4">
-                <span className="text-[10px] font-semibold tracking-[0.15em] text-cyan-400 uppercase" style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}>
-                  {plan.badge}
-                </span>
-                <h3 className="text-lg font-bold text-white mt-2">{plan.name}</h3>
-              </div>
-              <div className="mb-4">
-                <div className="text-2xl font-bold text-white">{plan.priceMain}</div>
-                {plan.priceAlt && (
-                  <div className="text-sm text-slate-400 mt-1">{plan.priceAlt}</div>
-                )}
-              </div>
-              <ul className="space-y-2 mb-6 flex-1">
-                {plan.includes.map((item) => (
-                  <li key={item} className="flex gap-2 text-sm text-slate-300">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              {plan.note && (
-                <p className="text-xs text-slate-500 mb-4">{plan.note}</p>
-              )}
-              {plan.ctaHref ? (
-                <Link
-                  href={plan.ctaHref}
-                  className={`mt-auto inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                    plan.highlighted
-                      ? "bg-cyan-500 text-white hover:bg-cyan-400"
-                      : "border border-white/10 text-slate-200 hover:border-cyan-400/50 hover:text-cyan-400"
+        {/* Plan Name */}
+        <h3 className="text-base sm:text-lg font-bold text-[#f5f3f8] tracking-wide mb-3">
+          {plan.name}
+        </h3>
+
+        {/* Price Block */}
+        <div className="mb-6 pb-5 border-b border-white/10">
+          <div className="text-2xl sm:text-[1.7rem] font-bold text-[#f5f3f8]">
+            {plan.price}
+          </div>
+          <div className="mt-1 text-xs text-[#b7b0c5]">
+            {plan.billingPeriod === "yearly" ? "Billed yearly" : "Billed monthly"}
+          </div>
+        </div>
+
+        {/* Feature Checklist */}
+        <ul className="space-y-3 mb-6 flex-1">
+          {plan.includes.map((item) => {
+            const isExclusion = item.toLowerCase().startsWith("no ");
+            return (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm leading-relaxed"
+              >
+                <span
+                  className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 border ${
+                    isExclusion
+                      ? "border-white/10 bg-[#171426]/60 text-[#b7b0c5]/60"
+                      : plan.highlighted
+                      ? "border-[#f47b35]/40 bg-[#f47b35]/15 text-[#f47b35]"
+                      : "border-[#9b8bbf]/35 bg-[#9b8bbf]/15 text-[#9b8bbf]"
                   }`}
                 >
-                  {plan.cta}
-                </Link>
-              ) : (
-                <span className="mt-auto inline-flex justify-center items-center px-4 py-2.5 rounded-lg text-sm font-semibold border border-white/10 text-slate-500 cursor-not-allowed">
-                  {plan.cta}
+                  <Check className="w-3 h-3 stroke-[2.5]" />
                 </span>
-              )}
+                <span
+                  className={
+                    isExclusion ? "text-[#b7b0c5]/70" : "text-[#f5f3f8]/90"
+                  }
+                >
+                  {item}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        {plan.note && (
+          <p className="text-xs text-[#b7b0c5]/75 mb-5 leading-relaxed">
+            {plan.note}
+          </p>
+        )}
+
+        {/* Action Button */}
+        {plan.ctaHref ? (
+          <button
+            type="button"
+            onClick={() => openContactModal("sales")}
+            className={`group mt-auto inline-flex cursor-pointer justify-center items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 ${
+              plan.highlighted
+                ? "bg-[#f47b35] text-[#171426] hover:brightness-110 shadow-[0_8px_24px_rgba(244,123,53,0.35)]"
+                : "border border-[#9b8bbf]/35 bg-[#171426]/70 text-[#f5f3f8] hover:border-[#f47b35] hover:text-[#f47b35]"
+            }`}
+          >
+            <span>{plan.cta}</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </button>
+        ) : (
+          <span className="mt-auto inline-flex justify-center items-center px-4 py-3 rounded-xl text-sm font-semibold border border-white/10 bg-[#171426]/40 text-[#b7b0c5]/60 cursor-not-allowed">
+            {plan.cta}
+          </span>
+        )}
+      </motion.div>
+    );
+  };
+
+  return (
+    <section
+      id="pricing"
+      className="relative w-full pt-10 pb-20 md:pt-12 md:pb-28 overflow-hidden bg-[#171426] content-visibility-auto scroll-mt-24"
+    >
+      {/* Unbroken Grid Matching Files 1–4 */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(155,139,191,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(155,139,191,0.035)_1px,transparent_1px)] bg-[size:60px_60px]" />
+
+      {/* Centered Brand Ambient Glow */}
+      <div className="absolute top-[40%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40rem] h-[24rem] bg-[#f47b35]/[0.055] rounded-full blur-[140px] pointer-events-none" />
+
+      <div className="brand-container relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.08 }}
+          transition={{ duration: 0.45 }}
+          className="text-center mb-10 md:mb-12"
+        >
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-3.5 rounded-full border border-white/10 bg-[#272238]/60 backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#f47b35]" />
+            <span
+              className="text-[11px] font-semibold text-[#f47b35] tracking-[0.2em] uppercase"
+              style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
+            >
+              PRICING
+            </span>
+          </div>
+
+          <h2 className="font-heading text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-[#f5f3f8] max-w-3xl mx-auto leading-tight">
+            Choose how you want to{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#f47b35] to-[#9b8bbf]">
+              get started
+            </span>
+          </h2>
+
+          {/* <p className="mt-3.5 text-[#b7b0c5] max-w-2xl mx-auto text-sm leading-relaxed">
+            No online payment is available yet. Access is provided via request
+            or conversation with our team.
+          </p> */}
+        </motion.div>
+
+        {/* MOBILE VIEW: Touch-Swipe Plan Slider (< md) */}
+        <div className="md:hidden mb-10">
+          <div className="grid grid-cols-4 gap-1.5 mb-4">
+            {plans.map((p, idx) => {
+              const isCurrent = idx === mobileIdx;
+              return (
+                <button
+                  key={p.name}
+                  type="button"
+                  onClick={() => goToPlan(idx)}
+                  className={`relative py-2 px-1.5 rounded-xl text-center border text-xs font-bold transition-colors ${
+                    isCurrent
+                      ? "border-transparent text-[#171426]"
+                      : "border-white/10 bg-[#272238]/60 text-[#b7b0c5]"
+                  }`}
+                >
+                  {isCurrent && (
+                    <motion.span
+                      layoutId="mobile-pricing-tab"
+                      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-xl"
+                      style={{ backgroundColor: p.accent }}
+                    />
+                  )}
+                  <span className="relative z-10 block truncate">{p.name}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="touch-pan-y select-none overflow-hidden">
+            <AnimatePresence mode="wait" custom={direction}>
+              <motion.div
+                key={plans[mobileIdx].name}
+                custom={direction}
+                initial={{ opacity: 0, x: direction > 0 ? 45 : -45 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: direction > 0 ? -45 : 45 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.2}
+                onDragEnd={(_, info) => {
+                  if (
+                    info.offset.x < -SWIPE_THRESHOLD ||
+                    info.velocity.x < -300
+                  ) {
+                    goToPlan(mobileIdx + 1);
+                  } else if (
+                    info.offset.x > SWIPE_THRESHOLD ||
+                    info.velocity.x > 300
+                  ) {
+                    goToPlan(mobileIdx - 1);
+                  }
+                }}
+                className="cursor-grab active:cursor-grabbing"
+              >
+                {renderPlanCard(plans[mobileIdx], mobileIdx)}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-4 flex flex-col items-center gap-2">
+            <div className="flex items-center gap-2">
+              {plans.map((p, idx) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  onClick={() => goToPlan(idx)}
+                  aria-label={`Show ${p.name}`}
+                  className="h-2 rounded-full transition-all duration-300"
+                  style={{
+                    width: idx === mobileIdx ? "28px" : "8px",
+                    backgroundColor:
+                      idx === mobileIdx
+                        ? p.accent
+                        : "rgba(183, 176, 197, 0.3)",
+                  }}
+                />
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
-        <div className="rounded-xl border border-white/10 bg-white/5 overflow-hidden">
-          <div className="px-4 py-3 border-b border-white/10">
-            <h3 className="text-white font-semibold">Plan comparison</h3>
-            <p className="text-xs text-slate-500 mt-1">Scroll horizontally on smaller screens.</p>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-sm">
-              <thead>
-                <tr className="border-b border-white/10">
-                  <th className="text-left text-slate-400 font-medium px-4 py-3">Feature</th>
-                  {plans.map((p) => (
-                    <th key={p.name} className="text-left text-white font-semibold px-4 py-3">{p.name}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonRows.map((row) => (
-                  <tr key={row.feature} className="border-b border-white/5 last:border-0">
-                    <td className="px-4 py-3 text-slate-400">{row.feature}</td>
-                    {row.values.map((v, i) => (
-                      <td key={i} className="px-4 py-3 text-slate-200">{v}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        {/* DESKTOP VIEW: All 4 cards displayed side-by-side */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch mb-12">
+          {plans.map((plan, idx) => renderPlanCard(plan, idx))}
+        </div>
+
+        {/* Collapsible Plan Comparison Table */}
+        <div className="rounded-2xl border border-white/10 bg-[#272238]/75 backdrop-blur-xl overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowComparison((prev) => !prev)}
+            aria-expanded={showComparison}
+            className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-white/[0.03] transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#f47b35]/15 border border-[#f47b35]/35 flex items-center justify-center text-[#f47b35] shrink-0">
+                <SlidersHorizontal className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-[#f5f3f8]">
+                  Plan comparison
+                </h3>
+                <p className="text-xs text-[#b7b0c5]">
+                  Compare API access, dashboard availability, and pricing side by side
+                </p>
+              </div>
+            </div>
+
+            <span className="font-mono text-xs font-semibold px-3 py-1.5 rounded-lg border border-white/10 bg-[#171426]/70 text-[#f47b35] shrink-0">
+              {showComparison ? "Hide Table" : "Compare Plans"}
+            </span>
+          </button>
+
+          <AnimatePresence initial={false}>
+            {showComparison && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden border-t border-white/10"
+              >
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[720px] text-sm">
+                    <thead>
+                      <tr className="border-b border-white/10 bg-[#171426]/60">
+                        <th className="text-left text-[#b7b0c5] font-mono text-xs uppercase tracking-wider px-6 py-3.5">
+                          Feature
+                        </th>
+                        {plans.map((p) => (
+                          <th
+                            key={p.name}
+                            className={`text-left font-bold px-5 py-3.5 text-xs tracking-wide ${
+                              p.highlighted
+                                ? "text-[#f47b35]"
+                                : "text-[#f5f3f8]"
+                            }`}
+                          >
+                            {p.name}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {comparisonRows.map((row) => (
+                        <tr
+                          key={row.feature}
+                          className="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors"
+                        >
+                          <td className="px-6 py-3.5 text-[#b7b0c5] font-medium">
+                            {row.feature}
+                          </td>
+                          {plans.map((plan, planIndex) => {
+                            const v = row.values[planIndex];
+                            return (
+                              <td
+                                key={plan.name}
+                                className={`px-5 py-3.5 ${
+                                  planIndex === 0
+                                    ? "text-[#f5f3f8] font-medium"
+                                    : "text-[#b7b0c5]"
+                                }`}
+                              >
+                                {v}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>

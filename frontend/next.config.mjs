@@ -1,8 +1,26 @@
+const cspHeader = `
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://i.pinimg.com https://upload.wikimedia.org https://cdn.simpleicons.org https://ui-avatars.com https://i.pravatar.cc;
+  font-src 'self' data: https://fonts.gstatic.com;
+  connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? ' ws: http:' : ''};
+  worker-src 'self' blob:;
+  object-src 'none';
+  base-uri 'self';
+  form-action 'self';
+  frame-ancestors 'none';
+  upgrade-insecure-requests;
+`
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     transpilePackages: ['@react-three/fiber', 'three'],
     // ESM-only server SDK: load it from node_modules at runtime instead of
     // bundling it. This also keeps it structurally out of client bundles.
+    
     serverExternalPackages: ['@quantiqen/sdk'],
     images: {
         formats: ['image/avif', 'image/webp'],
@@ -21,6 +39,7 @@ const nextConfig = {
         // installed. Enabling it in dev makes every page render 500; keep the
         // production optimization while leaving local dev dependency-free.
         optimizeCss: process.env.NODE_ENV === 'production',
+        optimizePackageImports: ['lucide-react', 'framer-motion', 'react-icons', '@tabler/icons-react'],
     },
     // The QUANTIQEN SDK is Node-only (it imports `node:crypto`). Next compiles
     // `instrumentation.ts` for the Edge runtime too; alias the SDK to an empty
@@ -36,6 +55,29 @@ const nextConfig = {
         }
         return config;
     },
+    async headers() {
+        return [
+            {
+                source: '/(.*)',
+                headers: [
+                    {
+                        key: 'Content-Security-Policy',
+                        value: cspHeader,
+                    },
+                ],
+            },
+            {
+                source: '/:path*.(webp|WebP|avif|png|jpg|jpeg|svg|webm|WebM|mp4)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, stale-while-revalidate=604800',
+                    },
+                ],
+            },
+        ];
+    },
 };
+
 
 export default nextConfig;

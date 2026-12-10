@@ -1,12 +1,12 @@
 export const site = {
-  name: "AnantNetra Technologies",
+  name: "AnantNetra Technologies Private Limited",
   shortName: "AnantNetra",
   legalName: "AnantNetra Technologies Private Limited",
   cin: "U62099RJ2026PTC112881",
   positioning: "AI, Cybersecurity & Product Engineering",
   tagline: "Beyond Technology. Towards Tomorrow.",
   description:
-    "AnantNetra Technologies builds intelligent, secure and scalable technology solutions for a connected future.",
+    "Beyond Technology. Towards Tomorrow.",
   email: "Contact@anantnetra.com",
   phone: "+91 87695 12003",
   phoneHref: "tel:+918769512003",

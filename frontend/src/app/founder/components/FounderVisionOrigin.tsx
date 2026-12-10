@@ -1,16 +1,28 @@
-import { Card } from "@/components/brand/Card";
+"use client";
+
+import { useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
+import { Quote } from "lucide-react";
+
 import { Section } from "@/components/brand/Section";
 import { SectionHeader } from "@/components/brand/SectionHeader";
+import {
+  EASE_OUT_EXPO,
+  MotionReveal,
+  VIEWPORT_BIDIRECTIONAL,
+} from "@/components/motion/MotionPrimitives";
 
 import { founderProfile } from "../founder.data";
 
 export function FounderVisionOrigin() {
   const { vision } = founderProfile;
+  const prefersReducedMotion = useReducedMotion();
+  const [quoteGlow, setQuoteGlow] = useState({ x: 30, y: 50, active: false });
 
   return (
     <Section id="vision" tone="dark" className="border-y border-line-dark">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-4">
+        <MotionReveal className="lg:col-span-4">
           <SectionHeader
             align="left"
             eyebrow={vision.eyebrow}
@@ -18,28 +30,63 @@ export function FounderVisionOrigin() {
             description={vision.summary}
             className="lg:sticky lg:top-28"
           />
-        </div>
+        </MotionReveal>
 
-        <div className="lg:col-span-8">
-          <Card className="relative overflow-hidden border-white/10 bg-brand-surface/60 p-6 md:p-8">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-accent/50 to-transparent" />
-            <div className="space-y-5">
-              {vision.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-base leading-relaxed text-brand-muted md:text-lg"
-                >
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+        <div className="lg:col-span-8 lg:border-l lg:border-line-dark/70 lg:pl-10">
+          <div className="space-y-6">
+            {vision.paragraphs.map((paragraph, idx) => (
+              <m.p
+                key={paragraph}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_BIDIRECTIONAL}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.08,
+                  ease: EASE_OUT_EXPO,
+                }}
+                className="text-base leading-relaxed text-brand-muted md:text-lg"
+              >
+                {paragraph}
+              </m.p>
+            ))}
+          </div>
 
-            <blockquote className="mt-8 border-l-2 border-brand-accent bg-brand-accent/5 px-5 py-4">
+          <m.blockquote
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={VIEWPORT_BIDIRECTIONAL}
+            transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT_EXPO }}
+            whileHover={prefersReducedMotion ? undefined : { x: 4 }}
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              setQuoteGlow({
+                x: ((e.clientX - rect.left) / rect.width) * 100,
+                y: ((e.clientY - rect.top) / rect.height) * 100,
+                active: true,
+              });
+            }}
+            onMouseLeave={() => setQuoteGlow((prev) => ({ ...prev, active: false }))}
+            className="group relative mt-9 overflow-hidden border-l-2 border-brand-accent bg-brand-accent/[0.04] px-6 py-5 transition-all duration-300 hover:bg-brand-accent/[0.08] hover:shadow-[0_0_32px_-12px_rgba(244,123,53,0.45)]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              style={{
+                opacity: quoteGlow.active ? 1 : 0,
+                background: `radial-gradient(280px circle at ${quoteGlow.x}% ${quoteGlow.y}%, rgba(244, 123, 53, 0.14), transparent 72%)`,
+              }}
+            />
+            <div className="relative z-10 flex items-start gap-3.5">
+              <Quote
+                className="mt-1 h-4 w-4 shrink-0 text-brand-accent transition-transform duration-300 group-hover:scale-110"
+                aria-hidden="true"
+              />
               <p className="text-base font-medium leading-relaxed text-brand-text md:text-lg">
                 “{vision.quote}”
               </p>
-            </blockquote>
-          </Card>
+            </div>
+          </m.blockquote>
         </div>
       </div>
     </Section>

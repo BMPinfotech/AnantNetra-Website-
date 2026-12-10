@@ -1,5 +1,9 @@
-import type { ReactNode } from "react";
+"use client";
 
+import type { ReactNode } from "react";
+import { m, useReducedMotion } from "framer-motion";
+
+import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 type PageHeroProps = {
@@ -19,6 +23,8 @@ export function PageHero({
   align = "left",
   className,
 }: PageHeroProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section
       className={cn(
@@ -27,7 +33,16 @@ export function PageHero({
       )}
     >
       <div className="brand-grid-pattern pointer-events-none absolute inset-0 opacity-60" />
-      <div className="brand-glow pointer-events-none absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 opacity-70" />
+      <m.div
+        aria-hidden="true"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { scale: [1, 1.06, 1], opacity: [0.6, 0.8, 0.6] }
+        }
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="brand-glow pointer-events-none absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 opacity-70"
+      />
 
       <div
         className={cn(
@@ -36,20 +51,46 @@ export function PageHero({
         )}
       >
         {eyebrow ? (
-          <span className="brand-eyebrow mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-brand-accent">
+          <m.span
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            className="brand-eyebrow mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-brand-accent"
+          >
             {eyebrow}
-          </span>
+          </m.span>
         ) : null}
 
-        <h1 className="brand-display max-w-4xl">{title}</h1>
+        <m.h1
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
+          className="brand-display max-w-4xl"
+        >
+          {title}
+        </m.h1>
 
         {description ? (
-          <p className="brand-prose mt-5 max-w-prose text-base md:text-lg">
+          <m.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT_EXPO }}
+            className="brand-prose mt-5 max-w-prose text-base md:text-lg"
+          >
             {description}
-          </p>
+          </m.p>
         ) : null}
 
-        {children ? <div className="mt-8">{children}</div> : null}
+        {children ? (
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22, ease: EASE_OUT_EXPO }}
+            className="mt-8"
+          >
+            {children}
+          </m.div>
+        ) : null}
       </div>
     </section>
   );

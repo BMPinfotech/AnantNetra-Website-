@@ -17,7 +17,7 @@ export const founderProfile = {
     "Enterprise Technology & Innovation",
   ],
   vision: {
-    eyebrow: "01 / Vision & Origin",
+    eyebrow: "Vision & Origin",
     heading: "Why AnantNetra Was Built",
     summary:
       "A clear response to security noise, fragmented telemetry, and opaque AI systems.",
@@ -57,21 +57,18 @@ export const founderProfile = {
   principles: [
     {
       id: "transparency",
-      number: "PRINCIPLE 01",
       title: "Radical Transparency",
       description:
         "Every decision should be explainable. We build systems where evidence, reasoning, and outcomes are visible — not hidden behind black-box outputs.",
     },
     {
       id: "security-default",
-      number: "PRINCIPLE 02",
       title: "Security by Default",
       description:
         "Security is not a feature added later. It is a foundational requirement embedded into architecture, workflows, and every product decision from day one.",
     },
     {
       id: "signal-over-noise",
-      number: "PRINCIPLE 03",
       title: "Signal Over Noise",
       description:
         "More data does not mean more clarity. We focus on surfacing the signals that matter, reducing noise, and enabling teams to act with precision.",

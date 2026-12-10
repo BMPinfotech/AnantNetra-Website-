@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -10,246 +10,261 @@ import {
   ShieldCheck,
   Terminal,
   ArrowRight,
+  Clock,
+  Server,
 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const alerts = [
-  { id: "CVE-2025-3184", icon: ShieldCheck },
-  { id: "EPSS 0.61", icon: Activity },
-  { id: "login-anomaly", icon: Terminal },
-  { id: "KEV-Listed", icon: Shield },
-  { id: "cert-expiry", icon: AlertTriangle },
+  {
+    id: "CVE-2025-3184",
+    source: "Vuln Scanner",
+    icon: ShieldCheck,
+    asset: "Payments-gw-03",
+    score: 87,
+    window: "24 Hours",
+    reason: "Public-facing payment gateway with active exploit telemetry.",
+    accent: "#f47b35",
+  },
+  {
+    id: "EPSS 0.61",
+    source: "Threat Intel",
+    icon: Activity,
+    asset: "Auth-edge-01",
+    score: 79,
+    window: "48 Hours",
+    reason: "High 30-day exploitation probability on identity perimeter.",
+    accent: "#f47b35",
+  },
+  {
+    id: "login-anomaly",
+    source: "IAM Telemetry",
+    icon: Terminal,
+    asset: "Admin-bastion-02",
+    score: 74,
+    window: "48 Hours",
+    reason: "Off-hours privileged token reuse from unrecognized ASN.",
+    accent: "#9b8bbf",
+  },
+  {
+    id: "KEV-Listed",
+    source: "CISA Feed",
+    icon: Shield,
+    asset: "Core-api-prod",
+    score: 92,
+    window: "12 Hours",
+    reason: "Confirmed active exploitation in the wild on tier-1 service.",
+    accent: "#f47b35",
+  },
+  {
+    id: "cert-expiry",
+    source: "TLS Monitor",
+    icon: AlertTriangle,
+    asset: "Webhook-relay-04",
+    score: 54,
+    window: "7 Days",
+    reason: "Intermediate certificate nearing expiration; low immediate risk.",
+    accent: "#9b8bbf",
+  },
 ];
 
 export default function SignalIntakeEngine() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const centerRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-  const alertsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let ctx: gsap.Context | null = null;
-
-    const initGsap = async () => {
-      const gsap = (await import("gsap")).default;
-      const { ScrollTrigger } = await import("gsap/ScrollTrigger");
-      gsap.registerPlugin(ScrollTrigger);
-
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            end: "top 30%",
-            toggleActions: "play none none reverse",
-          },
-        });
-
-        tl.fromTo(
-          leftRef.current,
-          { x: -40, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-        )
-          .fromTo(
-            centerRef.current,
-            { scale: 0.85, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.7)" },
-            "-=0.3",
-          )
-          .fromTo(
-            rightRef.current,
-            { x: 40, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
-            "-=0.3",
-          );
-
-        const items = alertsRef.current?.children;
-        if (items) {
-          tl.fromTo(
-            items,
-            { x: -15, opacity: 0 },
-            {
-              x: 0,
-              opacity: 1,
-              duration: 0.25,
-              stagger: 0.07,
-              ease: "power2.out",
-            },
-            "-=0.15",
-          );
-        }
-      }, sectionRef);
-    };
-
-    initGsap();
-
-    return () => ctx?.revert();
-  }, []);
+  const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const activeAlert = alerts[selectedIdx];
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full py-16 md:py-24 overflow-hidden content-visibility-auto"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,240,255,0.04)_0%,transparent_70%)]" />
+    <section className="relative w-full py-14 md:py-20 overflow-hidden bg-[#171426] content-visibility-auto">
+      {/* Unbroken Grid Matching Rest of Page */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(155,139,191,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(155,139,191,0.035)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="relative grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          {/* Arrow 1 */}
-          <div className="hidden lg:flex absolute left-[calc(33.33%-0.75rem)] top-1/2 -translate-y-1/2 z-20 pointer-events-none">
-            <ArrowRight className="w-6 h-6 text-cyan-400/25" />
-          </div>
-          {/* Arrow 2 */}
-          <div className="hidden lg:flex absolute left-[calc(66.66%-0.75rem)] top-1/2 -translate-y-1/2 z-20 pointer-events-none">
-            <ArrowRight className="w-6 h-6 text-cyan-400/25" />
-          </div>
+      <div className="brand-container relative z-10">
+        {/* Main 3-Column Interactive Architecture */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+          {/* Column 1: Interactive Signal Queue (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col rounded-2xl border border-white/10 bg-[#272238]/75 backdrop-blur-xl p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4 text-[#9b8bbf]" />
+                <span className="font-mono text-[11px] font-semibold text-[#b7b0c5] tracking-[0.14em] uppercase">
+                  Raw Signal Intake
+                </span>
+              </div>
 
-          {/* Panel 1: Raw Signal Intake */}
-          <div
-            ref={leftRef}
-            className="flex flex-col rounded-xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-5 md:p-6"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <Activity className="w-4 h-4 text-cyan-400" />
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-[0.15em]">
-                RAW SIGNAL INTAKE
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#171426]/80 border border-white/10 font-mono text-[10px] text-[#f5f3f8]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#f47b35]" />
+                5 Live Signals
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-cyan-400/10 border border-cyan-400/20 mb-4 w-fit">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400" />
-              </span>
-              <span
-                className="text-[10px] font-semibold text-cyan-400"
-                style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-              >
-                5 Alerts Streamed
-              </span>
-            </div>
+            <p className="text-xs text-[#b7b0c5]/80 mb-3">
+              Select any incoming signal to inspect its computed decision record:
+            </p>
 
-            <div ref={alertsRef} className="space-y-2 flex-1">
-              {alerts.map((alert) => {
+            <div className="space-y-2 flex-1">
+              {alerts.map((alert, idx) => {
                 const Icon = alert.icon;
+                const isSelected = idx === selectedIdx;
+
                 return (
-                  <div
+                  <button
                     key={alert.id}
-                    className="flex items-center gap-3 px-3 py-2 rounded-lg border border-slate-100 dark:border-white/5 bg-white dark:bg-white/2 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors duration-200"
+                    type="button"
+                    onClick={() => setSelectedIdx(idx)}
+                    className={`w-full text-left flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border transition-all duration-200 ${
+                      isSelected
+                        ? "border-[#f47b35]/60 bg-[#171426] shadow-[0_6px_20px_rgba(244,123,53,0.14)]"
+                        : "border-white/5 bg-[#171426]/45 hover:bg-[#171426]/80 hover:border-white/15"
+                    }`}
                   >
-                    <Icon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                    <span
-                      className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate"
-                      style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                    >
-                      {alert.id}
-                    </span>
-                  </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Icon
+                        className="w-4 h-4 shrink-0 transition-colors"
+                        style={{
+                          color: isSelected ? "#f47b35" : "#9b8bbf",
+                        }}
+                      />
+                      <div className="min-w-0">
+                        <span className="block font-mono text-xs font-semibold text-[#f5f3f8] truncate">
+                          {alert.id}
+                        </span>
+                        <span className="block text-[11px] text-[#b7b0c5]/75 truncate">
+                          {alert.source}
+                        </span>
+                      </div>
+                    </div>
+
+                    <ArrowRight
+                      className={`w-3.5 h-3.5 shrink-0 transition-transform duration-200 ${
+                        isSelected
+                          ? "text-[#f47b35] translate-x-0.5"
+                          : "text-[#b7b0c5]/30"
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Panel 2: SDI Core Central Node */}
-          <div
-            ref={centerRef}
-            className="flex flex-col items-center justify-center gap-5 rounded-xl border border-cyan-400/30 bg-cyan-400/5 backdrop-blur-sm p-5 md:p-6 min-h-70"
-          >
-            {/* CPU Visual */}
-            <div className="relative w-32 h-32 md:w-36 md:h-36">
-              <div className="absolute inset-0 rounded-2xl border border-cyan-400/30 shadow-[0_0_35px_-8px_rgba(0,240,255,0.35)]" />
-              <div className="absolute inset-3 rounded-xl border border-cyan-400/20 bg-cyan-400/3 overflow-hidden">
-                <div className="w-full h-full bg-[linear-gradient(rgba(0,240,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(0,240,255,0.08)_1px,transparent_1px)] bg-size-[6px_6px]" />
+          {/* Column 2: SDI Deterministic Engine (4 cols) */}
+          <div className="lg:col-span-4 relative flex flex-col justify-between rounded-2xl border border-[#f47b35]/35 bg-[#272238]/90 backdrop-blur-xl p-6 sm:p-7 overflow-hidden">
+            {/* Subtle top bar */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#9b8bbf] via-[#f47b35] to-[#9b8bbf]" />
+
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] font-semibold text-[#f47b35] tracking-[0.16em] uppercase">
+                Deterministic Engine
+              </span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#f47b35]/15 text-[#f47b35] border border-[#f47b35]/30">
+                Zero Drift
+              </span>
+            </div>
+
+            {/* Clean Hardware-Style Processor Module */}
+            <div className="my-8 flex flex-col items-center justify-center">
+              <div className="relative w-32 h-32 rounded-2xl border border-white/15 bg-[#171426] flex flex-col items-center justify-center shadow-inner">
+                {/* Inner micro-grid */}
+                <div className="absolute inset-2 rounded-xl border border-[#9b8bbf]/20 bg-[linear-gradient(rgba(155,139,191,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(155,139,191,0.06)_1px,transparent_1px)] bg-[size:8px_8px]" />
+
+                <Cpu className="relative z-10 w-8 h-8 text-[#f47b35] mb-1.5" />
+                <span className="relative z-10 font-mono text-[10px] font-bold tracking-[0.2em] text-[#f5f3f8]">
+                  SDI CORE
+                </span>
               </div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center">
-                  <Cpu className="w-8 h-8 md:w-10 md:h-10 text-cyan-400 mx-auto mb-1" />
-                  <span
-                    className="text-[8px] font-bold text-cyan-400 tracking-[0.2em] block"
-                    style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                  >
-                    SDI CORE
-                  </span>
-                </div>
+
+              {/* Pipeline Flow Indicators */}
+              <div className="mt-5 flex items-center gap-2 font-mono text-[11px] text-[#b7b0c5]">
+                <span className="px-2 py-0.5 rounded bg-[#171426]/80 border border-white/10">
+                  Context
+                </span>
+                <ArrowRight className="w-3 h-3 text-[#f47b35]" />
+                <span className="px-2 py-0.5 rounded bg-[#171426]/80 border border-white/10">
+                  BIS Formula
+                </span>
+                <ArrowRight className="w-3 h-3 text-[#f47b35]" />
+                <span className="px-2 py-0.5 rounded bg-[#171426]/80 border border-white/10">
+                  Record
+                </span>
               </div>
             </div>
 
-            <div className="text-center">
-              <span
-                className="text-xs font-bold text-cyan-400 tracking-[0.2em]"
-                style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-              >
-                DETERMINISTIC ENGINE
-              </span>
-            </div>
+            <p className="text-xs text-[#b7b0c5] text-center leading-relaxed border-t border-white/10 pt-4">
+              Evaluates <span className="text-[#f5f3f8] font-mono">{activeAlert.id}</span> against asset criticality and live exploit intelligence.
+            </p>
           </div>
 
-          {/* Panel 3: Auditable Decision Record */}
-          <div
-            ref={rightRef}
-            className="flex flex-col rounded-xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-5 md:p-6"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <Zap className="w-4 h-4 text-cyan-400" />
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 tracking-[0.15em]">
-                AUDITABLE DECISION RECORD
-              </span>
+          {/* Column 3: Auditable Decision Record (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col justify-between rounded-2xl border border-white/10 bg-[#272238]/75 backdrop-blur-xl p-5 sm:p-6">
+            <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#f47b35]" />
+                <span className="font-mono text-[11px] font-semibold text-[#b7b0c5] tracking-[0.14em] uppercase">
+                  Auditable Decision Record
+                </span>
+              </div>
             </div>
 
-            {/* BIS Score */}
-            <div className="text-center py-4">
-              <span
-                className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 tracking-[0.15em] block mb-2"
-                style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeAlert.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="flex-1 flex flex-col justify-between space-y-4"
               >
-                BIS SCORE
-              </span>
-              <div className="flex items-baseline justify-center gap-1">
-                <span
-                  className="text-5xl md:text-6xl font-bold text-cyan-400 leading-none"
-                  style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                >
-                  87
-                </span>
-                <span
-                  className="text-lg font-semibold text-slate-400 dark:text-slate-600"
-                  style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                >
-                  / 100
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-3 flex-1 flex flex-col justify-end">
-              {/* Asset Context */}
-              <div className="px-3 py-3 rounded-lg border border-slate-100 dark:border-white/5 bg-white dark:bg-white/2">
-                <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 tracking-[0.15em] block mb-1">
-                  ASSET CONTEXT EVALUATION
-                </span>
-                <span
-                  className="text-sm font-medium text-slate-700 dark:text-slate-300"
-                  style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                >
-                  Payments-gw-03
-                </span>
-              </div>
-
-              {/* Patch Window Alert */}
-              <div className="px-3 py-3 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                  <span className="text-[10px] font-semibold text-red-600 dark:text-red-400 tracking-[0.15em]">
-                    REQUIRED PATCH WINDOW
+                {/* BIS Score Readout */}
+                <div className="rounded-xl border border-white/10 bg-[#171426]/85 p-4 text-center">
+                  <span className="font-mono text-[10px] font-semibold text-[#b7b0c5] tracking-[0.18em] uppercase block mb-1">
+                    Business Impact Score (BIS)
                   </span>
+                  <div className="flex items-baseline justify-center gap-1.5">
+                    <span
+                      className="font-mono text-5xl font-bold leading-none"
+                      style={{ color: activeAlert.accent }}
+                    >
+                      {activeAlert.score}
+                    </span>
+                    <span className="font-mono text-base font-semibold text-[#b7b0c5]/60">
+                      / 100
+                    </span>
+                  </div>
                 </div>
-                <span
-                  className="text-lg font-bold text-red-500 ml-5"
-                  style={{ fontFamily: "var(--font-jetbrains-mono, monospace)" }}
-                >
-                  24 Hours
-                </span>
-              </div>
-            </div>
+
+                {/* Asset & SLA Window */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-white/10 bg-[#171426]/70 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#b7b0c5] uppercase mb-1">
+                      <Server className="w-3 h-3 text-[#9b8bbf]" />
+                      <span>Asset</span>
+                    </div>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f5f3f8] block truncate">
+                      {activeAlert.asset}
+                    </span>
+                  </div>
+
+                  <div className="rounded-xl border border-[#f47b35]/35 bg-[#f47b35]/10 p-3.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#f47b35] uppercase mb-1">
+                      <Clock className="w-3 h-3" />
+                      <span>Patch Window</span>
+                    </div>
+                    <span className="font-mono text-xs sm:text-sm font-bold text-[#f5f3f8] block">
+                      {activeAlert.window}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Plain-Language Rationale */}
+                <div className="rounded-xl border border-white/10 bg-[#171426]/60 p-3.5">
+                  <span className="font-mono text-[10px] text-[#9b8bbf] uppercase tracking-wider block mb-1">
+                    Decision Rationale
+                  </span>
+                  <p className="text-xs text-[#b7b0c5] leading-relaxed">
+                    {activeAlert.reason}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

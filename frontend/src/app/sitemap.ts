@@ -7,7 +7,6 @@ const routes = [
   "/about-us",
   "/quantiqen",
   "/netrasecure-ai",
-  "/contact",
   "/events",
   "/incident-response",
   "/Services",

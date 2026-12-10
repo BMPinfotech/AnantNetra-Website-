@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
 /* Dark-only: dark variants are always active because :root is dark.
    This prevents the theme toggle (kept for design parity) from ever
    revealing legacy light/white surfaces. */
@@ -52,11 +50,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
-  --animate-infinite-scroll: infinite-scroll var(--duration, 20s) linear infinite;
-  --animate-hero-fade-in: hero-fade-in 0.6s ease-out forwards;
-  --animate-hero-fade-in-delay: hero-fade-in 0.4s ease-out 0.8s forwards;
-  --animate-hero-fade-in-delay-2: hero-fade-in 0.3s ease-out 1s forwards;
 }
 
 :root {
@@ -137,6 +130,7 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply bg-background text-foreground font-sans;
@@ -182,7 +176,6 @@
 
 .brand-container {
   width: 100%;
-  max-width: 80rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -195,7 +188,13 @@
 
 @media (min-width: 1024px) {
   .brand-container {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .brand-container {
+    padding-inline: 3.5rem;
   }
 }
 
@@ -264,194 +263,17 @@
   outline-offset: 2px;
 }
 
-@keyframes scroll {
-  to { transform: translate(calc(-50% - 0.5rem)); }
-}
-@keyframes infinite-scroll {
-  to { transform: translateX(-50%); }
-}
-@keyframes hero-fade-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes slide-in-left {
-  from { opacity: 0; transform: translateX(-30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes sweep {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-@keyframes sweep-delayed {
-  0% { transform: translateX(-130%); }
-  100% { transform: translateX(130%); }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-.animate-fade-in {
-  animation: fade-in 0.5s ease-out forwards;
-}
-.animate-slide-in-left {
-  animation: slide-in-left 0.6s ease-out forwards;
-}
-.animate-slide-in-right {
-  animation: slide-in-right 0.6s ease-out forwards;
-}
-.animate-scale-in {
-  animation: scale-in 0.8s ease-out forwards;
-}
-.animate-sweep {
-  animation: sweep 6s ease-in-out infinite;
-}
-.animate-sweep-delayed {
-  animation: sweep-delayed 6s ease-in-out 0.3s infinite;
-}
-
 .content-visibility-auto {
   content-visibility: auto;
   contain-intrinsic-size: 500px;
 }
 
-/* OurVision Bento Grid Styles */
-.bento-section {
-  --glow-x: 50%;
-  --glow-y: 50%;
-  --glow-intensity: 0;
-  --glow-radius: 200px;
-  --glow-color: 0, 102, 255;
-  --border-color: #2e304e;
-  --background-dark: #000310;
-  --white: hsl(0, 0%, 100%);
-  --blue-primary: rgba(0, 102, 255, 1);
-  --blue-glow: rgba(0, 102, 255, 0.2);
-  --blue-border: rgba(0, 102, 255, 0.8);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-
-.card-responsive {
-  grid-template-columns: 1fr;
-  width: 90%;
-  margin: 0 auto;
-  padding: 0.5rem;
-}
-
-@media (min-width: 600px) {
-  .card-responsive {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .card-responsive {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .card-responsive .card:nth-child(3) {
-    grid-column: span 2;
-    grid-row: span 2;
-  }
-
-  .card-responsive .card:nth-child(4) {
-    grid-column: 1 / span 2;
-    grid-row: 2 / span 2;
-  }
-
-  .card-responsive .card:nth-child(6) {
-    grid-column: 4;
-    grid-row: 3;
-  }
-}
-
-.card--border-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 6px;
-  background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-      rgba(var(--glow-color), calc(var(--glow-intensity) * 0.8)) 0%,
-      rgba(var(--glow-color), calc(var(--glow-intensity) * 0.4)) 30%,
-      transparent 60%);
-  border-radius: inherit;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: subtract;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: 1;
-}
-
-.card--border-glow:hover::after {
-  opacity: 1;
-}
-
-.card--border-glow:hover {
-  box-shadow: 0 4px 20px rgba(46, 24, 78, 0.4), 0 0 30px rgba(var(--glow-color), 0.2);
-}
-
-.particle::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: rgba(var(--glow-color), 0.2);
-  border-radius: 50%;
-  z-index: -1;
-}
-
-.particle-container:hover {
-  box-shadow: 0 4px 20px rgba(46, 24, 78, 0.2), 0 0 30px rgba(var(--glow-color), 0.2);
-}
-
-.text-clamp-1 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.text-clamp-2 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 599px) {
-  .card-responsive {
-    grid-template-columns: 1fr;
-    width: 90%;
-    margin: 0 auto;
-    padding: 0.5rem;
-  }
-
-  .card-responsive .card {
-    width: 100%;
-    min-height: 180px;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 

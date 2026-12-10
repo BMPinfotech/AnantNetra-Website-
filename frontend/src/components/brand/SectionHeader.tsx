@@ -8,6 +8,8 @@ type SectionHeaderProps = {
   description?: ReactNode;
   align?: "left" | "center";
   className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
 };
 
 export function SectionHeader({
@@ -16,6 +18,8 @@ export function SectionHeader({
   description,
   align = "center",
   className,
+  titleClassName,
+  descriptionClassName,
 }: SectionHeaderProps) {
   return (
     <div
@@ -29,12 +33,22 @@ export function SectionHeader({
         <span className="brand-eyebrow text-brand-accent">{eyebrow}</span>
       ) : null}
 
-      <h2 className="brand-heading max-w-3xl text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+      <h2
+        className={cn(
+          "brand-heading max-w-3xl text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]",
+          titleClassName,
+        )}
+      >
         {title}
       </h2>
 
       {description ? (
-        <p className="brand-prose max-w-prose text-base md:text-lg">
+        <p
+          className={cn(
+            "brand-prose max-w-prose text-base md:text-lg",
+            descriptionClassName,
+          )}
+        >
           {description}
         </p>
       ) : null}

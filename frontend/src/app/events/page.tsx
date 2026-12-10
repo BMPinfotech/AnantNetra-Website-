@@ -6,8 +6,7 @@ import RegistrationModal from "./RegistrationModal";
 // import SpeakerSection from "./SpeakerSection";
 import AgendaSection from "./AgendaSection";
 // import PastEventsGallery from "./PastEventsGallery";
-import Footer from "@/app/components/Footer";
-import { motion } from "framer-motion";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 
 interface ISelectedEventRegister {
     fee: string,
@@ -286,8 +285,7 @@ const eventAgendaData = {
 export default function EventsPage() {
     const featuredEvent = mockUpcomingEvents[0];
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedEventTitle, setSelectedEventTitle] = useState("");
-  const otherEvents = mockUpcomingEvents.slice(1); 
+    const otherEvents = mockUpcomingEvents.slice(1);
     const [selectedEvent, setSelectedEvent] = useState({
         fee: "",
         title: "",
@@ -295,36 +293,33 @@ export default function EventsPage() {
         description: ""
     });
 
-    const handleRegister = ({ fee, title, banner, description}: ISelectedEventRegister) => {
-        // setSelectedEventTitle(title);
+    const handleRegister = ({ fee, title, banner, description }: ISelectedEventRegister) => {
         setSelectedEvent({
             fee,
             title,
             banner,
             description
-        })
+        });
         setIsModalOpen(true);
     };
 
-    console.log("Check Selected Event", selectedEvent)
-
     return (
-        <main className="min-h-screen pt-20 bg-white dark:bg-black">
+        <div className="min-h-screen pt-20 bg-brand-ink text-brand-text">
             <EventsHero />
 
             {/* Upcoming Events Section */}
-            <section className="py-20 container mx-auto px-4">
-                <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
+            <section className="py-20 brand-container">
+                <MotionReveal className="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-                            Upcoming <span className="bg-clip-text text-transparent bg-linear-to-r from-blue-600 via-purple-500 to-indigo-600">Events</span>
+                        <h2 className="text-3xl md:text-4xl font-bold text-brand-text mb-4">
+                            Upcoming <span className="brand-text-gradient">Events</span>
                         </h2>
-                        <p className="text-slate-600 dark:text-slate-400">Discover what&apos;s happening next at AnantNetra.</p>
+                        <p className="text-brand-muted">Discover what&apos;s happening next at AnantNetra.</p>
                     </div>
                     <div className="flex gap-4">
-                        <div className="h-1 w-24 bg-linear-to-r from-blue-600 to-indigo-600 rounded-full" />
+                        <div className="h-1 w-24 bg-linear-to-r from-brand-accent to-brand-lavender rounded-full" />
                     </div>
-                </div>
+                </MotionReveal>
 
                 {/* 1. Featured Spotlight Event (Jaipur Event) */}
                 {featuredEvent && (
@@ -352,8 +347,6 @@ export default function EventsPage() {
                 // eventTitle={selectedEventTitle}
                 selectedEvent={selectedEvent}
             />
-
-            <Footer />
-        </main>
+        </div>
     );
 }

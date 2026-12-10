@@ -1,62 +1,147 @@
 import type { Metadata } from "next";
-import React from "react";
 
-import { buildMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
-import { OurTimeline } from "./OurTimeline";
-import Hero from "./Hero";
-import HeroVideo from "./HeroVideo";
-import { ChooseUs } from "./ChooseUs";
-import Footer from "../components/Footer";
-import EmployeeTestimonials from "./EmployeeTestimonials";
-import DynamicOurVision from "./DynamicOurVision";
+import { AboutClosingCtaSection } from "./components/AboutClosingCtaSection";
+import { AboutFounderSection } from "./components/AboutFounderSection";
+import { AboutHeroSection } from "./components/AboutHeroSection";
+import { OurProductsSection } from "./components/OurProductsSection";
+import { OurStorySection } from "./components/OurStorySection";
+import { WhatWeDoSection } from "./components/WhatWeDoSection";
 
-export const metadata: Metadata = buildMetadata({
-  title: "About Us | AnantNetra Technologies",
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: "About AnantNetra Technologies | AI & Cybersecurity Company in India",
   description:
-    "Learn about AnantNetra Technologies, our mission, vision, and approach to building AI-powered products, cybersecurity solutions, and scalable digital systems.",
-  path: "/about-us",
+    "Learn about AnantNetra Technologies, an India-based AI and cybersecurity company founded in 2026, building QUANTIQEN Security Decision Infrastructure and developing NetraSecure AI.",
+  alternates: {
+    canonical: "https://anantnetra.com/about-us",
+  },
   keywords: [
-    "About AnantNetra Technologies",
-    "AI Product Development",
-    "Cybersecurity Solutions",
-    "Technology Consulting",
-    "Software Engineering",
+    "AnantNetra Technologies",
+    "AI and cybersecurity company in India",
+    "Cybersecurity technology company",
+    "Security Decision Infrastructure",
+    "QUANTIQEN",
+    "AI product development company",
+    "Cybersecurity solutions for businesses",
+    "Technology company in Jaipur",
+    "NetraSecure AI",
   ],
-});
+  openGraph: {
+    title: "About AnantNetra | Building Practical AI & Cybersecurity Technology",
+    description:
+      "We are AnantNetra Technologies. Founded in 2026, we build practical technology across AI, cybersecurity, and software development.",
+    url: "https://anantnetra.com/about-us",
+    siteName: site.name,
+    images: [
+      {
+        url: "/logo.WebP",
+        width: 1200,
+        height: 630,
+        alt: "AnantNetra Technologies company introduction",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About AnantNetra | Building Practical AI & Cybersecurity Technology",
+    description:
+      "We are AnantNetra Technologies. Founded in 2026, we build practical technology across AI, cybersecurity, and software development.",
+    images: ["/logo.WebP"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
-function Page() {
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://anantnetra.com/#organization",
+      name: "AnantNetra Technologies Private Limited",
+      url: "https://anantnetra.com/",
+      logo: "https://anantnetra.com/logo.WebP",
+      description:
+        "An India-based technology company working across artificial intelligence, cybersecurity, and software development.",
+      foundingDate: "2026",
+      founder: {
+        "@id": "https://anantnetra.com/founder#parth-vyas",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jaipur",
+        addressRegion: "Rajasthan",
+        addressCountry: "IN",
+      },
+      email: "contact@anantnetra.com",
+      telephone: site.phone,
+      sameAs: [
+        site.social.linkedin,
+        site.social.instagram,
+        site.social.x,
+        site.social.youtube,
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://anantnetra.com/founder#parth-vyas",
+      name: "Parth Vyas",
+      jobTitle: "Founder",
+      url: "https://anantnetra.com/founder",
+      image: "https://anantnetra.com/founder/founder.webp",
+      worksFor: {
+        "@id": "https://anantnetra.com/#organization",
+      },
+      sameAs: ["https://www.linkedin.com/in/parth-vyas-769b06206/"],
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://anantnetra.com/about-us#about",
+      url: "https://anantnetra.com/about-us",
+      name: "About AnantNetra Technologies",
+      isPartOf: {
+        "@id": "https://anantnetra.com/#website",
+      },
+      about: {
+        "@id": "https://anantnetra.com/#organization",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://anantnetra.com/#website",
+      url: "https://anantnetra.com/",
+      name: "AnantNetra Technologies",
+    },
+  ],
+};
+
+export default function AboutUsPage() {
   return (
-    <>
-    <div className='mt-12'>
+    <div className="relative overflow-x-clip bg-brand-ink text-brand-text">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
 
-        <Hero />
-        
-        <HeroVideo />
-      <div className='flex mt-32 items-center justify-center'> 
+      <div
+        aria-hidden="true"
+        className="brand-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-[0.14]"
+      />
 
-<DynamicOurVision 
-  textAutoHide={true}
-  enableStars={true}
-  enableSpotlight={true}
-  enableBorderGlow={true}
-  enableTilt={true}
-  enableMagnetism={true}
-  clickEffect={true}
-  spotlightRadius={300}
-  particleCount={12}
-  glowColor="0, 102, 255"
-/> </div>
-    
-        <div className="content-visibility-auto"><OurTimeline /></div>
-        <div className="content-visibility-auto"><EmployeeTestimonials /></div>
-        <div className="content-visibility-auto"><ChooseUs /></div>
-    
-
+      <div className="relative z-10">
+        <AboutHeroSection />
+        <OurStorySection />
+        <WhatWeDoSection />
+        <OurProductsSection />
+        <AboutFounderSection />
+        <AboutClosingCtaSection />
+      </div>
     </div>
-    <Footer />
-    </>
-  )
+  );
 }
-
-export default Page

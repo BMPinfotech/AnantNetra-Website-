@@ -1,10 +1,5 @@
 "use client";
-import React, { useRef, useState } from 'react';
-
-interface Position {
-  x: number;
-  y: number;
-}
+import React, { useRef, useCallback } from 'react';
 
 interface SpotlightCardProps extends React.PropsWithChildren {
   className?: string;
@@ -17,34 +12,43 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   spotlightColor = 'rgba(255, 255, 255, 0.25)'
 }) => {
   const divRef = useRef<HTMLDivElement>(null);
-  const [isFocused, setIsFocused] = useState<boolean>(false);
-  const [position, setPosition] = useState<Position>({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState<number>(0);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const isFocusedRef = useRef<boolean>(false);
 
-  const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = e => {
-    if (!divRef.current || isFocused) return;
+  const handleMouseMove: React.MouseEventHandler<HTMLDivElement> = useCallback((e) => {
+    if (!divRef.current || !spotlightRef.current || isFocusedRef.current) return;
 
     const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotlightRef.current.style.background = `radial-gradient(circle at ${x}px ${y}px, ${spotlightColor}, transparent 80%)`;
+  }, [spotlightColor]);
 
-  const handleFocus = () => {
-    setIsFocused(true);
-    setOpacity(0.6);
-  };
+  const handleFocus = useCallback(() => {
+    isFocusedRef.current = true;
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = '0.6';
+    }
+  }, []);
 
-  const handleBlur = () => {
-    setIsFocused(false);
-    setOpacity(0);
-  };
+  const handleBlur = useCallback(() => {
+    isFocusedRef.current = false;
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = '0';
+    }
+  }, []);
 
-  const handleMouseEnter = () => {
-    setOpacity(0.6);
-  };
+  const handleMouseEnter = useCallback(() => {
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = '0.6';
+    }
+  }, []);
 
-  const handleMouseLeave = () => {
-    setOpacity(0);
-  };
+  const handleMouseLeave = useCallback(() => {
+    if (spotlightRef.current) {
+      spotlightRef.current.style.opacity = '0';
+    }
+  }, []);
 
   return (
     <div
@@ -54,13 +58,13 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative rounded-3xl border border-neutral-800 bg-neutral-900 overflow-hidden p-8 ${className}`}
+      className={`relative rounded-2xl border border-line-dark bg-brand-surface/70 overflow-hidden p-6 ${className}`}
     >
       <div
+        ref={spotlightRef}
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"
         style={{
-          opacity,
-          background: `radial-gradient(circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`
+          background: `radial-gradient(circle at 0px 0px, ${spotlightColor}, transparent 80%)`
         }}
       />
       {children}
@@ -68,4 +72,4 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   );
 };
 
-export default SpotlightCard;
+export default React.memo(SpotlightCard);

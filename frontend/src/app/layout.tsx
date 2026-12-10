@@ -5,9 +5,15 @@ import Script from "next/script";
 import { site } from "@/lib/site";
 
 import "./globals.css";
+import { MotionProvider } from "@/components/motion/MotionProvider";
+import { GlobalCursorGlow } from "@/components/motion/GlobalCursorGlow";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ThemeProvider } from "./components/ThemeProvider";
 import ClientNavbar from "./components/Navbar";
+import { ContactModalProvider } from "./components/ContactModal";
+import LayoutFooter from "./components/LayoutFooter";
 import { Chatbot } from "./components/DynamicChatbot";
+import { InitialPageLoader } from "@/components/brand/InitialPageLoader";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -90,43 +96,42 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
-        <link rel="preconnect" href="https://images.unsplash.com" />
-        <link rel="preconnect" href="https://ui-avatars.com" />
-        <link rel="preload" as="video" href="/video_Three-1.WebM" type="video/webm" />
-        <link rel="preload" as="video" href="/video_main.webm" type="video/webm" />
       </head>
       <body
         className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink"
-          >
-            Skip to content
-          </a>
+          <InitialPageLoader />
+          <MotionProvider>
+            <GlobalCursorGlow />
+            <SmoothScrollProvider />
+            <ContactModalProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink"
+              >
+                Skip to content
+              </a>
 
-          <ClientNavbar />
-          <Chatbot />
+              <ClientNavbar />
+              <Chatbot />
 
-          <main id="main-content">{children}</main>
+              <main id="main-content">{children}</main>
+
+              <LayoutFooter />
+            </ContactModalProvider>
+          </MotionProvider>
 
           <Script
-            strategy="afterInteractive"
+            strategy="lazyOnload"
             src="https://www.googletagmanager.com/gtag/js?id=G-LTLXFVJJB9"
           />
 
-          <Script id="google-analytics" strategy="afterInteractive">
+          <Script id="google-analytics" strategy="lazyOnload">
             {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
