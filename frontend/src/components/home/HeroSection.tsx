@@ -64,8 +64,8 @@ function HomePage() {
           }
         >
           <LazyVideo
-            src="/videos/main.webm"
-            mobileSrc="/videos/main-mobile.mp4"
+            src="/video_main.webm"
+            mobileSrc="/video_main_mobile.mp4"
             className="h-full w-full object-cover"
           />
         </ContainerScroll>

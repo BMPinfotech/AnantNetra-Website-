@@ -50,7 +50,7 @@ function PostList({items}: {items: PostSummary[]}) {
   }
 
   return (
-    <Stack space={3}>
+    <Stack gap={3}>
       {items.map((item) => (
         <IntentLink
           key={item._id}
@@ -59,7 +59,7 @@ function PostList({items}: {items: PostSummary[]}) {
           style={{textDecoration: 'none'}}
         >
           <Card padding={3} radius={2} tone="default">
-            <Stack space={2}>
+            <Stack gap={2}>
               <Text weight="semibold">{item.title || 'Untitled article'}</Text>
               <Text size={1} muted>
                 {item.publishedAt ? formatDate(item.publishedAt) : formatDate(item.updatedAt)}
@@ -107,7 +107,7 @@ export default function BlogDashboard() {
 
   return (
     <Box padding={[3, 4]}>
-      <Stack space={5}>
+      <Stack gap={5}>
         <Flex
           align={['stretch', 'center']}
           direction={['column', 'row']}
@@ -115,7 +115,7 @@ export default function BlogDashboard() {
           gap={3}
           wrap="wrap"
         >
-          <Stack space={3}>
+          <Stack gap={3}>
             <Heading
               as="h1"
               size={3}
@@ -153,10 +153,10 @@ export default function BlogDashboard() {
 
         {data ? (
           <>
-            <Grid columns={[1, 2]} gap={3}>
+            <Grid gridTemplateColumns={[1, 2]} gap={3}>
               {metrics.map((metric) => (
                 <Card key={metric.label} padding={4} radius={2} shadow={1}>
-                  <Stack space={2}>
+                  <Stack gap={2}>
                     <Text size={1} muted>
                       {metric.label}
                     </Text>
@@ -166,9 +166,9 @@ export default function BlogDashboard() {
               ))}
             </Grid>
 
-            <Grid columns={[1, 2]} gap={4}>
+            <Grid gridTemplateColumns={[1, 2]} gap={4}>
               <Card padding={4} radius={2} shadow={1}>
-                <Stack space={4}>
+                <Stack gap={4}>
                   <Flex align="center" gap={2}>
                     <Heading size={2}>Recently updated</Heading>
                     <Badge tone="primary">{data.recent.length}</Badge>
@@ -177,7 +177,7 @@ export default function BlogDashboard() {
                 </Stack>
               </Card>
               <Card padding={4} radius={2} shadow={1}>
-                <Stack space={4}>
+                <Stack gap={4}>
                   <Flex align="center" gap={2}>
                     <Heading size={2}>Recently published</Heading>
                     <Badge tone="positive">{data.latestPublished.length}</Badge>

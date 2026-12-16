@@ -20,14 +20,14 @@ const testimonials = [
       "Anantnetra Technologies has proper expertise in AI automation with strong industry experience and an excellent foundation in the tech stack. We are proud to partner with Anantnetra Technologies and look forward to continued collaboration.",
     name: "Dr. Yili Qin",
     designation: "Ph.D. in AI & Robotics",
-    src: "/images/testimonials/testimonial-1.webp",
+    src: "/Test_one.WebP",
   },
   {
     quote:
       "We found Anantnetra Technologies’ cyber audit experience to be outstanding. Their cybersecurity team demonstrated great knowledge and expertise, delivering a detailed and high-quality audit report in minimal time. We truly appreciate their professionalism and efficiency.",
     name: "Alex S.",
     designation: "Project Manager, Cover",
-    src: "/images/testimonials/testimonial-2.webp",
+    src: "/Test_two.WebP",
   },
 ];
 
@@ -136,7 +136,7 @@ export function AnimatedTestimonialsDemo() {
                     >
                       <Image
                         src={item.src}
-                        alt={item.name}
+                        alt=""
                         fill
                         sizes="40px"
                         className="object-cover"

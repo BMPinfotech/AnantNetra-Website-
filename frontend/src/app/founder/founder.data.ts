@@ -170,20 +170,6 @@ export const founderProfile = {
       "We're at an early stage of this journey, and there's still a lot to build.",
     ],
   },
-  credibility: {
-    eyebrow: "FOUNDER PROFILE",
-    heading: "Background & Professional Interests",
-    education: "Computer Science – ICFAI University.",
-    leadership: "Coding Club Secretary.",
-    technicalInterests:
-      "Artificial Intelligence, Machine Learning, Cybersecurity, Software Engineering and Product Architecture.",
-    workAndParticipation: [
-      "WiDS Machine Learning Hackathon participation.",
-      "Technical research and exploratory engineering work.",
-      "Product and software development initiatives across QUANTIQEN and NetraSecure AI.",
-      "Consulting collaborations across AI, software architecture and cybersecurity.",
-    ],
-  },
   faqs: [
     {
       question: "Who is Parth Vyas?",

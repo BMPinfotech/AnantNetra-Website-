@@ -5,7 +5,6 @@ import { site } from "@/lib/site";
 
 import { FounderBuildingCompany } from "./components/FounderBuildingCompany";
 import { FounderCoreFocus } from "./components/FounderCoreFocus";
-import { FounderCredibility } from "./components/FounderCredibility";
 import { FounderCtaBanner } from "./components/FounderCtaBanner";
 import { FounderFaqSection } from "./components/FounderFaqSection";
 import { FounderHero } from "./components/FounderHero";
@@ -150,7 +149,6 @@ export default function FounderPage() {
       <FounderProducts />
       <FounderPrinciples />
       <FounderBuildingCompany />
-      <FounderCredibility />
       <FounderFaqSection />
       <FounderCtaBanner />
     </div>
