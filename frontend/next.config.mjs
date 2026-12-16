@@ -1,9 +1,9 @@
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sanity-cdn.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sanity-cdn.com;
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sanity-cdn.com https://core.sanity-cdn.com https://modules.sanity-cdn.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sanity-cdn.com https://modules.sanity-cdn.com;
   img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://i.pinimg.com https://upload.wikimedia.org https://cdn.simpleicons.org https://ui-avatars.com https://i.pravatar.cc https://cdn.sanity.io;
-  font-src 'self' data: https://fonts.gstatic.com https://sanity-cdn.com;
+  font-src 'self' data: https://fonts.gstatic.com https://sanity-cdn.com https://studio-static.sanity.io;
   connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? ' ws: http:' : ''};
   worker-src 'self' blob:;
   object-src 'none';
