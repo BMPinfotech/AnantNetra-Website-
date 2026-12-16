@@ -87,7 +87,7 @@ function HeroSection() {
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
     if (isDesktop) {
       const desktopFrame = window.requestAnimationFrame(() =>
-        setVideoSrc("/videos/hero.mp4"),
+        setVideoSrc("/video_hero.mp4"),
       );
       return () => window.cancelAnimationFrame(desktopFrame);
     }
@@ -95,7 +95,7 @@ function HeroSection() {
     // On mobile, let critical text/CSS/JS paint first, then load the compressed 480p hero video
     let cancelled = false;
     const enableVideo = () => {
-      if (!cancelled) setVideoSrc("/videos/hero-mobile.mp4");
+      if (!cancelled) setVideoSrc("/video_hero_mobile.mp4");
     };
 
     if ("requestIdleCallback" in window) {

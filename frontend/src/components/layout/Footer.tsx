@@ -269,7 +269,7 @@ function Footer() {
                 className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               >
                 <Image
-                  src="/images/brand/logo-light.svg"
+                  src="/lightLogo.svg"
                   alt=""
                   width={32}
                   height={32}

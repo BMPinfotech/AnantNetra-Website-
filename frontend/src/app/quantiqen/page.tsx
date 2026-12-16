@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Turn security intelligence into decisions your organization can act on. QUANTIQEN is Security Decision Infrastructure by AnantNetra Technologies.",
     url: "https://anantnetra.com/quantiqen",
     siteName: "AnantNetra",
-    images: [{ url: "/images/brand/logo.webp", width: 1200, height: 630, alt: "AnantNetra Technologies logo" }],
+    images: [{ url: "/logo.WebP", width: 1024, height: 1024, alt: "AnantNetra Technologies logo" }],
     locale: "en_US",
     type: "website",
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "QUANTIQEN — Security Decision Infrastructure | AnantNetra",
     description:
       "Security Decision Infrastructure to help teams prioritize and decide with confidence.",
-    images: ["/images/brand/logo.webp"],
+    images: ["/logo.WebP"],
   },
   alternates: {
     canonical: "https://anantnetra.com/quantiqen",

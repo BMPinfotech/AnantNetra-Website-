@@ -14,7 +14,7 @@ export function buildMetadata({
   description,
   path = "/",
   keywords = [],
-  image = "/images/brand/logo.webp",
+  image = "/logo.WebP",
 }: BuildMetadataOptions): Metadata {
   const url = new URL(path, site.url).toString();
 
@@ -33,8 +33,8 @@ export function buildMetadata({
       images: [
         {
           url: image,
-          width: 512,
-          height: 512,
+          width: 1024,
+          height: 1024,
           alt: site.name,
         },
       ],

@@ -10,6 +10,7 @@ import {
   MotionScrollParallax,
   VIEWPORT_BIDIRECTIONAL,
 } from "@/components/motion/MotionPrimitives";
+import { founderProfile } from "../../founder/founder.data";
 
 export function AboutFounderSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -36,8 +37,8 @@ export function AboutFounderSection() {
 
               <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line-dark bg-brand-surface shadow-2xl shadow-black/50">
                 <Image
-                  src="/images/founder/parth-vyas-founder-anantnetra.webp"
-                  alt="Parth Vyas, Founder and CTO of AnantNetra Technologies"
+                  src={founderProfile.photoUrl}
+                  alt={founderProfile.photoAlt}
                   width={1280}
                   height={853}
                   sizes="(max-width: 1024px) 100vw, 448px"

@@ -4,7 +4,7 @@ export const founderProfile = {
   role: "Founder & CTO — AnantNetra Technologies Private Limited",
   organization: "AnantNetra Technologies Private Limited",
   location: "Jaipur, Rajasthan, India",
-  photoUrl: "/images/founder/parth-vyas-founder-anantnetra.webp",
+  photoUrl: "/founder/founder.webp",
   photoAlt: "Parth Vyas, Founder and CTO of AnantNetra Technologies",
   linkedinUrl: "https://www.linkedin.com/in/parth-vyas-769b06206/",
   email: "parth@anantnetra.com",

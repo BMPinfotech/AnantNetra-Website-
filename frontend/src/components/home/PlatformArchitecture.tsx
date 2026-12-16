@@ -233,7 +233,7 @@ export default function PlatformArchitecture() {
                   <MotionFloat distance={4} duration={3.6}>
                     <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-[radial-gradient(circle,rgba(244,123,53,0.22)_0%,rgba(155,139,191,0.12)_55%,transparent_75%)]">
                       <Image
-                        src="/images/brand/logo-light.svg"
+                        src="/lightLogo.svg"
                         alt="AnantNetra logo"
                         width={64}
                         height={64}
@@ -243,7 +243,7 @@ export default function PlatformArchitecture() {
                   </MotionFloat>
                   {/* Subtle Mirror Reflection on Deck */}
                   <Image
-                    src="/images/brand/logo-light.svg"
+                    src="/lightLogo.svg"
                     alt=""
                     width={48}
                     height={48}
@@ -257,7 +257,7 @@ export default function PlatformArchitecture() {
             {/* Mobile/Tablet Centered Header (Visible < lg) */}
             <div className="flex items-center justify-center rounded-t-2xl border border-b-0 border-line-dark bg-brand-surface/65 px-4 py-4 lg:hidden">
               <Image
-                src="/images/brand/logo-light.svg"
+                src="/lightLogo.svg"
                 alt="AnantNetra logo"
                 width={40}
                 height={40}

@@ -48,7 +48,7 @@ const structuredData = {
       name: site.legalName,
       legalName: site.legalName,
       url: `${site.url}/`,
-      logo: `${site.url}/images/brand/logo.webp`,
+      logo: `${site.url}/logo.WebP`,
       foundingDate: "2026-03",
       description:
         "AnantNetra Technologies Private Limited is an India-based technology company focused on artificial intelligence, cybersecurity and product engineering.",

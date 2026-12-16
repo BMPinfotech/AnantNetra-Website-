@@ -37,7 +37,7 @@ export function ServiceJsonLd({
         "@id": orgId,
         name: site.legalName,
         url: `${site.url}/`,
-        logo: `${site.url}/images/brand/logo.webp`,
+        logo: `${site.url}/logo.WebP`,
         description:
           "AnantNetra Technologies Private Limited is an AI and cybersecurity-focused technology company building intelligent products, cybersecurity solutions, and consulting services.",
         email: site.email,

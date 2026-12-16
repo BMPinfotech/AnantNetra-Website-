@@ -411,7 +411,7 @@ const MobileMenu = memo(function MobileMenu({
           className="flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           <Image
-            src="/images/brand/logo-light.svg"
+            src="/lightLogo.svg"
             alt={`${site.name} logo`}
             width={40}
             height={40}
@@ -777,7 +777,7 @@ function ClientNavbar() {
               className="flex shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
             >
               <Image
-                src="/images/brand/logo-light.svg"
+                src="/lightLogo.svg"
                 alt={`${site.name} logo`}
                 width={44}
                 height={44}

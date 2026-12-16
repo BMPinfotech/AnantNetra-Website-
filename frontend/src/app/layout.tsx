@@ -59,9 +59,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/images/brand/logo.webp",
-        width: 1200,
-        height: 630,
+        url: "/logo.WebP",
+        width: 1024,
+        height: 1024,
         alt: `${site.name} logo`,
       },
     ],
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
     title: metadataTitle,
     description:
       "AnantNetra Technologies builds AI-powered products, cybersecurity solutions and scalable digital systems that help businesses solve complex challenges and operate with confidence.",
-    images: ["/images/brand/logo.webp"],
+    images: ["/logo.WebP"],
   },
   keywords: [
     "AnantNetra Technologies",
