@@ -16,18 +16,18 @@ const focusAreas = [
     id: "ai",
     title: "AI & Machine Learning",
     description:
-      "Building intelligent applications and exploring practical uses of AI.",
-    href: "/Services/IT-consult",
-    cta: "Explore AI Consulting",
+      "Developing AI-powered applications, intelligent automation and solutions that address real-world business needs.",
+    href: "/services/it-consulting",
+    cta: "Explore AI Solutions",
     icon: Brain,
   },
   {
     id: "security",
     title: "Cybersecurity",
     description:
-      "Working towards safer digital systems and better security decisions.",
-    href: "/Services/Cyber-security",
-    cta: "Explore Security Advisory",
+      "Helping organisations assess security risks, strengthen digital systems and make informed security decisions.",
+    href: "/services/cyber-security",
+    cta: "Explore Cybersecurity",
     icon: ShieldCheck,
   },
   {
@@ -35,7 +35,7 @@ const focusAreas = [
     title: "Software Engineering",
     description:
       "Turning ideas and requirements into useful digital products.",
-    href: "/Services",
+    href: "/services",
     cta: "Explore Engineering",
     icon: Code2,
   },
@@ -102,11 +102,11 @@ export function WhatWeDoSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-8 sm:py-10">
       <div className="brand-container">
         <MotionReveal className="mx-auto max-w-2xl text-center">
           <p className="brand-eyebrow text-brand-accent">OUR FOCUS</p>
-          <h2 className="brand-heading mt-3 text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+          <h2 className="brand-heading mt-3 text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
             Three areas. One direction.
           </h2>
         </MotionReveal>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, Building2, FileText, Mail, MapPin, ShieldCheck } from "lucide-react";
 
-import { ContactModalTrigger } from "@/app/components/ContactModal";
+import { ContactModalTrigger } from "@/components/common/ContactModal";
 import { ButtonLink } from "@/components/brand/ButtonLink";
 import { PageHero } from "@/components/brand/PageHero";
 import { Section } from "@/components/brand/Section";
@@ -49,7 +49,7 @@ export function LegalDocumentLayout({
         eyebrow={eyebrow}
         title={title}
         description={description}
-        className="pt-28 pb-16 md:pt-36 md:pb-24"
+        className="pt-24 pb-10 md:pt-28 md:pb-12"
       >
         <div className="flex flex-wrap items-center gap-3">
           {highlights.map((item) => (
@@ -77,7 +77,7 @@ export function LegalDocumentLayout({
         </div>
       </PageHero>
 
-      <Section tone="dark" className="py-14 md:py-20">
+      <Section tone="dark" className="py-10 md:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
           {/* Sticky Quick-Jump Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">

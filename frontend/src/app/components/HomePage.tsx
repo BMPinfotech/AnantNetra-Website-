@@ -10,7 +10,7 @@ import { ArrowRight, ArrowUpRight, Cpu, Layers, ShieldCheck } from "lucide-react
 // import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 import { scrollToTarget } from "@/components/motion/SmoothScrollProvider";
-import { useContactModal } from "./ContactModal";
+import { useContactModal } from "@/components/common/ContactModal";
 import { cn } from "@/lib/utils";
 
 const heroPillars = [
@@ -73,6 +73,8 @@ function HomePage() {
         </ContainerScroll>
       </section>
       */}
+
+      {/* <ProductsSection /> */}
     </div>
   );
 }
@@ -89,8 +91,10 @@ function HeroSection() {
   useEffect(() => {
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
     if (isDesktop) {
-      setVideoSrc("/video_hero.mp4");
-      return;
+      const desktopFrame = window.requestAnimationFrame(() =>
+        setVideoSrc("/video_hero.mp4"),
+      );
+      return () => window.cancelAnimationFrame(desktopFrame);
     }
 
     // On mobile, let critical text/CSS/JS paint first, then load the compressed 480p hero video

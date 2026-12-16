@@ -2,14 +2,14 @@ const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://i.pinimg.com https://upload.wikimedia.org https://cdn.simpleicons.org https://ui-avatars.com https://i.pravatar.cc;
+  img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://i.pinimg.com https://upload.wikimedia.org https://cdn.simpleicons.org https://ui-avatars.com https://i.pravatar.cc https://cdn.sanity.io;
   font-src 'self' data: https://fonts.gstatic.com;
   connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? ' ws: http:' : ''};
   worker-src 'self' blob:;
   object-src 'none';
   base-uri 'self';
   form-action 'self';
-  frame-ancestors 'none';
+  frame-ancestors 'self' https://*.sanity.io;
   upgrade-insecure-requests;
 `
     .replace(/\s{2,}/g, ' ')
@@ -32,6 +32,7 @@ const nextConfig = {
             { protocol: 'https', hostname: 'cdn.simpleicons.org' },
             { protocol: 'https', hostname: 'ui-avatars.com' },
             { protocol: 'https', hostname: 'i.pravatar.cc' },
+            { protocol: 'https', hostname: 'cdn.sanity.io' },
         ],
     },
     experimental: {
@@ -74,6 +75,46 @@ const nextConfig = {
                         value: 'public, max-age=86400, stale-while-revalidate=604800',
                     },
                 ],
+            },
+        ];
+    },
+    async rewrites() {
+        if (process.env.NODE_ENV !== 'development') {
+            return [];
+        }
+
+        return [
+            {
+                source: '/studio',
+                destination: 'http://localhost:3333/studio/',
+            },
+            {
+                source: '/studio/:path*',
+                destination: 'http://localhost:3333/studio/:path*',
+            },
+        ];
+    },
+    async redirects() {
+        return [
+            {
+                source: '/Services/IT-consult',
+                destination: '/services/it-consulting',
+                permanent: true,
+            },
+            {
+                source: '/Services/Busniessconsult',
+                destination: '/services/business-consulting',
+                permanent: true,
+            },
+            {
+                source: '/PrivacyPolicy',
+                destination: '/privacy-policy',
+                permanent: true,
+            },
+            {
+                source: '/netrasecure',
+                destination: '/netrasecure-ai',
+                permanent: true,
             },
         ];
     },

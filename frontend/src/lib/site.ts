@@ -7,9 +7,10 @@ export const site = {
   tagline: "Beyond Technology. Towards Tomorrow.",
   description:
     "Beyond Technology. Towards Tomorrow.",
-  email: "Contact@anantnetra.com",
+  email: "parth@anantnetra.com",
   phone: "+91 87695 12003",
   phoneHref: "tel:+918769512003",
+  whatsappHref: "https://wa.me/918769512003",
   location: "Jaipur, Rajasthan, India",
   copyright:
     "© 2026 ANANTNETRA TECHNOLOGIES PVT LTD. All rights reserved.",
@@ -50,13 +51,18 @@ export const mainNavigation = [
     items: [
       {
         label: "Cybersecurity",
-        href: "/Services/Cyber-security",
+        href: "/services/cyber-security",
         description: "Assessments, audits and practical security advisory.",
       },
       {
         label: "Technology Consulting",
-        href: "/Services/IT-consult",
+        href: "/services/it-consulting",
         description: "Strategy, engineering and cloud architecture.",
+      },
+      {
+        label: "Business Consultancy",
+        href: "/services/business-consulting",
+        description: "Strategy, market research and growth planning.",
       },
       {
         label: "Incident Response",

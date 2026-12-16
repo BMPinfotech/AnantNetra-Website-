@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Terms & Conditions | AnantNetra Technologies",
   description:
     "Read the Terms of Use and Terms & Conditions governing your access to AnantNetra Technologies websites, software products, and consulting services.",
-  path: "/Terms",
+  path: "/terms",
   keywords: [
     "Terms and Conditions",
     "Terms of Use",
@@ -234,7 +234,7 @@ export default function TermsAndConditionsPage() {
       summaryTitle="TERMS OF USE (ToU)"
       summaryText="This Terms of Use (“ToU”) governs your use of services provided by AnantNetra Technologies (“Service Provider”), an IT and Business Consultancy Company founded in 2023, headquartered in Rajasthan, India. By using our website or services, you agree to these Terms."
       companionLabel="Read Privacy Policy"
-      companionHref="/PrivacyPolicy"
+      companionHref="/privacy-policy"
       highlights={[
         { label: "Jurisdiction", value: "Rajasthan, India" },
         { label: "Arbitration", value: "Jaipur (Act, 1996)" },

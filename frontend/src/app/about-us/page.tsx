@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/logo.WebP",
+        url: "/images/brand/logo.webp",
         width: 1200,
         height: 630,
         alt: "AnantNetra Technologies company introduction",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "About AnantNetra | Building Practical AI & Cybersecurity Technology",
     description:
       "We are AnantNetra Technologies. Founded in 2026, we build practical technology across AI, cybersecurity, and software development.",
-    images: ["/logo.WebP"],
+    images: ["/images/brand/logo.webp"],
   },
   robots: {
     index: true,
@@ -66,7 +66,7 @@ const structuredData = {
       "@id": "https://anantnetra.com/#organization",
       name: "AnantNetra Technologies Private Limited",
       url: "https://anantnetra.com/",
-      logo: "https://anantnetra.com/logo.WebP",
+      logo: "https://anantnetra.com/images/brand/logo.webp",
       description:
         "An India-based technology company working across artificial intelligence, cybersecurity, and software development.",
       foundingDate: "2026",
@@ -79,7 +79,7 @@ const structuredData = {
         addressRegion: "Rajasthan",
         addressCountry: "IN",
       },
-      email: "contact@anantnetra.com",
+      email: "parth@anantnetra.com",
       telephone: site.phone,
       sameAs: [
         site.social.linkedin,
@@ -92,9 +92,9 @@ const structuredData = {
       "@type": "Person",
       "@id": "https://anantnetra.com/founder#parth-vyas",
       name: "Parth Vyas",
-      jobTitle: "Founder",
+      jobTitle: "Founder & CTO",
       url: "https://anantnetra.com/founder",
-      image: "https://anantnetra.com/founder/founder.webp",
+      image: "https://anantnetra.com/images/founder/parth-vyas-founder-anantnetra.webp",
       worksFor: {
         "@id": "https://anantnetra.com/#organization",
       },

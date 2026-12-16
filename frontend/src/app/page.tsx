@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import HomePage from "@/app/components/HomePage";
-import PageContent from "./page-content";
+import HeroSection from "@/components/home/HeroSection";
+import HomeContent from "@/components/home/HomeContent";
 import { buildMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildMetadata({
@@ -29,8 +29,8 @@ export default function Page() {
         className="brand-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-[0.14]"
       />
       <div className="relative z-10">
-        <HomePage />
-        <PageContent />
+        <HeroSection />
+        <HomeContent />
       </div>
     </div>
   );

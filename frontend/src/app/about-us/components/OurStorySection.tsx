@@ -14,8 +14,10 @@ export function OurStorySection() {
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      setDisplayYear(2026);
-      return;
+      const reducedMotionFrame = window.requestAnimationFrame(() =>
+        setDisplayYear(2026),
+      );
+      return () => window.cancelAnimationFrame(reducedMotionFrame);
     }
     if (!inView) return;
 
@@ -39,7 +41,7 @@ export function OurStorySection() {
   }, [inView, prefersReducedMotion]);
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-8 sm:py-10">
       <div className="brand-container">
         {/* Subtle Zoom-In Container on Viewport Entry */}
         <m.div
@@ -130,7 +132,7 @@ export function OurStorySection() {
                 </m.span>
 
                 <span className="relative mt-3 font-mono text-[11px] tracking-[0.14em] text-brand-muted">
-                  Jaipur · India
+                 INCORPORATED 2026 · JAIPUR · INDIA
                 </span>
               </div>
             </div>
@@ -144,15 +146,15 @@ export function OurStorySection() {
               className="lg:col-span-7"
             >
               <p className="brand-eyebrow text-brand-accent">HOW IT STARTED</p>
-              <h2 className="brand-heading mt-3 text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+              <h2 className="brand-heading mt-3 text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
                 Every good idea starts with a question.
               </h2>
 
               <div className="mt-5 space-y-4 text-sm leading-relaxed text-brand-muted sm:text-base md:text-[17px]">
                 <p className="text-brand-text/95">
-                  AnantNetra began in 2026 with a simple ambition: build useful
-                  technology, solve real problems and keep pushing what is
-                  possible.
+                  AnantNetra&apos;s journey began in 2025 with a simple ambition: to build useful technology, solve real
+problems and keep pushing what is possible. The venture was formally incorporated as AnantNetra
+Technologies Private Limited in March 2026
                 </p>
                 <p>
                   Today, we are working on products and solutions across AI,
@@ -165,7 +167,7 @@ export function OurStorySection() {
                   className="h-4 w-4 shrink-0 text-brand-accent"
                   aria-hidden="true"
                 />
-                <span>Founded in 2026. Built with purpose.</span>
+                <span>Started in 2025. Incorporated in 2026. Built with purpose.</span>
               </div>
             </m.div>
           </div>

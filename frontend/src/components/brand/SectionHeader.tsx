@@ -35,7 +35,7 @@ export function SectionHeader({
 
       <h2
         className={cn(
-          "brand-heading max-w-3xl text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]",
+          "brand-heading max-w-3xl text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]",
           titleClassName,
         )}
       >

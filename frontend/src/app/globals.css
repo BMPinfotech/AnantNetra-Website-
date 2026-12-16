@@ -227,10 +227,10 @@
 
 .brand-display {
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(1.875rem, 4.5vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 

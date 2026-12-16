@@ -22,8 +22,10 @@ export function InitialPageLoader() {
     ).matches;
 
     if (reducedMotion) {
-      setDismissed(true);
-      return;
+      const reducedMotionFrame = window.requestAnimationFrame(() =>
+        setDismissed(true),
+      );
+      return () => window.cancelAnimationFrame(reducedMotionFrame);
     }
 
     let rafId = 0;

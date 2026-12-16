@@ -6,9 +6,6 @@ import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {blogStructure} from './structure'
 
-const previewUrl =
-  process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:3000'
-
 export default defineConfig({
   name: 'default',
   title: 'AnantNetra-Blog',
@@ -20,7 +17,7 @@ export default defineConfig({
     structureTool({structure: blogStructure}),
     presentationTool({
       previewUrl: {
-        initial: new URL('/blog', previewUrl).toString(),
+        initial: 'http://localhost:3000/blog',
         previewMode: {
           enable: '/api/draft-mode/enable',
           shareAccess: false,

@@ -28,7 +28,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden border-b border-line-dark bg-brand-ink py-20 text-brand-text md:py-28",
+        "relative overflow-hidden border-b border-line-dark bg-brand-ink py-16 text-brand-text md:py-20",
         className,
       )}
     >

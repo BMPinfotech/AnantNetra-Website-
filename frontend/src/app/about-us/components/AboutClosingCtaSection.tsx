@@ -8,7 +8,7 @@ import { EASE_OUT_EXPO, MotionReveal } from "@/components/motion/MotionPrimitive
 
 export function AboutClosingCtaSection() {
   return (
-    <section className="py-12 sm:py-16">
+    <section className="py-8 sm:py-10">
       <div className="brand-container">
         <MotionReveal>
           <div className="relative overflow-hidden rounded-3xl border border-line-dark bg-gradient-to-br from-brand-surface/50 via-brand-surface/20 to-brand-ink p-8 text-center sm:p-12">
@@ -18,7 +18,7 @@ export function AboutClosingCtaSection() {
             />
 
             <div className="relative mx-auto max-w-2xl">
-              <h2 className="brand-heading text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+              <h2 className="brand-heading text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
                 Have an idea? Let&apos;s build something useful.
               </h2>
               <p className="brand-prose mt-4 text-sm leading-relaxed sm:text-base md:text-[17px]">

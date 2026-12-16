@@ -28,7 +28,7 @@ export function Section({
     <section
       id={id}
       className={cn(
-        "relative w-full scroll-mt-24 py-11 sm:py-16 md:py-24",
+        "relative w-full scroll-mt-24 py-8 sm:py-10 md:py-12",
         toneClasses[tone],
         className,
       )}

@@ -1,11 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import EventsHero from "./EventsHero";
-import EventCard from "./EventCard";
-import RegistrationModal from "./RegistrationModal";
-// import SpeakerSection from "./SpeakerSection";
-import AgendaSection from "./AgendaSection";
-// import PastEventsGallery from "./PastEventsGallery";
+import EventsHero from "./components/EventsHero";
+import EventCard from "./components/EventCard";
+import RegistrationModal from "./components/RegistrationModal";
+// import SpeakerSection from "./components/SpeakerSection";
+import AgendaSection from "./components/AgendaSection";
+// import PastEventsGallery from "./components/PastEventsGallery";
 import { MotionReveal } from "@/components/motion/MotionPrimitives";
 
 interface ISelectedEventRegister {
@@ -28,9 +28,9 @@ interface ISelectedEventRegister {
 //         isOnline: false,
 //         registrationLink: "https://anantnetra.com/register/cyber-summit-2026",
 //         speakers: [
-//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-//             { name: "Khushi Kumari", designation: "AI Engineer", photo: "/images/Khushi Pic.WebP" },
-//             { name: "Vamasikrishna", designation: "AI Engineer", photo: "/images/Vamsi.WebP" }
+//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+//             { name: "Khushi Kumari", designation: "AI Engineer", photo: "/images/team/khushi-kumari.webp" },
+//             { name: "Vamasikrishna", designation: "AI Engineer", photo: "/images/team/vamsi.webp" }
 //         ],
 //         agenda: [
 //             { time: "Topic 1", activity: "Keynote: Securing the Quantum Era", description: "Discussion on universal digital defense mechanisms and the upcoming roadmap." },
@@ -51,9 +51,9 @@ interface ISelectedEventRegister {
 //         isOnline: true,
 //         registrationLink: "https://anantnetra.com/webinar/ai-transform-2026",
 //         speakers: [
-//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-//             { name: "Puneet Soni", designation: "Tech Operations Manager", photo: "/images/Puneet-Image.WebP" },
-//             { name: "Vaibhav Maheshwari", designation: "Tech Operations Manager", photo: "/images/Vaibhav-Image.WebP" }
+//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+//             { name: "Puneet Soni", designation: "Tech Operations Manager", photo: "/images/team/puneet.webp" },
+//             { name: "Vaibhav Maheshwari", designation: "Tech Operations Manager", photo: "/images/team/vaibhav.webp" }
 
 //         ],
 //         agenda: [
@@ -74,9 +74,9 @@ interface ISelectedEventRegister {
 //         isOnline: false,
 //         registrationLink: "https://anantnetra.com/events/cloud-migration-2026",
 //         speakers: [
-//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-//             { name: "Vinit Soni", designation: "Software Engineer", photo: "/images/Vinit-Image.WebP" },
-//             { name: "Disha Mali", designation: "Sales Manager", photo: "/images/Disha-Image.WebP" }
+//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+//             { name: "Vinit Soni", designation: "Software Engineer", photo: "/images/team/vinit.webp" },
+//             { name: "Disha Mali", designation: "Sales Manager", photo: "/images/team/disha.webp" }
 
 //         ],
 //         agenda: [
@@ -97,8 +97,8 @@ interface ISelectedEventRegister {
 //         isOnline: true,
 //         registrationLink: "https://anantnetra.com/events/blockchain-sec-2026",
 //         speakers: [
-//             { name: "Tanmai S", designation: "Digital Marketing Specialist", photo: "/images/Tanmai.WebP" },
-//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" }
+//             { name: "Tanmai S", designation: "Digital Marketing Specialist", photo: "/images/team/tanmai.webp" },
+//             { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" }
 
 //         ],
 //         agenda: [
@@ -113,7 +113,7 @@ const mockUpcomingEvents = [
     id: 1,
     title: "Jaipur startup networking meetup",
     description: "Connect with ambitious founders, entrepreneurs, and business owners to exchange ideas, build meaningful relationships, and grow together. Share your journey, gain valuable insights, and become part of Jaipur's thriving startup ecosystem.",
-    banner: "/event/jaipur.webp",
+    banner: "/images/events/jaipur.webp",
     date: "15 AUGUST 2026",
     day: "FRIDAY",
     fee: "399",
@@ -147,9 +147,9 @@ const mockUpcomingEvents = [
     footerMessage: "Don't miss out on this opportunity to connect, learn and grow together!",
     contactEmail: "contact@anantnetra.com",
     speakers: [
-      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-      { name: "Khushi Kumari", designation: "AI Engineer", photo: "/images/Khushi Pic.WebP" },
-      { name: "Vamasikrishna", designation: "AI Engineer", photo: "/images/Vamsi.WebP" }
+      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+      { name: "Khushi Kumari", designation: "AI Engineer", photo: "/images/team/khushi-kumari.webp" },
+      { name: "Vamasikrishna", designation: "AI Engineer", photo: "/images/team/vamsi.webp" }
     ],
     agenda: [
       { time: "Topic 1", activity: "Keynote: Securing the Quantum Era", description: "Discussion on universal digital defense mechanisms and the upcoming roadmap." },
@@ -170,9 +170,9 @@ const mockUpcomingEvents = [
     isOnline: true,
     registrationLink: "https://anantnetra.com/webinar/ai-transform-2026",
     speakers: [
-      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-      { name: "Puneet Soni", designation: "Tech Operations Manager", photo: "/images/Puneet-Image.WebP" },
-      { name: "Vaibhav Maheshwari", designation: "Tech Operations Manager", photo: "/images/Vaibhav-Image.WebP" }
+      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+      { name: "Puneet Soni", designation: "Tech Operations Manager", photo: "/images/team/puneet.webp" },
+      { name: "Vaibhav Maheshwari", designation: "Tech Operations Manager", photo: "/images/team/vaibhav.webp" }
     ],
     agenda: [
       { time: "Topic 1", activity: "Introduction to AI in SaaS", description: "Discussion of current trends and market shifts in AI." },
@@ -192,9 +192,9 @@ const mockUpcomingEvents = [
     isOnline: false,
     registrationLink: "https://anantnetra.com/events/cloud-migration-2026",
     speakers: [
-      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" },
-      { name: "Vinit Soni", designation: "Software Engineer", photo: "/images/Vinit-Image.WebP" },
-      { name: "Disha Mali", designation: "Sales Manager", photo: "/images/Disha-Image.WebP" }
+      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" },
+      { name: "Vinit Soni", designation: "Software Engineer", photo: "/images/team/vinit.webp" },
+      { name: "Disha Mali", designation: "Sales Manager", photo: "/images/team/disha.webp" }
     ],
     agenda: [
       { time: "Topic 1", activity: "Opening Remarks & Strategy", description: "Discussion on current cloud landscape and strategy formulations." },
@@ -214,8 +214,8 @@ const mockUpcomingEvents = [
     isOnline: true,
     registrationLink: "https://anantnetra.com/events/blockchain-sec-2026",
     speakers: [
-      { name: "Tanmai S", designation: "Digital Marketing Specialist", photo: "/images/Tanmai.WebP" },
-      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/Parth-Image.WebP" }
+      { name: "Tanmai S", designation: "Digital Marketing Specialist", photo: "/images/team/tanmai.webp" },
+      { name: "Parth Vyas", designation: "CTO, AnantNetra", photo: "/images/team/parth.webp" }
     ],
     agenda: [
       { time: "Topic 1", activity: "The State of DeFi Security", description: "Discussion on major hacks of 2025 and exploring lessons learned." },
@@ -304,14 +304,14 @@ export default function EventsPage() {
     };
 
     return (
-        <div className="min-h-screen pt-20 bg-brand-ink text-brand-text">
+        <div className="min-h-screen pt-16 bg-brand-ink text-brand-text">
             <EventsHero />
 
             {/* Upcoming Events Section */}
-            <section className="py-20 brand-container">
-                <MotionReveal className="flex flex-col md:flex-row items-center justify-between mb-12 gap-4">
+            <section className="py-10 md:py-12 brand-container">
+                <MotionReveal className="flex flex-col md:flex-row items-center justify-between mb-8 gap-4">
                     <div>
-                        <h2 className="text-3xl md:text-4xl font-bold text-brand-text mb-4">
+                        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-brand-text mb-3">
                             Upcoming <span className="brand-text-gradient">Events</span>
                         </h2>
                         <p className="text-brand-muted">Discover what&apos;s happening next at AnantNetra.</p>

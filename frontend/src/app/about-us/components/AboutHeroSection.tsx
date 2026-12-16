@@ -36,7 +36,7 @@ export function AboutHeroSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-brand-ink pt-28 pb-16 sm:pt-36 sm:pb-20">
+    <section className="relative overflow-hidden bg-brand-ink pt-24 pb-10 sm:pt-28 sm:pb-12">
       {/* Subtle Animated Dark-Purple Background Gradient */}
       <m.div
         aria-hidden="true"
@@ -129,7 +129,7 @@ export function AboutHeroSection() {
           </div>
 
           {/* 2-Line Revealed Headline matching Home page scale */}
-          <h1 className="mx-auto mt-4 max-w-3xl lg:max-w-4xl font-heading text-[1.65rem] leading-[1.16] font-bold tracking-tight text-center text-brand-text sm:text-4xl md:text-[2.75rem] lg:text-[3.25rem]">
+          <h1 className="mx-auto mt-4 max-w-3xl lg:max-w-4xl font-heading text-3xl leading-[1.14] font-bold tracking-tight text-center text-brand-text sm:text-4xl md:text-[2.75rem] lg:text-[3.25rem]">
             {headlineLines.map((line, index) => (
               <span key={line.text} className="block overflow-hidden">
                 <m.span

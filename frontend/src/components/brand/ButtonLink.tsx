@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import { useContactModal } from "@/app/components/ContactModal";
+import { useContactModal } from "@/components/common/ContactModal";
 import { scrollToTarget } from "@/components/motion/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
 

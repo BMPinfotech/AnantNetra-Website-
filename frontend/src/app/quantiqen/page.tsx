@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-import QuantiqenHero from "./QuantiqenHero";
-import ProblemAndSDI from "./ProblemAndSDI";
-import CapabilitiesAndWho from "./CapabilitiesAndWho";
-import PricingSection from "./PricingSection";
-import FaqSectionQ from "./FaqSectionQ";
-
-const SignalIntakeEngine = dynamic(() => import("./SignalIntakeEngine"), {
-  loading: () => <div className="min-h-[18rem]" />,
-});
-const CoreLayer = dynamic(() => import("./CoreLayer"), {
-  loading: () => <div className="min-h-[18rem]" />,
-});
-const BuiltDifferent = dynamic(() => import("./BuiltDifferent"), {
-  loading: () => <div className="min-h-[18rem]" />,
-});
-const IndiaMoat = dynamic(() => import("./IndiaMoat"), {
-  loading: () => <div className="min-h-[18rem]" />,
-});
-const Integrations = dynamic(() => import("./Integrations"), {
-  loading: () => <div className="min-h-[12rem]" />,
-});
-const QuantiqenFooter = dynamic(() => import("./QuantiqenFooter"), {
-  loading: () => <div className="min-h-[12rem]" />,
-});
+import QuantiqenHero from "./components/QuantiqenHero";
+import ProblemAndSDI from "./components/ProblemAndSDI";
+import PricingSection from "./components/PricingSection";
+import QuantiqenFaqSection from "./components/QuantiqenFaqSection";
+import CoreLayer from "./components/CoreLayer";
+import BuiltDifferent from "./components/BuiltDifferent";
+import IndiaMoat from "./components/IndiaMoat";
+import Integrations from "./components/Integrations";
+import QuantiqenFooter from "./components/QuantiqenFooter";
 
 export const metadata: Metadata = {
   title: "QUANTIQEN — Security Decision Infrastructure | AnantNetra",
@@ -35,7 +19,7 @@ export const metadata: Metadata = {
       "Turn security intelligence into decisions your organization can act on. QUANTIQEN is Security Decision Infrastructure by AnantNetra Technologies.",
     url: "https://anantnetra.com/quantiqen",
     siteName: "AnantNetra",
-    images: [{ url: "/logo.WebP", width: 1200, height: 630, alt: "AnantNetra Technologies logo" }],
+    images: [{ url: "/images/brand/logo.webp", width: 1200, height: 630, alt: "AnantNetra Technologies logo" }],
     locale: "en_US",
     type: "website",
   },
@@ -44,7 +28,7 @@ export const metadata: Metadata = {
     title: "QUANTIQEN — Security Decision Infrastructure | AnantNetra",
     description:
       "Security Decision Infrastructure to help teams prioritize and decide with confidence.",
-    images: ["/logo.WebP"],
+    images: ["/images/brand/logo.webp"],
   },
   alternates: {
     canonical: "https://anantnetra.com/quantiqen",
@@ -87,12 +71,13 @@ export default function QuantiqenPage() {
       <CoreLayer />
       {/* <CapabilitiesAndWho /> */}
       <PricingSection />
-      <FaqSectionQ />
+      <QuantiqenFaqSection />
       {/* Existing sections (preserved) */}
       {/* <SignalIntakeEngine /> */}
       <BuiltDifferent />
       <IndiaMoat />
       <Integrations />
+      {/* <QuantiqenFaq /> */}
       <QuantiqenFooter />
       {/* <Footer /> */}
     </div>

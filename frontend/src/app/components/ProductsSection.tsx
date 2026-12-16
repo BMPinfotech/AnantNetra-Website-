@@ -35,14 +35,14 @@ const products: Product[] = [
     description:
       "Security information is useful only when people can understand what matters and decide what to do next. QUANTIQEN is being developed to help organizations assess security risks, understand their business impact and prioritize security decisions through a structured, API-first approach.",
     highlights: [
-      "Security risk assessment",
-      "Risk intelligence and prioritization",
+      "Security risk assessment ",
+      "Risk intelligence and prioritization ",
       "Security API and integrations",
-      "Decision support and recommendations",
+      "Decision support and recommendations ",
     ],
     status: "available",
     statusLabel: "Available",
-    ctaLabel: "Explore QUANTIQEN",
+    ctaLabel: "Explore QUANTIQEN → ",
     ctaHref: "/quantiqen",
     ctaVariant: "primary",
   },
@@ -50,16 +50,16 @@ const products: Product[] = [
     name: "NetraSecure AI",
     category: "Cybersecurity guidance for everyday digital life.",
     description:
-      "Cybersecurity should be easier to understand and access. NetraSecure AI is being developed to help people and businesses recognize digital risks, check suspicious URLs and find practical cybersecurity guidance.",
+      "Cybersecurity should be easier to understand and access. NetraSecure AI is being developed to help people and businesses recognize digital risks, check suspicious URLs and find practical cybersecurity guidance. ",
     highlights: [
       "AI-assisted cybersecurity guidance",
       "Suspicious URL assessment",
-      "Cybersecurity awareness resources",
-      "Practical digital safety support",
+      "Cybersecurity awareness resources ",
+      "Practical digital safety support ",
     ],
     status: "coming-soon",
-    statusLabel: "In Development",
-    ctaLabel: "Join the Waitlist",
+    statusLabel: "Coming Soon",
+    ctaLabel: "In Development ",
     ctaHref: "/netrasecure-ai",
     ctaVariant: "secondary",
     note: "Product preview only — no purchase is available yet.",
@@ -82,7 +82,7 @@ export default function ProductsSection() {
     >
       <MotionReveal>
         <SectionHeader
-          eyebrow="Products We Are Building"
+          eyebrow="Our Products"
           title="Technology designed around real-world challenges."
           description="We are developing our own products to address important gaps in AI and cybersecurity. Each product has a clear purpose, with a focus on practical use rather than unnecessary complexity."
         />

@@ -8,12 +8,13 @@ import "./globals.css";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { GlobalCursorGlow } from "@/components/motion/GlobalCursorGlow";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
-import { ThemeProvider } from "./components/ThemeProvider";
-import ClientNavbar from "./components/Navbar";
-import { ContactModalProvider } from "./components/ContactModal";
-import LayoutFooter from "./components/LayoutFooter";
-import { Chatbot } from "./components/DynamicChatbot";
+import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import ClientNavbar from "@/components/layout/Navbar";
+import { ContactModalProvider } from "@/components/common/ContactModal";
+import LayoutFooter from "@/components/layout/LayoutFooter";
+import { Chatbot } from "@/components/layout/DynamicChatbot";
 import { InitialPageLoader } from "@/components/brand/InitialPageLoader";
+import { SanityLive } from "@/sanity/lib/live";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/logo.WebP",
+        url: "/images/brand/logo.webp",
         width: 1200,
         height: 630,
         alt: `${site.name} logo`,
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
     title: metadataTitle,
     description:
       "AnantNetra Technologies builds AI-powered products, cybersecurity solutions and scalable digital systems that help businesses solve complex challenges and operate with confidence.",
-    images: ["/logo.WebP"],
+    images: ["/images/brand/logo.webp"],
   },
   keywords: [
     "AnantNetra Technologies",
@@ -141,6 +142,7 @@ export default function RootLayout({
         `}
           </Script>
         </ThemeProvider>
+        <SanityLive />
       </body>
     </html>
   );

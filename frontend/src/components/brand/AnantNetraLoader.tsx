@@ -44,7 +44,7 @@ export function AnantNetraLoader({
           className="absolute inset-0 rounded-full border-2 border-line-dark border-t-brand-accent animate-spin"
         />
         <Image
-          src="/lightLogo.svg"
+          src="/images/brand/logo-light.svg"
           alt={site.name}
           width={32}
           height={32}

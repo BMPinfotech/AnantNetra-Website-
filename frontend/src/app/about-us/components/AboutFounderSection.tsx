@@ -15,7 +15,7 @@ export function AboutFounderSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="py-10 sm:py-14">
+    <section className="py-8 sm:py-10">
       <div className="brand-container">
         <div className="overflow-hidden rounded-3xl border border-line-dark bg-gradient-to-br from-brand-surface/45 via-brand-surface/20 to-brand-ink/85 p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
@@ -36,8 +36,8 @@ export function AboutFounderSection() {
 
               <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-line-dark bg-brand-surface shadow-2xl shadow-black/50">
                 <Image
-                  src="/founder/founder.webp"
-                  alt="Parth Vyas, Founder of AnantNetra Technologies"
+                  src="/images/founder/parth-vyas-founder-anantnetra.webp"
+                  alt="Parth Vyas, Founder and CTO of AnantNetra Technologies"
                   width={1280}
                   height={853}
                   sizes="(max-width: 1024px) 100vw, 448px"
@@ -67,8 +67,8 @@ export function AboutFounderSection() {
               <p className="brand-eyebrow text-brand-accent">
                 THE PERSON BEHIND ANANTNETRA
               </p>
-              <h2 className="brand-heading mt-3 text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
-                Building is a journey. We are just getting started.
+              <h2 className="brand-heading mt-3 text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+               Building technology that solves real problems
               </h2>
 
               <h3 className="mt-5 font-heading text-lg font-semibold text-brand-text">

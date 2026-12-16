@@ -204,11 +204,11 @@ export function OurProductsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="our-products" className="scroll-mt-24 py-10 sm:py-14">
+    <section id="our-products" className="scroll-mt-24 py-8 sm:py-10">
       <div className="brand-container">
         <MotionReveal className="mx-auto max-w-2xl text-center">
           <p className="brand-eyebrow text-brand-accent">OUR PRODUCTS</p>
-          <h2 className="brand-heading mt-3 text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
+          <h2 className="brand-heading mt-3 text-2xl sm:text-3xl leading-tight text-brand-text md:text-4xl lg:text-[2.75rem]">
             Ideas are important. Working products matter more.
           </h2>
         </MotionReveal>
@@ -245,9 +245,8 @@ export function OurProductsSection() {
                   to do with it.
                 </p>
                 <p>
-                  QUANTIQEN helps organisations assess security risks,
-                  understand their business impact and make more informed
-                  decisions.
+                 QUANTIQEN transforms security findings into prioritised risk insights and actionable recommendations,
+helping organisations understand what matters and decide what to address first.
                 </p>
               </div>
 

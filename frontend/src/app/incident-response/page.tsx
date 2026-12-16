@@ -102,15 +102,15 @@ const IncidentResponsePage = () => {
                                 <ShieldAlert className="w-3 h-3" />
                                 Critical Response Unit
                             </div>
-                            <h1 className="text-xl md:text-3xl font-black text-brand-text mb-2 tracking-tight">Report an Incident</h1>
-                            <p className="text-brand-muted text-[11px] md:text-xs font-medium px-4">Instant support from our global security operations center</p>
+                            <h1 className="text-2xl md:text-3xl font-black text-brand-text mb-2 tracking-tight">Report an Incident</h1>
+                            <p className="text-brand-muted text-xs sm:text-sm font-medium px-4">Instant support from our global security operations center</p>
                         </div>
 
                         {/* Form */}
                         <form onSubmit={handleSubmit} className="space-y-4">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="first_name" className="text-[10px] font-bold text-brand-muted ml-1">First Name*</Label>
+                                    <Label htmlFor="first_name" className="text-xs font-bold text-brand-muted ml-1">First Name*</Label>
                                     <Input
                                         id="first_name"
                                         name="first_name"
@@ -120,7 +120,7 @@ const IncidentResponsePage = () => {
                                     />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="last_name" className="text-[10px] font-bold text-brand-muted ml-1">Last Name*</Label>
+                                    <Label htmlFor="last_name" className="text-xs font-bold text-brand-muted ml-1">Last Name*</Label>
                                     <Input
                                         id="last_name"
                                         name="last_name"
@@ -133,7 +133,7 @@ const IncidentResponsePage = () => {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="email" className="text-[10px] font-bold text-brand-muted ml-1">Work Email*</Label>
+                                    <Label htmlFor="email" className="text-xs font-bold text-brand-muted ml-1">Work Email*</Label>
                                     <Input
                                         id="email"
                                         name="email"
@@ -144,7 +144,7 @@ const IncidentResponsePage = () => {
                                     />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <Label htmlFor="phone" className="text-[10px] font-bold text-brand-muted ml-1">Phone Number*</Label>
+                                    <Label htmlFor="phone" className="text-xs font-bold text-brand-muted ml-1">Phone Number*</Label>
                                     <Input
                                         id="phone"
                                         name="phone"
@@ -156,9 +156,9 @@ const IncidentResponsePage = () => {
                             </div>
 
                             <div className="space-y-1.5">
-                                <Label className="text-[10px] font-bold text-brand-muted ml-1">Incident Type*</Label>
+                                <Label htmlFor="incident_type" className="text-xs font-bold text-brand-muted ml-1">Incident Type*</Label>
                                 <Select name="incident_type" required>
-                                    <SelectTrigger className="bg-brand-ink/70 border-line-dark text-brand-text focus:border-brand-accent h-10 text-xs rounded-xl transition-all">
+                                    <SelectTrigger id="incident_type" className="bg-brand-ink/70 border-line-dark text-brand-text focus:border-brand-accent h-10 text-xs rounded-xl transition-all">
                                         <SelectValue placeholder="What happened?" />
                                     </SelectTrigger>
                                     <SelectContent className="bg-popover border border-line-dark text-brand-text rounded-xl shadow-2xl z-[110] min-w-[var(--radix-select-trigger-width)]">
@@ -174,7 +174,7 @@ const IncidentResponsePage = () => {
                             </div>
 
                             <div className="space-y-1.5">
-                                <Label htmlFor="message" className="text-[10px] font-bold text-brand-muted ml-1">Brief Description*</Label>
+                                <Label htmlFor="message" className="text-xs font-bold text-brand-muted ml-1">Brief Description*</Label>
                                 <Textarea
                                     id="message"
                                     name="message"
@@ -200,10 +200,12 @@ const IncidentResponsePage = () => {
                             <AnimatePresence>
                                 {result && (
                                     <m.div
+                                        role="status"
+                                        aria-live="polite"
                                         initial={{ opacity: 0, height: 0 }}
                                         animate={{ opacity: 1, height: "auto" }}
                                         exit={{ opacity: 0, height: 0 }}
-                                        className={`p-3 rounded-lg border text-[10px] font-medium text-center ${result.includes("successfully")
+                                        className={`p-3 rounded-lg border text-xs font-medium text-center ${result.includes("successfully")
                                             ? "bg-brand-accent/15 border-brand-accent/30 text-brand-accent"
                                             : "bg-destructive/15 border-destructive/30 text-destructive"
                                             }`}
@@ -218,12 +220,12 @@ const IncidentResponsePage = () => {
                     <div className="bg-brand-ink/50 px-5 py-3.5 flex flex-wrap items-center justify-center gap-3 md:gap-4 text-brand-muted border-t border-line-dark shrink-0">
                         <div className="flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5 text-brand-accent" />
-                            <span className="text-[9px] font-bold uppercase tracking-wider">Secure Channel</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider">Secure Channel</span>
                         </div>
                         <div className="hidden md:block w-1 h-1 rounded-full bg-white/20" />
                         <div className="flex items-center gap-1.5">
                             <Mail className="w-3.5 h-3.5 text-brand-lavender" />
-                            <span className="text-[9px] font-bold uppercase tracking-wider">support@anantnetra.com</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider">support@anantnetra.com</span>
                         </div>
                     </div>
                 </div>
