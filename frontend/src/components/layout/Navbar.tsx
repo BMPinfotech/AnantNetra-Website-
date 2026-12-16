@@ -99,8 +99,7 @@ const resources: NavItem[] = [
     label: "Knowledge Base",
     href: "/knowledge-base",
     description: "Comprehensive resources and documentation.",
-    status: "coming-soon",
-    disabled: true,
+    
   },
   {
     label: "Press Release",

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 const heroPillars = [
   {
-    title: "AI Engineering",
+    title: "AI Solutions & Automation",
     description: "Make AI useful in everyday business operations.",
     href: "/services/it-consulting",
     accent: "orange" as const,

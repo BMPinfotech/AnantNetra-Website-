@@ -7,7 +7,7 @@ export const site = {
   tagline: "Beyond Technology. Towards Tomorrow.",
   description:
     "Beyond Technology. Towards Tomorrow.",
-  email: "parth@anantnetra.com",
+  email: "contact@anantnetra.com",
   phone: "+91 87695 12003",
   phoneHref: "tel:+918769512003",
   whatsappHref: "https://wa.me/918769512003",

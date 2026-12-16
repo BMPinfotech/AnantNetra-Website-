@@ -93,8 +93,7 @@ export default function IndiaMoat() {
             </h2>
 
             <p className="mt-4 text-base md:text-lg text-[#b7b0c5] leading-relaxed">
-              QUANTIQEN is being developed with a focus on practical cybersecurity challenges faced by
-              Indian organisations, including risk visibility, prioritisation and informed security decisions.
+              QUANTIQEN is designed to address practical cybersecurity challenges faced by Indian organisations, helping businesses gain better visibility into security risks, prioritise critical issues and make informed, risk-based security decisions.
             </p>
           </motion.div>
 

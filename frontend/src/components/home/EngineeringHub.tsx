@@ -36,6 +36,7 @@ const tabs: { id: TabId; label: string }[] = [
 
 type Capability = {
   title: string;
+  previewTitle?: string;
   description: string;
   href: string;
   ctaLabel: string;
@@ -44,7 +45,8 @@ type Capability = {
 
 const capabilities: Capability[] = [
   {
-    title: "AI Engineering",
+    title: "AI Solutions & Automation",
+    previewTitle: "Applied Artificial Intelligence",
     description:
       "Make AI useful in everyday business operations. From machine learning models to intelligent automation, we develop AI solutions designed around real workflows, business requirements and measurable outcomes.",
     href: "/services/it-consulting",
@@ -393,7 +395,7 @@ export default function EngineeringHub() {
                       </div>
 
                       <h3 className="brand-heading mt-5 text-2xl text-brand-text">
-                        {practice.title}
+                        {practice.previewTitle ?? practice.title}
                       </h3>
 
                       <p className="brand-prose mt-2.5 text-sm sm:text-base leading-relaxed">

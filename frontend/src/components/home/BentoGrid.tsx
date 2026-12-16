@@ -60,7 +60,7 @@ const nodes: EcosystemNode[] = [
   },
   {
     id: "cognitive-edge",
-    label: "AI Engineering",
+    label: "Intelligent Technologies",
     layer: "Capability Deep Dive",
     icon: Brain,
     accent: "lavender",
@@ -162,7 +162,7 @@ export default function BentoGrids() {
         <SectionHeader
           eyebrow="How Our Work Connects"
           title="From intelligent systems to stronger digital security."
-          description="We bring AI engineering, cybersecurity and software development together to solve technology challenges from different angles."
+          description="We bring Artificial Intelligence Development, cybersecurity and software development together to solve technology challenges from different angles."
         />
       </MotionReveal>
 

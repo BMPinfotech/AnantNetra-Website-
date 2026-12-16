@@ -33,7 +33,7 @@ const products: Product[] = [
     name: "QUANTIQEN",
     category: "Security Decision Infrastructure",
     description:
-      "Security information is useful only when people can understand what matters and decide what to do next. QUANTIQEN is being developed to help organizations assess security risks, understand their business impact and prioritize security decisions through a structured, API-first approach.",
+      "Security information creates value when it leads to better decisions. QUANTIQEN helps organisations assess security risks, understand their potential business impact and prioritise the actions that matter most. Built with an API-first approach, it brings greater structure and clarity to security decision-making.",
     highlights: [
       "Security risk assessment",
       "Risk intelligence and prioritization",
