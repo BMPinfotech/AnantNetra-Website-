@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/studio/static/:path*", "destination": "/static/:path*" },
+    { "source": "/studio/vendor/:path*", "destination": "/vendor/:path*" },
+    { "source": "/studio", "destination": "/index.html" },
+    { "source": "/studio/:path*", "destination": "/index.html" }
+  ]
+}

@@ -17,7 +17,10 @@ export default defineConfig({
     structureTool({structure: blogStructure}),
     presentationTool({
       previewUrl: {
-        initial: 'http://localhost:3000/blog',
+        initial: new URL(
+          '/blog',
+          process.env.SANITY_STUDIO_PREVIEW_URL || 'http://localhost:3000',
+        ).toString(),
         previewMode: {
           enable: '/api/draft-mode/enable',
           shareAccess: false,

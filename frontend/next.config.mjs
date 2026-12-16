@@ -1,9 +1,9 @@
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sanity-cdn.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://sanity-cdn.com;
   img-src 'self' blob: data: https://www.google-analytics.com https://www.googletagmanager.com https://images.unsplash.com https://i.pinimg.com https://upload.wikimedia.org https://cdn.simpleicons.org https://ui-avatars.com https://i.pravatar.cc https://cdn.sanity.io;
-  font-src 'self' data: https://fonts.gstatic.com;
+  font-src 'self' data: https://fonts.gstatic.com https://sanity-cdn.com;
   connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${process.env.NODE_ENV === 'development' ? ' ws: http:' : ''};
   worker-src 'self' blob:;
   object-src 'none';
@@ -79,18 +79,21 @@ const nextConfig = {
         ];
     },
     async rewrites() {
-        if (process.env.NODE_ENV !== 'development') {
-            return [];
-        }
+        const studioUrl =
+            process.env.NODE_ENV === 'development'
+                ? 'http://localhost:3333'
+                : process.env.SANITY_STUDIO_DEPLOYMENT_URL?.replace(/\/+$/, '');
+
+        if (!studioUrl) return [];
 
         return [
             {
                 source: '/studio',
-                destination: 'http://localhost:3333/studio/',
+                destination: `${studioUrl}/studio/`,
             },
             {
                 source: '/studio/:path*',
-                destination: 'http://localhost:3333/studio/:path*',
+                destination: `${studioUrl}/studio/:path*`,
             },
         ];
     },

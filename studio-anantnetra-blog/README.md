@@ -1,9 +1,17 @@
 # Sanity Clean Content Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+## Deploy on Vercel
 
-Now you can do the following things:
+Create a Vercel project for this folder with:
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+- Root directory: `studio-anantnetra-blog`
+- Install command: `npm ci`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Set `SANITY_STUDIO_PREVIEW_URL=https://anantnetra.com` in the Studio project's Vercel environment variables.
+
+To serve the Studio at `https://anantnetra.com/studio`, set
+`SANITY_STUDIO_DEPLOYMENT_URL` in the frontend Vercel project to the Studio
+deployment origin, such as `https://your-studio.vercel.app` (without `/studio`).
+Redeploy both projects after changing their environment variables.
