@@ -10,6 +10,9 @@ import {
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
+export const revalidate = 300;
+export const dynamicParams = true;
+
 interface KbDetailPageProps {
   params: Promise<{ slug: string }>;
 }

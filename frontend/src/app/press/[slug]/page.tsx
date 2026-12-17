@@ -5,18 +5,22 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 import { ArrowLeft } from "lucide-react";
 
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
-import { getPressReleaseBySlug, reader } from "@/lib/press";
+import {
+  getPressReleaseBySlug,
+  getPressReleaseSlugs,
+} from "@/lib/press";
 import { site } from "@/lib/site";
+
+export const revalidate = 300;
+export const dynamicParams = true;
 
 interface PressReleasePageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const releases = await reader.collections.pressReleases.all();
-  return releases
-    .filter(({ entry }) => entry.published)
-    .map(({ slug }) => ({ slug }));
+  const slugs = await getPressReleaseSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

@@ -34,6 +34,10 @@ Open `http://localhost:3000/keystatic` to edit content. Changes are saved under
 there.
 New press releases are published by default; turn off **Publish on site** to
 keep a release as a draft. Only published releases appear at `/press`.
+Press releases and Knowledge Base content are read from the public GitHub
+repository at runtime and cached for up to five minutes. Content-only changes
+to these sections skip a Vercel build; code changes still deploy normally.
+This requires the Vercel project root directory to be `frontend`.
 To publish a Whitepaper, add it in the Whitepapers collection, upload its PDF,
 optionally add a card image, and keep **Publish on site** enabled. PDFs are
 stored in `frontend/public/whitepapers`; card images are stored in

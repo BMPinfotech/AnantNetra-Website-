@@ -7,6 +7,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { getKnowledgeBaseData } from "./kb";
 import { site } from "@/lib/site";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = buildMetadata({
   title: "Knowledge Base | AnantNetra Technologies",
   description:

@@ -9,6 +9,8 @@ import { site } from "@/lib/site";
 
 const siteUrl = site.url.replace(/\/+$/, "");
 
+export const revalidate = 300;
+
 const routes = [
   "",
   "/about-us",

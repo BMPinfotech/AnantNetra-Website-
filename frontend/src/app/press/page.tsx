@@ -7,6 +7,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { getAllPressReleases } from "@/lib/press";
 import { site } from "@/lib/site";
 
+export const revalidate = 300;
+
 export const metadata: Metadata = buildMetadata({
   title: "Press & Newsroom | AnantNetra Technologies",
   description:
