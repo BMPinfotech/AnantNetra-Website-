@@ -1,5 +1,6 @@
 import { makeRouteHandler } from "@keystatic/next/route-handler";
 import config from "../../../../../keystatic.config";
+import { keystaticRepoRoot } from "@/lib/keystatic-repo";
 import {
   getAdminSessionFromCookieHeader,
   isValidAdminSession,
@@ -9,7 +10,10 @@ let handler: ReturnType<typeof makeRouteHandler> | undefined;
 
 function getHandler() {
   if (!handler) {
-    handler = makeRouteHandler({ config });
+    handler = makeRouteHandler({
+      config,
+      localBaseDirectory: keystaticRepoRoot,
+    });
   }
   return handler;
 }

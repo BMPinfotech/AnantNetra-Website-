@@ -1,8 +1,9 @@
 import { createReader } from "@keystatic/core/reader";
 
 import keystaticConfig from "../../keystatic.config";
+import { keystaticRepoRoot } from "@/lib/keystatic-repo";
 
-export const whitepaperReader = createReader(process.cwd(), keystaticConfig);
+export const whitepaperReader = createReader(keystaticRepoRoot, keystaticConfig);
 
 export async function getAllWhitepapers() {
   const whitepapers = await whitepaperReader.collections.whitepapers.all();

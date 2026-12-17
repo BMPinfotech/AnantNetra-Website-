@@ -38,7 +38,7 @@ export default config({
   collections: {
     pressReleases: collection({
       label: "Press Releases",
-      path: "content/press/*",
+      path: "frontend/content/press/*",
       format: "json",
       slugField: "slug",
       columns: ["title", "category", "date", "published"],
@@ -86,7 +86,7 @@ export default config({
     }),
     knowledgeBase: collection({
       label: "Knowledge Base Articles",
-      path: "content/knowledge-base/*",
+      path: "frontend/content/knowledge-base/*",
       format: "json",
       slugField: "slug",
       columns: ["heading", "category", "updatedAt", "published"],
@@ -147,7 +147,7 @@ export default config({
     }),
     whitepapers: collection({
       label: "Whitepapers",
-      path: "content/whitepapers/*",
+      path: "frontend/content/whitepapers/*",
       format: "json",
       slugField: "slug",
       columns: ["title", "category", "publishedAt", "published"],
@@ -187,13 +187,13 @@ export default config({
         }),
         coverImage: fields.image({
           label: "Whitepaper card image",
-          directory: "public/whitepapers/covers",
+          directory: "frontend/public/whitepapers/covers",
           publicPath: "/whitepapers/covers",
           description: "Optional image displayed on the whitepaper listing card.",
         }),
         pdf: fields.file({
           label: "PDF document",
-          directory: "public/whitepapers",
+          directory: "frontend/public/whitepapers",
           publicPath: "/whitepapers",
           description: "Upload the PDF that visitors can preview and download.",
           validation: { isRequired: true },
@@ -204,7 +204,7 @@ export default config({
   singletons: {
     knowledgeBaseSettings: singleton({
       label: "Knowledge Base Landing Page",
-      path: "content/knowledge-base-settings",
+      path: "frontend/content/knowledge-base-settings",
       format: "json",
       schema: {
         eyebrow: fields.text({ label: "Eyebrow" }),

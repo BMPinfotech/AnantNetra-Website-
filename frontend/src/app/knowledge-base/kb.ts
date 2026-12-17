@@ -1,6 +1,7 @@
 import { createReader } from "@keystatic/core/reader";
 
 import keystaticConfig from "../../../keystatic.config";
+import { keystaticRepoRoot } from "@/lib/keystatic-repo";
 
 export interface KbTable {
   headers: string[];
@@ -31,7 +32,7 @@ export interface KnowledgeBaseData {
   articles: KbArticle[];
 }
 
-const reader = createReader(process.cwd(), keystaticConfig);
+const reader = createReader(keystaticRepoRoot, keystaticConfig);
 type KnowledgeBaseEntry = NonNullable<
   Awaited<ReturnType<typeof reader.collections.knowledgeBase.read>>
 >;

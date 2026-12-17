@@ -1,7 +1,8 @@
 import { createReader } from "@keystatic/core/reader";
 import keystaticConfig from "../../keystatic.config";
+import { keystaticRepoRoot } from "@/lib/keystatic-repo";
 
-export const reader = createReader(process.cwd(), keystaticConfig);
+export const reader = createReader(keystaticRepoRoot, keystaticConfig);
 
 export async function getAllPressReleases() {
   const releases = await reader.collections.pressReleases.all();
