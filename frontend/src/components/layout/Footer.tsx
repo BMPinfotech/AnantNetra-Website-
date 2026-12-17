@@ -510,25 +510,41 @@ function Footer() {
                 ) : null}
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-end">
-                <Link
-                  href="/privacy-policy"
-                  className={`hover:text-brand-text ${focusRingClass}`}
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms"
-                  className={`hover:text-brand-text ${focusRingClass}`}
-                >
-                  Terms &amp; Conditions
-                </Link>
-                <Link
-                  href="/incident-response"
-                  className={`font-medium text-brand-accent hover:text-brand-text ${focusRingClass}`}
-                >
-                  Report an Incident
-                </Link>
+              <div className="flex flex-col items-center gap-2 lg:items-end">
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-end">
+                  <Link
+                    href="/privacy-policy"
+                    className={`hover:text-brand-text ${focusRingClass}`}
+                  >
+                    Privacy Policy
+                  </Link>
+                  <Link
+                    href="/terms"
+                    className={`hover:text-brand-text ${focusRingClass}`}
+                  >
+                    Terms &amp; Conditions
+                  </Link>
+                  <Link
+                    href="/incident-response"
+                    className={`font-medium text-brand-accent hover:text-brand-text ${focusRingClass}`}
+                  >
+                    Report an Incident
+                  </Link>
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-end">
+                  <Link
+                    href="/quantiqen-privacy"
+                    className={`hover:text-brand-text ${focusRingClass}`}
+                  >
+                    QUANTIQEN Privacy
+                  </Link>
+                  <Link
+                    href="/employee-rules"
+                    className={`hover:text-brand-text ${focusRingClass}`}
+                  >
+                    Employee Rules
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

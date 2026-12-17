@@ -274,7 +274,7 @@ const eventAgendaData = {
     companyDetails: {
         name: "AnantNetra Technologies",
         tagline: "Beyond Technology. Towards Tomorrow.",
-        email: "operations@anantnetra.com",
+        email: "contact@anantnetra.com",
         website: "www.AnantNetra.com",
         callToAction: "Schedule a call with us today to explore how AnantNetra Technologies can support your startup's and growth strategy."
     }

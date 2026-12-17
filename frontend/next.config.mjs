@@ -1,3 +1,8 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
 const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sanity-cdn.com https://core.sanity-cdn.com https://modules.sanity-cdn.com${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''};
@@ -17,6 +22,7 @@ const cspHeader = `
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    outputFileTracingRoot: projectRoot,
     transpilePackages: ['@react-three/fiber', 'three'],
     // ESM-only server SDK: load it from node_modules at runtime instead of
     // bundling it. This also keeps it structurally out of client bundles.

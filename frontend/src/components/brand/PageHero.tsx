@@ -13,6 +13,7 @@ type PageHeroProps = {
   children?: ReactNode;
   align?: "left" | "center";
   className?: string;
+  disableAnimation?: boolean;
 };
 
 export function PageHero({
@@ -22,8 +23,10 @@ export function PageHero({
   children,
   align = "left",
   className,
+  disableAnimation = false,
 }: PageHeroProps) {
   const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = !disableAnimation && !prefersReducedMotion;
 
   return (
     <section
@@ -36,11 +39,15 @@ export function PageHero({
       <m.div
         aria-hidden="true"
         animate={
-          prefersReducedMotion
-            ? undefined
-            : { scale: [1, 1.06, 1], opacity: [0.6, 0.8, 0.6] }
+          shouldAnimate
+            ? { scale: [1, 1.06, 1], opacity: [0.6, 0.8, 0.6] }
+            : undefined
         }
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        transition={
+          shouldAnimate
+            ? { duration: 7, repeat: Infinity, ease: "easeInOut" }
+            : undefined
+        }
         className="brand-glow pointer-events-none absolute -right-24 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 opacity-70"
       />
 
@@ -52,9 +59,13 @@ export function PageHero({
       >
         {eyebrow ? (
           <m.span
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+            initial={shouldAnimate ? { opacity: 0, y: 10 } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={
+              shouldAnimate
+                ? { duration: 0.45, ease: EASE_OUT_EXPO }
+                : undefined
+            }
             className="brand-eyebrow mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-brand-accent"
           >
             {eyebrow}
@@ -62,9 +73,13 @@ export function PageHero({
         ) : null}
 
         <m.h1
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }}
+          initial={shouldAnimate ? { opacity: 0, y: 14 } : false}
+          animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+          transition={
+            shouldAnimate
+              ? { duration: 0.5, delay: 0.06, ease: EASE_OUT_EXPO }
+              : undefined
+          }
           className="brand-display max-w-4xl"
         >
           {title}
@@ -72,9 +87,13 @@ export function PageHero({
 
         {description ? (
           <m.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT_EXPO }}
+            initial={shouldAnimate ? { opacity: 0, y: 14 } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={
+              shouldAnimate
+                ? { duration: 0.5, delay: 0.14, ease: EASE_OUT_EXPO }
+                : undefined
+            }
             className="brand-prose mt-5 max-w-prose text-base md:text-lg"
           >
             {description}
@@ -83,9 +102,13 @@ export function PageHero({
 
         {children ? (
           <m.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.22, ease: EASE_OUT_EXPO }}
+            initial={shouldAnimate ? { opacity: 0, y: 14 } : false}
+            animate={shouldAnimate ? { opacity: 1, y: 0 } : undefined}
+            transition={
+              shouldAnimate
+                ? { duration: 0.5, delay: 0.22, ease: EASE_OUT_EXPO }
+                : undefined
+            }
             className="mt-8"
           >
             {children}

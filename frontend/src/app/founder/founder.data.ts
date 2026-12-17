@@ -1,3 +1,5 @@
+import { site } from "@/lib/site";
+
 export const founderProfile = {
   name: "Parth Vyas",
   heading: "Parth Vyas – Founder & CTO of AnantNetra Technologies",
@@ -7,7 +9,7 @@ export const founderProfile = {
   photoUrl: "/founder/founder.webp",
   photoAlt: "Parth Vyas, Founder and CTO of AnantNetra Technologies",
   linkedinUrl: "https://www.linkedin.com/in/parth-vyas-769b06206/",
-  email: "parth@anantnetra.com",
+  email: site.email,
   statusBadge: "FOUNDER & CTO",
   heroIntro: [
     "I'm Parth Vyas, Founder & CTO of AnantNetra Technologies Private Limited, an India-based technology company working across artificial intelligence, cybersecurity and product engineering.",

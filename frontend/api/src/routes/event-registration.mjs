@@ -29,7 +29,22 @@ export async function POST(req) {
   const startedAt = Date.now();
 
   try {
-    const body = await req.json();
+    const contentLength = Number(req.headers.get("content-length") ?? 0);
+    if (contentLength > 16384) {
+      return Response.json({ error: "Request is too large." }, { status: 413 });
+    }
+
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return Response.json({ error: "Invalid registration request." }, { status: 400 });
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return Response.json({ error: "Invalid registration request." }, { status: 400 });
+    }
+
     const fullName = String(body?.fullName ?? "").trim();
     const email = String(body?.email ?? "").trim();
     const company = String(body?.company ?? "").trim();
@@ -50,7 +65,18 @@ export async function POST(req) {
       .filter(([, value]) => !value)
       .map(([name]) => name);
 
-    if (missingFields.length > 0 || !EMAIL_REGEX.test(email)) {
+    if (
+      missingFields.length > 0 ||
+      !EMAIL_REGEX.test(email) ||
+      fullName.length > 120 ||
+      email.length > 254 ||
+      company.length > 160 ||
+      linkedin.length > 500 ||
+      contactNumber.length > 40 ||
+      transactionId.length > 128 ||
+      idea.length > 5000 ||
+      eventTitle.length > 200
+    ) {
       await trackLog({
         level: "warn",
         message: "Event registration rejected: validation failed",
@@ -70,14 +96,43 @@ export async function POST(req) {
       );
     }
 
+    const smtpHost = process.env.SMTP_HOST?.trim();
+    const smtpUser = process.env.SMTP_USER?.trim();
+    const smtpPass = process.env.SMTP_PASS;
+    const recipient = process.env.COMPANY_EMAIL?.trim() || "contact@anantnetra.com";
     const smtpPort = Number(process.env.SMTP_PORT || 465);
+
+    if (
+      !smtpHost ||
+      !smtpUser ||
+      !smtpPass ||
+      !Number.isInteger(smtpPort) ||
+      smtpPort < 1 ||
+      smtpPort > 65535
+    ) {
+      await trackLog({
+        level: "error",
+        message: "Event registration email is not configured",
+        attributes: {
+          route: "/api/event-registration",
+          stage: "configuration",
+          status: 503,
+          durationMs: Date.now() - startedAt,
+        },
+      });
+      return Response.json(
+        { error: "Event registration is temporarily unavailable." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
+      host: smtpHost,
       port: smtpPort,
       secure: smtpPort === 465,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
+        user: smtpUser,
+        pass: smtpPass,
       },
     });
 
@@ -168,8 +223,8 @@ export async function POST(req) {
     `;
 
     await transporter.sendMail({
-      from: `"Event Registration" <${process.env.SMTP_USER}>`,
-      to: process.env.COMPANY_EMAIL,
+      from: `"Event Registration" <${smtpUser}>`,
+      to: recipient,
       subject: `New Registration: ${fullName} - ${eventTitle}`,
       html: htmlContent,
     });
@@ -200,7 +255,7 @@ export async function POST(req) {
 
     try {
       await transporter.sendMail({
-        from: `"AnantNetra Technologies" <${process.env.SMTP_USER}>`,
+        from: `"AnantNetra Technologies" <${smtpUser}>`,
         to: email,
         subject: `Registration Successful - ${eventTitle}`,
         html: userEmailHtml,

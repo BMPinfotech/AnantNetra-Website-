@@ -1,5 +1,6 @@
+import { createReader } from "@keystatic/core/reader";
 
-import kbData from "./knowledge-base.json";
+import keystaticConfig from "../../../keystatic.config";
 
 export interface KbTable {
   headers: string[];
@@ -30,20 +31,61 @@ export interface KnowledgeBaseData {
   articles: KbArticle[];
 }
 
-const data = kbData as KnowledgeBaseData;
+const reader = createReader(process.cwd(), keystaticConfig);
+type KnowledgeBaseEntry = NonNullable<
+  Awaited<ReturnType<typeof reader.collections.knowledgeBase.read>>
+>;
 
-export function getKnowledgeBaseData(): KnowledgeBaseData {
-  return data;
+function toKbArticle(slug: string, entry: KnowledgeBaseEntry): KbArticle {
+  return {
+    slug,
+    category: entry.category,
+    updatedAt: entry.updatedAt,
+    readTime: entry.readTime,
+    heading: entry.heading,
+    description: entry.description,
+    keyTakeaways: [...entry.keyTakeaways],
+    sections: entry.sections.map((section) => ({
+      title: section.title,
+      body: section.body ?? undefined,
+      table: section.tableHeaders.length
+        ? {
+            headers: [...section.tableHeaders],
+            rows: section.tableRows.map((row) => [...row]),
+          }
+        : undefined,
+    })),
+  };
 }
 
-export function getArticleBySlug(
-  slug: string
-): KbArticle | undefined {
-  return data.articles.find((item) => item.slug === slug);
+export async function getKnowledgeBaseData(): Promise<KnowledgeBaseData> {
+  const [settings, entries] = await Promise.all([
+    reader.singletons.knowledgeBaseSettings.readOrThrow(),
+    reader.collections.knowledgeBase.all(),
+  ]);
+  const articles = entries
+    .filter(({ entry }) => entry.published)
+    .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
+    .map(({ slug, entry }) => toKbArticle(slug, entry));
+
+  return { ...settings, articles };
+}
+
+export async function getArticleBySlug(
+  slug: string,
+): Promise<KbArticle | undefined> {
+  const entry = await reader.collections.knowledgeBase.read(slug);
+  if (!entry || !entry.published) return undefined;
+  return toKbArticle(slug, entry);
+}
+
+export async function getKnowledgeBaseArticleSlugs() {
+  const entries = await reader.collections.knowledgeBase.all();
+  return entries.filter(({ entry }) => entry.published).map(({ slug }) => slug);
 }
 
 export function formatKbDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString("en-US", {
+  return new Date(`${dateString}T00:00:00`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",

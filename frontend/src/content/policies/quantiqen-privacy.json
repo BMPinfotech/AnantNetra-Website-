@@ -1,0 +1,581 @@
+{
+  "sections": [
+    {
+      "number": "01",
+      "title": "Introduction",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART A — PRIVACY POLICY"
+        },
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN is an in-house developed Software-as-a-Service (SaaS) product of AnantNetra Technologies Private Limited (“AnantNetra”, “Company”, “we”, “our” or “us”). QUANTIQEN is designed to help organisations understand their security posture, assess potential risks, evaluate their business impact and make more informed security decisions. We understand that information shared through a cybersecurity product can be sensitive. Protecting customer information, respecting privacy and handling data responsibly are important parts of how we develop and operate QUANTIQEN. This Privacy Policy explains what information we may collect, why we use it, how we handle it and the choices available to users."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "About the Company",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Legal Entity: AnantNetra Technologies Private Limited Product: QUANTIQEN Product Website: https://quantiqen.in Company Website: https://anantnetra.com Privacy Contact: contact@anantnetra.com Location: Jaipur, Rajasthan, India"
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Information We May Collect",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The information we collect depends on how an organisation or individual uses QUANTIQEN."
+        },
+        {
+          "type": "heading",
+          "text": "3.1 Account and Organisation Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "When an organisation or user registers for or accesses QUANTIQEN, we may collect:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Name and email address.",
+            "Organisation or business name.",
+            "Account and registration information.",
+            "Login and access-related information.",
+            "Account preferences and user-submitted details."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.2 Account Credentials and Access Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "We may process information required to create, maintain and manage authorised access to QUANTIQEN, including account credentials, API access credentials and related account records. Users are responsible for keeping their login details and access credentials confidential."
+        },
+        {
+          "type": "heading",
+          "text": "3.3 Security and Assessment Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "Depending on the product features used, customers may submit or generate information relating to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Digital assets and organisational environments.",
+            "Security assessments and observations.",
+            "Identified risks and security-related findings.",
+            "Risk assessments and prioritisation information.",
+            "Reports, recommendations and related business information. Customers should submit only information they are authorised to provide and that is relevant to their intended use of the product."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3.4 Communication and Support Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "If you contact us for support, feedback, product enquiries or other assistance, we may collect your name, contact details and the information you include in your communication."
+        },
+        {
+          "type": "heading",
+          "text": "3.5 Usage and Operational Information"
+        },
+        {
+          "type": "paragraph",
+          "text": "We may collect limited information relating to product usage, access activity, application performance and operational events. This helps us maintain the product, understand issues and improve the user experience."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "How We Use Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may use information collected through QUANTIQEN for the following purposes:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Creating and managing user and organisational accounts.",
+            "Providing access to product features.",
+            "Processing security assessment information.",
+            "Generating relevant security insights, reports and recommendations."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Managing authorised access and account activity.",
+            "Responding to support requests and customer enquiries.",
+            "Maintaining product functionality and service quality.",
+            "Identifying misuse, suspicious activity and potential security concerns.",
+            "Improving product usability and performance.",
+            "Maintaining business, operational and legal records.",
+            "Meeting applicable legal and contractual obligations. We aim to use information for purposes connected with providing, maintaining and improving QUANTIQEN, and for other purposes appropriately communicated to users."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "How We Handle Customer Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We treat customer information and security-related data as confidential business information. Access to such information is intended to be limited to authorised purposes connected with product operation, customer support, maintenance, security and applicable legal obligations. We do not intend to make customer security assessment information, confidential business information or account credentials publicly available or offer them for sale as commercial data products. We do not publish customers' private security information or assessment results as marketing material without appropriate permission. Customers should also ensure that information submitted to QUANTIQEN is authorised for the intended use."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Service Providers and External Services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN may rely on selected external services and professional service providers to support its operation, availability, maintenance and business functions. Where required, relevant information may be processed by such providers for purposes connected with the services they provide to us. We seek to limit such processing to what is reasonably necessary for the relevant purpose and the applicable arrangements. We do not publish confidential internal infrastructure arrangements, security architecture, access configurations or implementation details in this Privacy Policy."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Sharing and Disclosure",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may share information in limited circumstances, including:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "With service providers supporting product operations and maintenance.",
+            "With authorised personnel who require access for legitimate business purposes.",
+            "When responding to lawful requests from courts, regulators or government authorities.",
+            "When necessary to protect our legal rights, customers, product or business operations.",
+            "In connection with a business restructuring, merger or transfer, subject to applicable legal requirements. We do not disclose customer information indiscriminately or permit its use for unrelated purposes without an appropriate basis."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Data Retention and Deletion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We retain information for as long as reasonably necessary to provide the product, maintain customer accounts, support assessments, meet contractual requirements and fulfil applicable legal obligations. Retention periods may vary depending on the type of information and the purpose for which it is held. Where an account is closed or a deletion request is received, we will assess the request and take appropriate steps, subject to applicable law, contractual obligations, legitimate recordkeeping requirements and necessary security or dispute-resolution records."
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Information Security and Confidentiality",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We take reasonable measures intended to protect information handled through QUANTIQEN against unauthorised access, misuse, loss, alteration or disclosure. We continually consider the importance of responsible information handling as the product and its services evolve. However, no digital product, online service or information system can be guaranteed to be completely secure. Internet-based services may face risks, vulnerabilities, service interruptions and incidents beyond any organisation's reasonable control. Accordingly, we do not guarantee 100% security, uninterrupted availability, complete prevention of cyber incidents or the absence of all vulnerabilities. Customers should maintain appropriate safeguards for their own accounts, devices, credentials and organisational environments."
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Customer Responsibilities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Customers and authorised users are expected to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Provide accurate account and registration information.",
+            "Protect their login details and access credentials.",
+            "Restrict account access to authorised individuals.",
+            "Avoid sharing confidential information unnecessarily.",
+            "Submit only information they have the right and authority to provide.",
+            "Notify us if they become aware of suspected unauthorised account access.",
+            "Use QUANTIQEN in accordance with applicable laws and these Terms."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Privacy Rights and Requests",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An individual may have rights concerning their personal data under applicable data protection laws, including the Digital Personal Data Protection Act, 2023, as and when the relevant provisions apply. Depending on the applicable legal framework, these rights may include requesting access to information, correction, updating, erasure, withdrawal of consent where applicable and grievance redressal. Requests can be submitted to: contact@anantnetra.com We may request reasonable information to verify the identity and authority of the person making a request. Where information is controlled by a customer organisation, a request may need to be directed to that organisation as well."
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Data Protection Law — India",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra recognises the importance of India's data protection framework, including:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The Digital Personal Data Protection Act, 2023.",
+            "The Digital Personal Data Protection Rules, 2025.",
+            "Other applicable Indian laws and regulations relating to privacy and information handling. We intend to maintain and update our data-handling practices in line with applicable legal requirements as the relevant provisions come into force. The DPDP Act and Rules have a phased commencement schedule. This Policy should not be interpreted as a claim that every provision is already in force or that publication of this document alone establishes legal compliance."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "International Processing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Certain services supporting QUANTIQEN may involve processing or storage of information in locations outside India. The location of processing may depend on service arrangements and operational requirements. Where applicable, we will address such processing in accordance with relevant legal requirements."
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "title": "Children's Privacy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN is intended for organisational and professional use. It is not designed for independent use by children. We do not knowingly seek to collect children's personal data through the product in circumstances that would require authorisation or safeguards that have not been obtained or implemented."
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "title": "Changes to This Privacy Policy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may update this Policy to reflect changes in QUANTIQEN, our services, information- handling practices or applicable legal requirements. The latest version will be made available through the relevant product or company website with an updated date."
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "title": "Privacy Contact",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For privacy-related questions, requests or grievances, please contact: AnantNetra Technologies Private Limited Email: contact@anantnetra.com Website: https://anantnetra.com Product: https://quantiqen.in Location: Jaipur, Rajasthan, India"
+        },
+        {
+          "type": "paragraph",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "title": "Acceptance of Terms",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART B — TERMS OF SERVICE"
+        },
+        {
+          "type": "paragraph",
+          "text": "These Terms of Service govern access to and use of QUANTIQEN. By registering for, accessing or using QUANTIQEN, you agree to these Terms on behalf of yourself or the organisation you represent."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you are accessing the product on behalf of an organisation, you confirm that you are authorised to accept these Terms on its behalf. If you do not agree with these Terms, you should discontinue use of the product."
+        }
+      ]
+    },
+    {
+      "number": "18",
+      "title": "Product Description",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN is an in-house developed Security Decision Infrastructure (SDI) SaaS product of AnantNetra Technologies Private Limited. It is intended to help organisations structure security-related information, understand potential risks and prioritise security decisions. The product is designed to support informed decision-making. It does not replace an organisation's responsibility for its own cybersecurity, governance, risk management or regulatory obligations. Product features, availability and functionality may evolve over time."
+        }
+      ]
+    },
+    {
+      "number": "19",
+      "title": "Account Registration and Access",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Users may be required to create an account or obtain authorised access before using certain product features. You agree to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Provide accurate and current registration information.",
+            "Maintain the confidentiality of your account credentials.",
+            "Use your account only for authorised purposes.",
+            "Restrict access to approved users.",
+            "Notify us promptly if you suspect unauthorised access.",
+            "Avoid sharing accounts or credentials in ways that compromise security or violate applicable product rules. You are responsible for activities conducted through your account, except where applicable law provides otherwise or the activity results from circumstances for which you are not responsible."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "20",
+      "title": "Acceptable Use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You agree to use QUANTIQEN lawfully and responsibly. You must not:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Use the product for unlawful or fraudulent activities.",
+            "Attempt to access accounts or information without permission.",
+            "Misuse another person's credentials or account.",
+            "Interfere with product functionality or availability."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Attempt to bypass access restrictions.",
+            "Introduce malicious content or harmful activity.",
+            "Use the product to facilitate unauthorised access, surveillance or cyber activity.",
+            "Copy, resell, redistribute or commercially exploit product access without permission.",
+            "Misrepresent product outputs or claim that they guarantee security.",
+            "Use QUANTIQEN in a manner that violates another person's rights or applicable law. We may restrict or suspend access where reasonably necessary to address suspected misuse, protect the product or comply with legal requirements."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "21",
+      "title": "Authorised Use of Security Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Customers are responsible for ensuring that they have the necessary rights and authorisation to submit information relating to assets, systems, applications, networks or other organisational environments. Using QUANTIQEN does not grant permission to access, test, scan or assess systems belonging to another organisation or individual. Any cybersecurity assessment or testing activity must have appropriate authorisation from the relevant asset owner. Customers must not use QUANTIQEN to support unlawful access, misuse of information or unauthorised security activity."
+        }
+      ]
+    },
+    {
+      "number": "22",
+      "title": "Customer Information and Ownership",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Customers retain their rights in information and materials that they lawfully submit to QUANTIQEN, subject to applicable third-party rights and agreements. By submitting information, you grant AnantNetra permission to process and use that information to the extent reasonably necessary to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Provide the product and its features.",
+            "Generate requested outputs and reports.",
+            "Maintain and support product functionality.",
+            "Address operational or security issues.",
+            "Meet applicable legal obligations. This permission does not transfer ownership of customer information to AnantNetra. Customers are responsible for ensuring that submitted information does not unlawfully infringe another person's rights or disclose information they are not authorised to share."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "23",
+      "title": "Intellectual Property",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN, including its product identity, branding, design, software, documentation, original content and associated intellectual property, belongs to AnantNetra or its respective licensors, unless expressly stated otherwise. Nothing in these Terms transfers ownership of QUANTIQEN or its intellectual property to a customer or user. Subject to these Terms and any applicable commercial agreement, users receive a limited, non-exclusive, non-transferable right to access and use the product for its intended purposes. You must not copy, reverse engineer, modify, distribute, resell or commercially exploit the product or its protected materials except where expressly permitted by law or with our prior written permission."
+        }
+      ]
+    },
+    {
+      "number": "24",
+      "title": "Product Outputs and Recommendations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN may provide information, assessments, recommendations, reports or other security-related outputs based on information submitted to or processed through the product. These outputs are intended to assist users in understanding and prioritising security- related decisions. They should not be treated as a guarantee that:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Every security risk has been identified.",
+            "Every vulnerability or threat has been detected.",
+            "A recommended action will eliminate a particular risk.",
+            "An organisation will be protected against all cyber incidents.",
+            "A particular regulatory or security standard has been satisfied. Customers remain responsible for reviewing outputs, applying professional judgement and deciding what actions are appropriate for their environments."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "25",
+      "title": "Product Availability and Changes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We aim to maintain a useful and reliable product experience. However, we do not guarantee that QUANTIQEN will always be available, uninterrupted, error-free or compatible with every environment. Product functionality may be updated, modified, suspended or discontinued as part of development, maintenance, security improvements or business decisions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Where reasonably practicable, we may provide notice of material changes that significantly affect product access or use."
+        }
+      ]
+    },
+    {
+      "number": "26",
+      "title": "Fees and Commercial Arrangements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Any applicable subscription fees, pricing, billing arrangements, paid features or commercial conditions will be communicated separately through the relevant product or commercial documentation. Where a separate subscription agreement, order, proposal or written commercial agreement applies, that document will govern the relevant payment and service conditions. No payment or subscription obligation should be assumed unless it has been communicated and accepted through an applicable commercial arrangement."
+        }
+      ]
+    },
+    {
+      "number": "27",
+      "title": "Confidentiality",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We recognise that QUANTIQEN may be used to handle confidential organisational and security-related information. We expect users to protect their account information, credentials and any confidential information they access through the product. AnantNetra will handle customer information in accordance with the Privacy Policy and applicable contractual obligations. Nothing in these Terms authorises either party to disclose confidential information unlawfully or beyond the permissions and purposes applicable to the relevant relationship. Where a separate NDA or customer agreement exists, its confidentiality provisions will also apply."
+        }
+      ]
+    },
+    {
+      "number": "28",
+      "title": "Suspension and Termination",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may suspend, restrict or terminate access where reasonably necessary, including where:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "These Terms are materially violated.",
+            "Unauthorised or unlawful activity is suspected.",
+            "Product security or operational integrity is at risk.",
+            "Required by law or a competent authority.",
+            "A relevant commercial arrangement has expired or been terminated. Where reasonably practicable, we may provide notice and an opportunity to address the issue before taking action."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Customers may discontinue use of QUANTIQEN in accordance with applicable product and commercial arrangements. Following termination, access may be withdrawn and information may be retained, deleted or otherwise handled in accordance with the Privacy Policy, applicable agreements and legal requirements."
+        }
+      ]
+    },
+    {
+      "number": "29",
+      "title": "Disclaimer of Warranties",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN is provided to support security-related assessment and decision-making. To the extent permitted by applicable law, the product is provided on an “as available” basis. We do not make an absolute guarantee that the product will be uninterrupted, error- free, completely secure or suitable for every individual business requirement. We do not guarantee the detection or prevention of every cyber threat, vulnerability, incident or security failure. Customers should assess the product's suitability for their own requirements and maintain appropriate independent security measures. Nothing in these Terms excludes warranties or rights that cannot legally be excluded."
+        }
+      ]
+    },
+    {
+      "number": "30",
+      "title": "Limitation of Liability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To the maximum extent permitted by applicable law, AnantNetra will not be liable for indirect, incidental, special or consequential losses arising from the use of, or inability to use, QUANTIQEN. This may include loss of business opportunity, revenue, anticipated savings or data, to the extent such limitations are legally permitted. AnantNetra does not exclude or limit liability that cannot lawfully be excluded or limited under applicable law. Where a separate written customer agreement contains specific liability provisions, those provisions will apply to the extent of any inconsistency."
+        }
+      ]
+    },
+    {
+      "number": "31",
+      "title": "Indemnification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To the extent permitted by applicable law, users and customers are responsible for claims or losses arising directly from their unlawful use of QUANTIQEN, unauthorised submission of information, infringement of third-party rights or material violation of these Terms."
+        },
+        {
+          "type": "paragraph",
+          "text": "This provision does not transfer liability for AnantNetra's own unlawful conduct or any liability that cannot legally be transferred."
+        }
+      ]
+    },
+    {
+      "number": "32",
+      "title": "Third-Party Services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "QUANTIQEN may depend on external services to support certain product operations. The availability or performance of such services may affect aspects of the product experience. AnantNetra is not responsible for independent services, products or websites outside its reasonable control, subject to applicable law and any separate contractual commitments."
+        }
+      ]
+    },
+    {
+      "number": "33",
+      "title": "Privacy and Data Protection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Your use of QUANTIQEN is also governed by the Privacy Policy in Part A of this document. AnantNetra recognises the importance of applicable data protection requirements, including the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025. We will address applicable obligations in accordance with the relevant commencement notifications and legal requirements. Customers are also responsible for ensuring that their use of QUANTIQEN and submission of personal information comply with laws applicable to them."
+        }
+      ]
+    },
+    {
+      "number": "34",
+      "title": "Changes to These Terms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may revise these Terms to reflect changes in the product, services, business operations or applicable legal requirements. The updated version will be published through the relevant product or company website with a revised date. Continued use of QUANTIQEN after revised Terms take effect will constitute acceptance to the extent permitted by applicable law. Where express acceptance is legally or contractually required, we will seek it separately."
+        }
+      ]
+    },
+    {
+      "number": "35",
+      "title": "Governing Law and Jurisdiction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These Terms are governed by the laws of India. Subject to applicable law and any valid dispute-resolution agreement, courts of competent jurisdiction in Jaipur, Rajasthan, India shall have jurisdiction over disputes arising from these Terms."
+        }
+      ]
+    },
+    {
+      "number": "36",
+      "title": "Contact Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For questions, support requests, privacy concerns or matters relating to these Terms, please contact: AnantNetra Technologies Private Limited Email: contact@anantnetra.com Website: https://anantnetra.com Product: https://quantiqen.in Location: Jaipur, Rajasthan, India"
+        },
+        {
+          "type": "paragraph",
+          "text": "Document note: This Privacy Policy & Terms of Service applies to QUANTIQEN and its authorised users. Separate written agreements may govern specific customer engagements, subscriptions, services or commercial arrangements."
+        }
+      ]
+    }
+  ]
+}

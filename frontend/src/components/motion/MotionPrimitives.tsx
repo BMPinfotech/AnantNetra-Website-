@@ -22,6 +22,7 @@ type MotionRevealProps = HTMLMotionProps<"div"> & {
   y?: number;
   duration?: number;
   once?: boolean;
+  disableAnimation?: boolean;
 };
 
 export function MotionReveal({
@@ -31,15 +32,22 @@ export function MotionReveal({
   y = 20,
   duration = 0.55,
   once = false,
+  disableAnimation = false,
   className,
   ...props
 }: MotionRevealProps) {
   return (
     <m.div
-      initial={{ opacity: 0, x, y }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={once ? VIEWPORT_ONCE : VIEWPORT_BIDIRECTIONAL}
-      transition={{ duration, delay, ease: EASE_OUT_EXPO }}
+      initial={disableAnimation ? false : { opacity: 0, x, y }}
+      whileInView={
+        disableAnimation ? undefined : { opacity: 1, x: 0, y: 0 }
+      }
+      viewport={disableAnimation ? undefined : once ? VIEWPORT_ONCE : VIEWPORT_BIDIRECTIONAL}
+      transition={
+        disableAnimation
+          ? undefined
+          : { duration, delay, ease: EASE_OUT_EXPO }
+      }
       className={className}
       {...props}
     >

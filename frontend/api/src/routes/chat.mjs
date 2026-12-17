@@ -2,7 +2,8 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 
 import { flushQuantiqen, trackLog } from "../telemetry.mjs";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
+const MAX_REQUEST_BYTES = 8192;
+const MAX_MESSAGE_LENGTH = 2000;
 
 async function generateContentWithRetry(model, prompt) {
   try {
@@ -19,7 +20,22 @@ export async function POST(req) {
   const startedAt = Date.now();
 
   try {
-    const body = await req.json();
+    const contentLength = Number(req.headers.get("content-length") ?? 0);
+    if (contentLength > MAX_REQUEST_BYTES) {
+      return Response.json({ error: "Request is too large." }, { status: 413 });
+    }
+
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return Response.json({ error: "Invalid chat request." }, { status: 400 });
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return Response.json({ error: "Invalid chat request." }, { status: 400 });
+    }
+
     const rawMessage = body?.message;
 
     if (typeof rawMessage !== "string" || !rawMessage.trim()) {
@@ -37,8 +53,23 @@ export async function POST(req) {
       return Response.json({ error: "Message is required" }, { status: 400 });
     }
 
-    const message = rawMessage.trim().slice(0, 2000);
-    console.log("Processing message:", message.substring(0, 50) + "...");
+    const message = rawMessage.trim();
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      return Response.json(
+        { error: `Message must be ${MAX_MESSAGE_LENGTH} characters or fewer.` },
+        { status: 413 },
+      );
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return Response.json(
+        { error: "AI chat is not configured for this deployment." },
+        { status: 503, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+
+    const genAI = new GoogleGenerativeAI(apiKey);
 
     const model = genAI.getGenerativeModel({ model: "gemini-flash-latest" });
 
@@ -61,13 +92,10 @@ export async function POST(req) {
       **User Message:** ${message}
     `;
 
-    console.log("Sending request to Gemini model...");
     const result = await generateContentWithRetry(model, systemPrompt);
-    console.log("Response received.");
 
     const response = await result.response;
     const text = response.text();
-    console.log("Generated text:", text.substring(0, 50) + "...");
 
     return Response.json({ reply: text });
   } catch (error) {

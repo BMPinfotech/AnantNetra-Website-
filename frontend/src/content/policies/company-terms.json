@@ -1,0 +1,354 @@
+{
+  "sections": [
+    {
+      "number": "01",
+      "title": "Introduction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Welcome to AnantNetra Technologies Private Limited (“AnantNetra”, “Company”, “we”, “our” or “us”). These Terms & Conditions govern your access to and use of our website: https://anantnetra.com By visiting or using our website, you agree to these Terms. If you do not agree with them, please discontinue use of the website. These Terms apply to general website use. Specific products, paid services, cybersecurity engagements and commercial projects may be governed by separate agreements."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "About AnantNetra",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra Technologies Private Limited is an Indian technology company incorporated in March 2026, with its business location in Jaipur, Rajasthan, India. Our areas of work include:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Artificial intelligence and emerging technologies.",
+            "Cybersecurity and security engineering.",
+            "Software and product development.",
+            "Technology consulting and engineering."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Our products include: QUANTIQEN: An in-house SaaS product in the category of Security Decision Infrastructure (SDI), designed to help organisations structure security information, assess risks and prioritise security-related decisions. NetraSecure AI: A consumer-facing cybersecurity product initiative focused on making cybersecurity information and assistance more accessible to individuals. Product functionality, availability and access may depend on the applicable product release and separate product terms."
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Website Use and Acceptable Conduct",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You agree to use our website responsibly and in accordance with applicable laws. You must not:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Use the website for unlawful, fraudulent or misleading activities.",
+            "Attempt to access restricted areas, accounts or systems without authorisation.",
+            "Interfere with the normal operation or availability of the website.",
+            "Upload or distribute malware, malicious scripts or harmful content.",
+            "Attempt to bypass security controls or access restrictions.",
+            "Impersonate another individual or organisation.",
+            "Submit false, misleading or unauthorised information.",
+            "Use the website to distribute spam, abusive material or unlawful content.",
+            "Copy or extract website content through automated or other means in a manner that violates our rights or applicable law."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We may restrict access where we reasonably believe that website use is unlawful, harmful or inconsistent with these Terms."
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Intellectual Property",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Unless otherwise stated, the content and materials available on this website are owned by AnantNetra or used with appropriate permission. This includes, where applicable:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Company name and branding.",
+            "Logos and visual identity.",
+            "Website design and content.",
+            "Articles, publications and documentation.",
+            "Product names and descriptions.",
+            "Graphics, illustrations and other creative materials.",
+            "Original software-related content."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "You may view and use website content for personal, informational and legitimate business purposes. You must not reproduce, modify, distribute, commercially exploit or republish protected material without prior written permission, except where permitted by applicable law. Nothing in these Terms transfers ownership of intellectual property to a website visitor."
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Website Information and Content",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We aim to provide useful, clear and accurate information about our company, products and services. However, website information may change as our business, technology, products and services develop. Content published on this website is provided for general informational purposes. It should not be treated as:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "A guarantee of a particular technical or business result.",
+            "A formal security assessment.",
+            "Legal, financial or regulatory advice.",
+            "A binding commercial offer unless expressly stated.",
+            "A guarantee that a product or feature is available at all times."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "You should contact us to confirm important information before relying on it for a commercial or technical decision."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Enquiries, Submissions and Communications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When you submit an enquiry, contact form, newsletter subscription or recruitment application, you agree to provide information that is accurate to the best of your knowledge. You must have the right to share any information or material you submit. Submitting a form or sending an enquiry does not automatically create:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "A client or service-provider relationship.",
+            "An employment or internship relationship.",
+            "A partnership or agency relationship.",
+            "A binding commercial contract.",
+            "An obligation on AnantNetra to accept the request."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We may respond based on the nature of the enquiry, availability and business requirements. Personal information submitted through our website is handled in accordance with our Privacy Policy."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Cybersecurity Services and Authorised Testing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cybersecurity work must be conducted responsibly and with proper authorisation. No information on this website grants permission to scan, test, access, exploit or interfere with any website, application, API, network, device or infrastructure belonging to AnantNetra or any third party."
+        },
+        {
+          "type": "paragraph",
+          "text": "Where AnantNetra undertakes a cybersecurity assessment or penetration testing engagement, the work must be supported by appropriate written authorisation and a clearly defined scope. The authorisation should identify:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The assets permitted for assessment.",
+            "The permitted testing activities.",
+            "Applicable testing limitations and time windows.",
+            "Relevant communication and escalation contacts.",
+            "Reporting and evidence-handling arrangements."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Public accessibility of a website, application or system does not constitute permission to test it. Customers must ensure that they have the necessary authority over the systems and information submitted for assessment."
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Products and Services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Information about QUANTIQEN, NetraSecure AI and other AnantNetra services is provided for general understanding. Each product or service may have separate terms governing:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Access and eligibility.",
+            "User accounts and responsibilities.",
+            "Acceptable use.",
+            "Fees and payment, where applicable.",
+            "Intellectual property.",
+            "Data handling and privacy.",
+            "Support and availability.",
+            "Suspension and termination.",
+            "Warranties and limitations of liability."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Where separate product terms, service agreements, statements of work, confidentiality agreements or other written contracts apply, those documents will govern the relevant product or engagement. These website Terms do not replace a signed client agreement or product-specific terms."
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Third-Party Websites and Services",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Our website may contain links to external websites, platforms or services for information or convenience."
+        },
+        {
+          "type": "paragraph",
+          "text": "We do not control external websites and are not responsible for their content, availability, security or independent privacy practices. Access to third-party websites is subject to their own terms and policies."
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Website Availability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We aim to keep our website accessible and functional. However, we do not guarantee uninterrupted availability or that every feature will always operate without errors. Access may occasionally be affected by maintenance, technical issues, security measures, infrastructure interruptions or circumstances beyond our reasonable control. We may update, modify, suspend or discontinue website features where reasonably necessary."
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Disclaimer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To the extent permitted by applicable law, the website and its content are provided on an “as available” basis. We do not guarantee that:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The website will always be available without interruption.",
+            "All information will be completely free from errors.",
+            "Every feature will work on every device or browser.",
+            "Website content will always reflect the latest technical developments.",
+            "Any general information will produce a particular business, technical or security outcome."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Nothing in these Terms excludes any right or protection that cannot legally be excluded."
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Limitation of Liability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To the maximum extent permitted by applicable law, AnantNetra will not be liable for indirect, incidental, special or consequential losses arising from the use of, or inability to use, this website. This may include loss of business opportunity, interruption of business or loss of information, where such exclusions are legally permitted. Nothing in these Terms excludes or limits liability that cannot lawfully be excluded or limited."
+        },
+        {
+          "type": "paragraph",
+          "text": "Any liability relating to a separately contracted product or service will be governed by the applicable agreement and law."
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "User Responsibility and Indemnification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You are responsible for your use of the website and for ensuring that information you submit is lawful and authorised. To the extent permitted by law, you may be responsible for losses or claims arising directly from your unlawful use of the website, violation of these Terms or infringement of another person's rights. This provision does not transfer liability to you for matters caused by AnantNetra's own unlawful conduct or liabilities that cannot legally be transferred."
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "title": "Privacy and Data Protection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Your use of this website is also governed by our Privacy Policy. AnantNetra recognises the importance of responsible personal data handling and intends to maintain its privacy practices in accordance with applicable Indian law, including the Digital Personal Data Protection Act, 2023 and the Digital Personal Data Protection Rules, 2025, as their respective provisions become applicable and come into force. The DPDP framework has a phased commencement schedule. References to the Act and Rules in these Terms should not be interpreted as a claim that every provision is already in force. Our Privacy Policy explains the categories of information we may collect, how we use it and how privacy-related requests can be submitted."
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "title": "Suspension and Restriction of Access",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may restrict or suspend access to the website where reasonably necessary to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Protect the website, users or our systems.",
+            "Address suspected misuse or unlawful activity.",
+            "Carry out maintenance or technical changes.",
+            "Comply with legal requirements.",
+            "Protect our intellectual property or business interests."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Where reasonably practicable, we may provide notice of significant changes or restrictions."
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "title": "Changes to These Terms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "We may revise these Terms to reflect changes in our website, products, services, business operations or applicable legal requirements. The updated version will be published on this page with a revised date. Your continued use of the website after updated Terms are published will be subject to the revised Terms to the extent permitted by applicable law."
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "title": "Governing Law and Jurisdiction",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These Terms are governed by the laws of India. Subject to applicable law and any valid separate dispute-resolution agreement, courts of competent jurisdiction in Jaipur, Rajasthan, India shall have jurisdiction over disputes arising from these Terms."
+        }
+      ]
+    },
+    {
+      "number": "18",
+      "title": "Severability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions will continue to apply to the extent legally permissible."
+        }
+      ]
+    },
+    {
+      "number": "19",
+      "title": "Contact Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For questions concerning these Terms, please contact: AnantNetra Technologies Private Limited Jaipur, Rajasthan, India Website: https://anantnetra.com Email: contact@anantnetra.com"
+        },
+        {
+          "type": "paragraph",
+          "text": "These Terms govern general access to the AnantNetra website. Separate written agreements may apply to QUANTIQEN, NetraSecure AI, cybersecurity engagements, software development and other commercial services."
+        }
+      ]
+    }
+  ]
+}

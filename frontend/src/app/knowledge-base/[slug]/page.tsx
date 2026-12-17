@@ -4,31 +4,61 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getArticleBySlug,
-  getKnowledgeBaseData,
+  getKnowledgeBaseArticleSlugs,
+  formatKbDate,
 } from "../kb";
+import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
+import { site } from "@/lib/site";
 
 interface KbDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const { articles } = getKnowledgeBaseData();
-  return articles.map((article) => ({ slug: article.slug }));
+  const slugs = await getKnowledgeBaseArticleSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: KbDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
 
   if (!article) {
-    return { title: "Article Not Found" };
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
+  const url = new URL(`/knowledge-base/${slug}`, site.url).toString();
+
   return {
-    title: article.heading,
+    title: `${article.heading} | AnantNetra Knowledge Base`,
     description: article.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: article.heading,
+      description: article.description,
+      url,
+      siteName: site.name,
+      images: [
+        {
+          url: new URL("/logo.WebP", site.url).toString(),
+          alt: article.heading,
+        },
+      ],
+      locale: "en_US",
+      type: "article",
+      modifiedTime: article.updatedAt,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.heading,
+      description: article.description,
+      images: [new URL("/logo.WebP", site.url).toString()],
+    },
   };
 }
 
@@ -36,14 +66,44 @@ export default async function KbDetailPage({
   params,
 }: KbDetailPageProps) {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const article = await getArticleBySlug(slug);
 
   if (!article) {
     notFound();
   }
 
+  const articleUrl = new URL(`/knowledge-base/${slug}`, site.url).toString();
+  const breadcrumbs = createBreadcrumbList([
+    { name: "Home", url: new URL("/", site.url).toString() },
+    {
+      name: "Knowledge Base",
+      url: new URL("/knowledge-base", site.url).toString(),
+    },
+    { name: article.heading, url: articleUrl },
+  ]);
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: article.heading,
+        description: article.description,
+        dateModified: article.updatedAt,
+        mainEntityOfPage: articleUrl,
+        author: { "@type": "Organization", name: site.name },
+        publisher: {
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+        },
+      },
+      breadcrumbs,
+    ],
+  };
+
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-brand-ink pt-20 text-brand-text">
+      <JsonLd data={structuredData} />
       <div className="pointer-events-none absolute inset-0 opacity-55" />
       <div className="brand-glow pointer-events-none absolute -top-36 left-1/2 h-[380px] w-[860px] -translate-x-1/2 blur-3xl" />
 
@@ -82,6 +142,12 @@ export default async function KbDetailPage({
 
           <p className="brand-prose mx-auto mt-5 max-w-4xl text-center text-lg sm:text-xl">
             {article.description}
+          </p>
+          <p className="mt-4 text-center text-sm text-brand-muted">
+            Updated{" "}
+            <time dateTime={article.updatedAt}>
+              {formatKbDate(article.updatedAt)}
+            </time>
           </p>
         </div>
       </header>

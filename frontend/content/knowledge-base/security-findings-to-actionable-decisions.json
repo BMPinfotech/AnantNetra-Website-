@@ -1,0 +1,77 @@
+{
+  "slug": "security-findings-to-actionable-decisions",
+  "heading": "From Security Findings to Actionable Decisions: Why Risk Prioritisation Matters",
+  "category": "Cybersecurity Risk Management",
+  "updatedAt": "2026-12-16",
+  "readTime": "8 minutes",
+  "description": "Identifying a vulnerability is only the beginning. Businesses need to understand its context, potential impact and remediation priority. Learn how structured risk prioritisation supports better cybersecurity decisions.",
+  "published": true,
+  "order": 5,
+  "keyTakeaways": [
+    "Vulnerability severity alone does not capture business risk without asset criticality, exposure, exploitability, and data sensitivity.",
+    "A six-step risk prioritisation workflow connects asset identification, validation, severity, context, action, and tracking.",
+    "Assigning clear remediation ownership, timelines, and validation ensures findings are resolved rather than left open."
+  ],
+  "sections": [
+    {
+      "title": "Overview",
+      "body": "A security assessment can identify dozens of potential issues.\n\nSome may relate to outdated components. Others may involve insecure configurations, exposed services or access-control weaknesses.\n\nBut after receiving the findings, an organisation still needs to answer an important question:\nWhat should we address first?\n\nThis is where risk prioritisation becomes important.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "1. Why a List of Vulnerabilities Is Not Enough",
+      "body": "Security reports often contain technical information such as:\n• Vulnerability identifiers.\n• Severity ratings.\n• Affected components.\n• Technical descriptions.\n• Evidence.\n• Recommended remediation.\n\nThis information is useful, but it may not provide enough business context for decision-makers.\n\nA CTO may need to understand which issue affects a critical business application.\n\nA developer may need to know what needs to be fixed.\n\nA security team may need to decide which findings require immediate investigation.\n\nDifferent stakeholders need different levels of information.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "2. Technical Severity and Business Risk Are Different",
+      "body": "Technical severity helps describe the seriousness of a vulnerability.\n\nBusiness risk considers the potential consequences in a particular environment.\n\nRisk assessment may consider:\nSeverity: How serious is the underlying technical weakness?\nExploitability: How practical would exploitation be under the relevant conditions?\nExposure: Is the affected asset accessible from an untrusted network or external environment?\nAsset criticality: How important is the affected system to business operations?\nData sensitivity: Does the system process sensitive or personal information?\nExisting controls: Are there safeguards that reduce the likelihood or impact of exploitation?\n\nA single score should not replace analysis of the underlying context.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "3. A Practical Example",
+      "body": "Imagine an organisation has two findings.\n\nFinding A: A medium-severity issue affecting an internal development environment.\n\nFinding B: A high-severity issue affecting an externally accessible business application.\n\nBoth require attention, but the second finding may deserve greater urgency because of its exposure and business importance.\n\nNow imagine that the development environment contains credentials that can access production systems.\n\nThe assessment may change again.\n\nThis illustrates why context matters.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "4. A Structured Risk Prioritisation Process",
+      "body": "Organisations can follow a consistent process.\n\nStep 1: Identify the affected asset\nUnderstand which application, service or infrastructure component is involved.\n\nStep 2: Validate the finding\nReview evidence and determine whether the issue is confirmed, suspected or a false positive.\n\nStep 3: Understand technical severity\nUse suitable assessment methods and recognised scoring approaches where applicable.\n\nStep 4: Assess business context\nConsider exposure, asset importance and the sensitivity of affected information.\n\nStep 5: Determine the next action\nPossible actions include remediation, mitigation, further investigation or documented risk acceptance.\n\nStep 6: Track progress\nRecord ownership, target dates, status and retesting requirements.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "5. Why Remediation Ownership Matters",
+      "body": "A finding without a clear owner can remain unresolved.\n\nSecurity teams should work with development and infrastructure teams to establish:\n• Who is responsible for the affected asset?\n• Who will implement the remediation?\n• What is the expected timeline?\n• What dependencies exist?\n• Who validates the fix?\n• How is residual risk documented?\n\nThis makes security a shared operational responsibility.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "6. What Is Risk-Based Vulnerability Management?",
+      "body": "Risk-based vulnerability management prioritises vulnerabilities according to their context rather than relying only on a severity score.\n\nIt considers factors such as exploitability, asset importance, exposure and potential impact.\n\nThis approach helps organisations use limited resources more effectively.\n\nIt does not mean low-severity findings can always be ignored. Context and organisational risk tolerance still matter.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "7. How QUANTIQEN Supports the Decision-Oriented Approach",
+      "body": "QUANTIQEN is designed around the Security Decision Infrastructure concept.\n\nIts positioning focuses on helping organisations organise security information, understand risk and identify priorities.\n\nRather than treating every finding as an isolated item, a decision-oriented workflow encourages teams to consider the asset, context, significance and appropriate next action.\n\nThe exact recommendations available depend on the product's configured capabilities and the information supplied to it.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "body": "Is the highest CVSS score always the highest business priority?\nNot necessarily. CVSS provides technical severity information, but business context can influence remediation priority.\n\nShould organisations fix every vulnerability?\nOrganisations should assess and address vulnerabilities according to their risk, applicable obligations and operational requirements. Risk acceptance should be documented and authorised.\n\nCan AI help prioritise security findings?\nAI can support classification, analysis and recommendations. Its outputs should be evaluated and validated, especially for high-impact security decisions.\n\nWhat is the difference between vulnerability severity and risk?\nSeverity describes the technical seriousness of a vulnerability. Risk considers the likelihood and consequences of exploitation in a particular environment.\n\nWhy is remediation tracking important?\nIt establishes ownership, supports accountability and helps organisations verify that identified weaknesses have been addressed.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Conclusion",
+      "body": "A security finding becomes more useful when it leads to a clear decision.\n\nOrganisations need to move beyond collecting technical information and establish processes that connect findings with context, ownership and remediation.\n\nQUANTIQEN is built around this decision-oriented perspective on cybersecurity.\n\nWant to explore a more structured approach to security decisions? Discover QUANTIQEN.",
+      "tableHeaders": [],
+      "tableRows": []
+    }
+  ]
+}

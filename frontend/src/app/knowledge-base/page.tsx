@@ -1,19 +1,43 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+
+import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 import { getKnowledgeBaseData } from "./kb";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Knowledge Base",
+export const metadata: Metadata = buildMetadata({
+  title: "Knowledge Base | AnantNetra Technologies",
   description:
-    "Comprehensive resources, architecture guides, and security documentation.",
-};
+    "Practical guides and resources on cybersecurity, artificial intelligence, data protection and technology from AnantNetra Technologies.",
+  path: "/knowledge-base",
+  keywords: [
+    "AnantNetra knowledge base",
+    "Cybersecurity guides",
+    "AI resources",
+    "Data protection guides",
+  ],
+});
 
-export default function KnowledgeBasePage() {
-  const { eyebrow, title, description, articles } = getKnowledgeBaseData();
+export default async function KnowledgeBasePage() {
+  const { eyebrow, title, description, articles } = await getKnowledgeBaseData();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      createBreadcrumbList([
+        { name: "Home", url: new URL("/", site.url).toString() },
+        {
+          name: "Knowledge Base",
+          url: new URL("/knowledge-base", site.url).toString(),
+        },
+      ]),
+    ],
+  };
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-brand-ink pt-20 text-brand-text">
+      <JsonLd data={structuredData} />
       <div className="brand-glow pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[900px] -translate-x-1/2 blur-3xl" />
 
       {/* Full-width Hero */}

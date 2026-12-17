@@ -1,0 +1,83 @@
+{
+  "slug": "digital-privacy-personal-data-protection-guide",
+  "heading": "Digital Privacy and Personal Data Protection: A Practical Guide for Everyday Users",
+  "category": "Digital Privacy & Safety",
+  "updatedAt": "2026-12-16",
+  "readTime": "9 minutes",
+  "description": "Your personal information is used across applications, websites and digital services. Learn how to manage your privacy, protect your accounts and understand India's evolving personal data protection framework.",
+  "published": true,
+  "order": 9,
+  "keyTakeaways": [
+    "Personal data includes any information relating to an identifiable individual, collected across apps, websites, forms, and AI tools.",
+    "India's DPDP Act 2023 and DPDP Rules 2025 outline Data Principal rights and phased implementation timelines.",
+    "Everyday habits—limiting app permissions, using unique passwords and MFA, avoiding unnecessary AI uploads, and monitoring sessions—reduce privacy exposure."
+  ],
+  "sections": [
+    {
+      "title": "Overview",
+      "body": "Everyday digital activities leave information behind.\n\nCreating an account, shopping online, using a payment application, signing up for a service or sharing a photograph can involve the collection and processing of personal information.\n\nMost people understand that passwords should be protected. But digital privacy involves much more than passwords.\n\nIt also includes understanding what information is shared, who can access it and how it is used.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "1. What Is Personal Data?",
+      "body": "Personal data is information that relates to an identifiable individual.\n\nExamples may include:\n• Name.\n• Email address.\n• Phone number.\n• Account identifiers.\n• Online identifiers.\n• Personal photographs.\n• Location-related information.\n• Other information associated with an identifiable individual.\n\nThe exact legal treatment depends on the applicable law and circumstances.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "2. Where Is Personal Data Collected?",
+      "body": "Personal information may be collected through:\n• Websites.\n• Mobile applications.\n• Online shopping platforms.\n• Social media.\n• Digital payment services.\n• Registration forms.\n• Customer support interactions.\n• Connected devices.\n\nSometimes users knowingly provide information. In other cases, information may be generated through application usage or collected through technical processes.\n\nIt is important to understand the permissions and privacy information associated with services you use.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "3. What Is the DPDP Act 2023?",
+      "body": "India's Digital Personal Data Protection Act, 2023 provides a framework for processing digital personal data.\n\nThe Act recognises individuals as Data Principals and establishes responsibilities for organisations acting as Data Fiduciaries.\n\nThe framework addresses areas such as:\n• Lawful processing.\n• Notice and transparency.\n• Consent where applicable.\n• Security safeguards.\n• Individual rights.\n• Grievance redressal.\n• Accountability.\n\nThe DPDP Rules, 2025 provide additional details for implementing the framework.\n\nThe Act and Rules have phased commencement dates. Not every provision became applicable on the date of publication.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "4. What Rights Can Individuals Exercise?",
+      "body": "Subject to the Act's provisions and applicable commencement, individuals have rights that include:\n\nAccess-related rights: Request information about personal data processing as provided by the Act.\nCorrection: Seek correction of inaccurate or misleading personal data.\nErasure: Request erasure where the applicable requirements are met.\nGrievance redressal: Use the available grievance mechanism.\nNomination: Nominate another individual in specified circumstances.\n\nThese rights are subject to the Act's conditions and applicable exemptions.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "5. Practical Ways to Protect Your Digital Privacy",
+      "body": "You do not need to be a technical expert to improve your digital privacy.\n\nStart with these habits.\n\nReview application permissions\nCheck whether applications have access to your camera, microphone, contacts, location and files. Remove permissions that are unnecessary for their functionality.\n\nUse strong and unique passwords\nAvoid using the same password across multiple services. A reputable password manager can help.\n\nEnable multi-factor authentication\nMFA adds an additional layer of protection to accounts.\n\nLimit public sharing\nThink carefully before publishing personal information, travel details, identity documents or private photographs.\n\nAvoid unknown applications\nDownload applications from trusted sources and review the permissions they request.\n\nBe careful with public Wi-Fi\nAvoid accessing sensitive services through untrusted networks without suitable protections.\n\nReview account activity\nCheck active sessions, login notifications and account recovery settings.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "6. How AI Applications Can Affect Your Privacy",
+      "body": "AI applications may process personal information through:\n• Chat conversations.\n• Uploaded documents.\n• Images and audio.\n• Search requests.\n• Account profiles.\n• Stored conversation history.\n• External integrations.\n\nBefore sharing personal information with an AI application, understand its privacy practices and whether the information is necessary for your request.\n\nAvoid uploading identity documents, financial details, passwords or confidential business information unless the service is appropriate and the sharing is necessary.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "7. Other Indian Laws Relevant to Digital Privacy and Online Safety",
+      "body": "Several Indian laws may be relevant depending on the activity.\n\nDigital Personal Data Protection Act, 2023\nAddresses processing of digital personal data within its scope.\n\nInformation Technology Act, 2000\nProvides a wider legal framework for electronic transactions and specified cyber-related offences.\n\nCERT-In Directions, 2022\nAddress cybersecurity incident reporting and other requirements for covered entities. These directions are primarily relevant to organisations and service providers within their scope, rather than a general checklist for individual users.\n\nConsumer Protection Act, 2019\nProvides protections in consumer transactions, including certain digital and online service contexts.\n\nThese laws serve different purposes. They should not be treated as interchangeable privacy or cybersecurity regulations.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "8. What to Do If Your Personal Information Is Misused",
+      "body": "If you suspect that your information or account has been compromised:\n1. Secure the affected account.\n2. Change compromised passwords.\n3. Enable MFA.\n4. Review active sessions and revoke unfamiliar access.\n5. Contact the relevant service provider.\n6. Contact your bank if financial information or transactions are involved.\n7. Preserve relevant evidence.\n8. Report cybercrime through official channels where appropriate.\n\nIf you believe an organisation has mishandled your personal data, use its applicable grievance process and consider the legal remedies available under the relevant framework.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "body": "Is sharing my phone number online dangerous?\nA phone number alone does not automatically compromise an account, but it can be used for spam, impersonation and social engineering. Share it only when necessary.\n\nDoes the DPDP Act mean companies cannot collect personal data?\nNo. It establishes a framework for lawful processing and associated responsibilities.\n\nShould I upload personal documents to AI chat applications?\nOnly when necessary and after understanding the service's data handling and privacy practices. Avoid unnecessary disclosure of sensitive information.\n\nDoes using a private browsing window make me anonymous?\nNo. Private browsing mainly limits certain information stored locally in the browser. It does not make all online activity anonymous.\n\nCan I ask a company to delete my personal data?\nThe DPDP Act provides an erasure right subject to its conditions, exceptions and applicable commencement. You should use the organisation's appropriate request process.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Conclusion",
+      "body": "Digital privacy is built through everyday decisions.\n\nUnderstanding application permissions, limiting unnecessary sharing, protecting accounts and recognising suspicious requests can help reduce exposure.\n\nNetraSecure AI aims to make cybersecurity and digital privacy easier to understand through accessible information and practical user guidance.\n\nTake control of your digital safety. Explore NetraSecure AI.",
+      "tableHeaders": [],
+      "tableRows": []
+    }
+  ]
+}

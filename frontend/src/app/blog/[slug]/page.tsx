@@ -4,6 +4,7 @@ import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import {ArrowLeft, CalendarDays, Clock3, Share2} from 'lucide-react'
 
+import {createBreadcrumbList, JsonLd} from '@/components/seo/JsonLd'
 import {site} from '@/lib/site'
 import {resolveImageUrl} from '@/sanity/lib/image'
 import {
@@ -91,31 +92,37 @@ export default async function ArticlePage({params}: ArticlePageProps) {
     : null
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.seoDescription,
-    image: imageUrl,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    mainEntityOfPage: articleUrl,
-    author: {
-      '@type': 'Person',
-      name: post.author.name,
-      description: post.author.bio,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: site.name,
-      url: site.url,
-    },
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.seoDescription,
+        image: imageUrl,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        mainEntityOfPage: articleUrl,
+        author: {
+          '@type': 'Person',
+          name: post.author.name,
+          description: post.author.bio,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: site.name,
+          url: site.url,
+        },
+      },
+      createBreadcrumbList([
+        {name: 'Home', url: new URL('/', site.url).toString()},
+        {name: 'Blog', url: new URL('/blog', site.url).toString()},
+        {name: post.title, url: articleUrl},
+      ]),
+    ],
   }
 
   return (
     <article className="relative overflow-x-clip bg-brand-ink text-brand-text">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}}
-      />
+      <JsonLd data={jsonLd} />
       <div
         aria-hidden="true"
         className="brand-grid-pattern pointer-events-none absolute inset-0 opacity-[0.1]"
@@ -173,7 +180,7 @@ export default async function ArticlePage({params}: ArticlePageProps) {
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl">
-          <BlogContent value={post.body} />
+          <BlogContent value={post.body} title={post.title} />
 
           {tags.length ? (
             <div className="mt-10 flex flex-wrap gap-2">

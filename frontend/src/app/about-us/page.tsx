@@ -80,7 +80,7 @@ const structuredData = {
         addressRegion: "Rajasthan",
         addressCountry: "IN",
       },
-      email: "parth@anantnetra.com",
+      email: site.email,
       telephone: site.phone,
       sameAs: [
         site.social.linkedin,

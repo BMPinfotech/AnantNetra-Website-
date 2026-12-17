@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google";
-import Script from "next/script";
 
 import { site } from "@/lib/site";
 
 import "./globals.css";
-import { MotionProvider } from "@/components/motion/MotionProvider";
-import { GlobalCursorGlow } from "@/components/motion/GlobalCursorGlow";
-import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import ClientNavbar from "@/components/layout/Navbar";
-import { ContactModalProvider } from "@/components/common/ContactModal";
 import LayoutFooter from "@/components/layout/LayoutFooter";
-import { Chatbot } from "@/components/layout/DynamicChatbot";
-import { InitialPageLoader } from "@/components/brand/InitialPageLoader";
 import { SanityLive } from "@/sanity/lib/live";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -106,43 +99,10 @@ export default function RootLayout({
         className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <InitialPageLoader />
-          <MotionProvider>
-            <GlobalCursorGlow />
-            <SmoothScrollProvider />
-            <ContactModalProvider>
-              <a
-                href="#main-content"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-brand-ink"
-              >
-                Skip to content
-              </a>
-
-              <ClientNavbar />
-              <Chatbot />
-
-              <main id="main-content">{children}</main>
-
-              <LayoutFooter />
-            </ContactModalProvider>
-          </MotionProvider>
-
-          <Script
-            strategy="lazyOnload"
-            src="https://www.googletagmanager.com/gtag/js?id=G-LTLXFVJJB9"
-          />
-
-          <Script id="google-analytics" strategy="lazyOnload">
-            {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-LTLXFVJJB9');
-          gtag('config', 'AW-18410037235');
-        `}
-          </Script>
+          <SiteChrome footer={<LayoutFooter />} live={<SanityLive />}>
+            {children}
+          </SiteChrome>
         </ThemeProvider>
-        <SanityLive />
       </body>
     </html>
   );

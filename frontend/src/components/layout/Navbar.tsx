@@ -102,18 +102,14 @@ const resources: NavItem[] = [
     
   },
   {
-    label: "Press Release",
-    href: "/press-release",
+    label: "Press & Newsroom",
+    href: "/press",
     description: "Latest company announcements and media coverage.",
-    status: "coming-soon",
-    disabled: true,
   },
   {
     label: "Whitepapers",
     href: "/whitepapers",
     description: "In-depth analysis and research on industry topics.",
-    status: "coming-soon",
-    disabled: true,
   },
 ];
 

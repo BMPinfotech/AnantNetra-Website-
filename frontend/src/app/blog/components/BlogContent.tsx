@@ -5,7 +5,7 @@ import {PortableText} from 'next-sanity'
 
 import {resolveImageUrl} from '@/sanity/lib/image'
 
-const components: PortableTextComponents = {
+const createComponents = (fallbackImageAlt: string): PortableTextComponents => ({
   block: {
     normal: ({children}) => (
       <p className="mt-5 text-base leading-8 text-brand-muted">{children}</p>
@@ -67,7 +67,7 @@ const components: PortableTextComponents = {
           <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line-dark">
             <Image
               src={imageUrl}
-              alt={value.alt || ''}
+              alt={value.alt || value.caption || fallbackImageAlt}
               fill
               sizes="(max-width: 768px) 100vw, 768px"
               className="object-cover"
@@ -94,8 +94,14 @@ const components: PortableTextComponents = {
       </figure>
     ),
   },
-}
+})
 
-export function BlogContent({value}: {value: PortableTextBlock[]}) {
-  return <PortableText value={value} components={components} />
+export function BlogContent({
+  value,
+  title,
+}: {
+  value: PortableTextBlock[];
+  title: string;
+}) {
+  return <PortableText value={value} components={createComponents(title)} />
 }

@@ -18,7 +18,21 @@ export async function POST(req) {
   const requestStartedAt = Date.now();
 
   try {
-    const body = await req.json();
+    const contentLength = Number(req.headers.get("content-length") ?? 0);
+    if (contentLength > 16384) {
+      return Response.json({ error: "Request is too large." }, { status: 413 });
+    }
+
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return Response.json({ error: "Invalid enquiry request." }, { status: 400 });
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return Response.json({ error: "Invalid enquiry request." }, { status: 400 });
+    }
 
     // Honeypot & instant-submit bot check
     const honeypot = String(body.website ?? "").trim();
@@ -56,8 +70,11 @@ export async function POST(req) {
       companyName.length < 2 ||
       companyName.length > 120 ||
       !serviceRequired ||
+      serviceRequired.length > 120 ||
       requirementSummary.length < 10 ||
       requirementSummary.length > 3000 ||
+      sourcePage.length > 200 ||
+      phoneNumber.length > 40 ||
       (phoneNumber && !PHONE_REGEX.test(phoneNumber))
     ) {
       await trackLog({
@@ -80,7 +97,7 @@ export async function POST(req) {
     const recipientEmail =
       process.env.SERVICE_ENQUIRY_EMAIL ||
       process.env.COMPANY_EMAIL ||
-      "parth@anantnetra.com";
+      "contact@anantnetra.com";
 
     const hasSmtp =
       Boolean(process.env.SMTP_HOST) &&

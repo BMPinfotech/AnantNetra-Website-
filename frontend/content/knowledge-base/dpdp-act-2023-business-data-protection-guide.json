@@ -1,0 +1,89 @@
+{
+  "slug": "dpdp-act-2023-business-data-protection-guide",
+  "heading": "DPDP Act 2023: What Indian Businesses Should Know About Data Protection",
+  "category": "Data Protection & Compliance",
+  "updatedAt": "2026-12-16",
+  "readTime": "10 minutes",
+  "description": "India's Digital Personal Data Protection Act establishes a framework for processing digital personal data. Learn about its key concepts, business responsibilities, phased implementation and relationship with other Indian laws.",
+  "published": true,
+  "order": 3,
+  "keyTakeaways": [
+    "The DPDP Act 2023 governs digital personal data processing, defining Data Principals (individuals) and Data Fiduciaries (entities determining purpose and means).",
+    "The DPDP Rules 2025 were notified on November 13, 2025 with phased commencement timelines across 12 and 18 months.",
+    "Data protection compliance complements—but does not replace—technical cybersecurity controls and laws such as the IT Act 2000 and CERT-In Directions 2022."
+  ],
+  "sections": [
+    {
+      "title": "Overview",
+      "body": "Businesses collect and process digital personal data every day.\n\nA customer creates an account, an employee submits personal information, a website collects enquiry details and an application stores user activity.\n\nEach of these activities raises an important question:\nHow is personal data being collected, used, protected and managed?\n\nIndia's Digital Personal Data Protection Act, 2023, commonly called the DPDP Act, establishes a legal framework for processing digital personal data.\n\nFor businesses developing websites, mobile applications, AI systems and digital platforms, understanding this framework is increasingly important.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "1. What Is the DPDP Act?",
+      "body": "The Digital Personal Data Protection Act, 2023 is an Indian law dealing with the processing of digital personal data.\n\nIts framework recognises the rights of individuals over their personal data while allowing organisations to process such data for lawful purposes, subject to applicable requirements.\n\nThe Act uses two important terms.\n\nData Principal: The individual to whom the personal data relates.\nData Fiduciary: The person or entity that determines the purpose and means of processing personal data.\n\nA business collecting customer information for its services may be acting as a Data Fiduciary, depending on the circumstances.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "2. What Is Digital Personal Data?",
+      "body": "Personal data is information about an individual who is identifiable by or in relation to that information.\n\nDigital personal data can appear in many forms:\n• Names and contact information.\n• Email addresses.\n• Account identifiers.\n• Online identifiers.\n• Customer records.\n• Digital application information.\n• Other information relating to an identifiable individual.\n\nThe exact legal treatment depends on the nature of the information and the circumstances of processing.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "3. Important Principles Businesses Should Understand",
+      "body": "The DPDP framework is built around responsible processing of digital personal data.\n\nImportant concepts include:\n\nLawful processing: Organisations need an appropriate legal basis for processing personal data under the Act.\nNotice and transparency: Individuals should receive relevant information about the processing as required by the law.\nPurpose limitation: Data should be processed for the purpose for which it is permitted to be processed.\nData minimisation: Organisations should avoid collecting information that is unnecessary for their stated purpose.\nSecurity safeguards: Appropriate technical and organisational measures should be implemented to protect personal data.\nRetention and deletion: Data should not be retained indefinitely where retention is no longer necessary or legally justified.\nAccountability: Organisations should understand and manage their responsibilities for processing personal data.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "4. What Rights Do Individuals Have?",
+      "body": "The DPDP Act provides rights to Data Principals, subject to the Act's provisions and applicable commencement.\n\nThese include:\n• The right to access information about personal data processing.\n• The right to correction and erasure, as applicable.\n• The right to grievance redressal.\n• The right to nominate another individual in specified circumstances.\n\nBusinesses should establish processes to receive, authenticate, assess and respond to relevant requests.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "5. What Should Businesses Prepare?",
+      "body": "Organisations can begin by understanding their data environment.\n\nStep 1 - Map personal data\nIdentify what information is collected, where it is stored and which systems process it.\n\nStep 2 - Review collection practices\nCheck whether each data field is genuinely needed.\n\nStep 3 - Review notices and consent mechanisms\nEnsure that user-facing notices and consent flows are appropriate to the processing and legal requirements.\n\nStep 4 - Review vendors and integrations\nUnderstand which service providers receive or process personal data and under what arrangements.\n\nStep 5 - Strengthen security\nReview access control, authentication, encryption, backups, logging and incident management.\n\nStep 6 - Establish request handling\nDefine how individuals' requests and grievances will be received and handled.\n\nStep 7 - Review retention\nEstablish appropriate retention and deletion practices, taking applicable legal requirements into account.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "6. DPDP Rules 2025 and the Phased Commencement Timeline",
+      "body": "The Digital Personal Data Protection Rules, 2025 were notified on November 13, 2025.\n\nThe Rules and the Act have phased commencement provisions.\n\nThe notification provides for:\n• Certain provisions to commence on publication.\n• Rule 4 to commence one year after publication.\n• Several other provisions of the Rules to commence 18 months after publication.\n• The main operational provisions of the Act to commence 18 months after the relevant notification.\n\nThis means organisations must not assume that every provision became enforceable on the same date.\n\nFor businesses planning compliance, the actual commencement notification and applicable provision should be checked before making legal or operational claims.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "7. Other Indian Laws Businesses Should Know About",
+      "body": "The DPDP Act is not the only Indian law relevant to digital businesses.\n\nInformation Technology Act, 2000\nProvides the wider legal framework for electronic transactions and specified cyber-related offences and obligations.\n\nInformation Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011\nThese Rules have historically addressed specified sensitive personal data and reasonable security practices. Their continued applicability and interaction with the DPDP framework must be assessed alongside the phased commencement and relevant amendments.\n\nCERT-In Directions, 2022\nAddress specified cybersecurity incident reporting, information security practices and related obligations for entities within their scope.\n\nConsumer Protection Act, 2019\nRelevant to consumer-facing digital services, misleading claims, unfair trade practices and consumer rights.\n\nCopyright Act, 1957\nRelevant to software, digital content, creative work and certain questions involving the use or distribution of protected material.\n\nSector-specific regulations\nFinancial services, healthcare, telecommunications and other regulated sectors may have additional requirements issued by their respective regulators.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "8. Why AI Businesses Need to Pay Attention",
+      "body": "AI systems may process personal data in several ways.\n\nFor example:\n• A customer support assistant may receive personal information in prompts.\n• A RAG application may index personal information from documents.\n• An AI analytics system may process customer records.\n• An AI application may store conversation history.\n• External AI services may receive information through API requests.\n\nBusinesses should understand the complete data flow, including storage, retrieval, model interaction, logs and third-party integrations.\n\nPrivacy cannot be addressed only through a website privacy notice. It must also be reflected in system architecture and operational processes.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "9. Does Following the DPDP Act Automatically Make a Business Cybersecure?",
+      "body": "No.\n\nData protection and cybersecurity are connected, but they are not identical.\n\nData protection focuses on the lawful and responsible handling of personal data.\n\nCybersecurity focuses on protecting systems, information and infrastructure against threats such as unauthorised access, disruption and compromise.\n\nAn organisation needs both appropriate privacy practices and effective technical security controls.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "body": "Does the DPDP Act apply to startups?\nStartups are not automatically outside the Act's scope. Applicability depends on the processing activities and the Act's provisions, exemptions and commencement.\n\nDoes the DPDP Act apply to website contact forms?\nA contact form that collects digital personal data may fall within the framework, depending on the circumstances and applicable provisions.\n\nDoes the DPDP Act require every business to appoint a Data Protection Officer?\nNo. Specific requirements depend on the organisation's classification and the applicable provisions. Significant Data Fiduciaries have additional obligations.\n\nIs consent the only basis for processing personal data?\nThe Act also provides for certain legitimate uses. Organisations should assess the applicable legal basis rather than assuming consent is always the only route.\n\nDoes the DPDP Act replace cybersecurity laws?\nNo. Other relevant legal requirements, including the IT Act and applicable CERT-In directions, must also be considered.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Conclusion",
+      "body": "Data protection should be part of how digital products are designed and operated.\n\nFor businesses building websites, AI applications, SaaS platforms and digital services, understanding personal data flows is an important step towards responsible technology development.\n\nAt AnantNetra Technologies, we believe that modern technology should be built with security, privacy and accountability in mind.\n\nBuilding a digital product or AI application? Discuss your technology, data protection and security requirements with AnantNetra Technologies.",
+      "tableHeaders": [],
+      "tableRows": []
+    }
+  ]
+}

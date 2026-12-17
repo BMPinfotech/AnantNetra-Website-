@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
+import { site } from "@/lib/site";
 
 const IncidentResponsePage = () => {
     const router = useRouter();
@@ -225,7 +226,7 @@ const IncidentResponsePage = () => {
                         <div className="hidden md:block w-1 h-1 rounded-full bg-white/20" />
                         <div className="flex items-center gap-1.5">
                             <Mail className="w-3.5 h-3.5 text-brand-lavender" />
-                            <span className="text-[11px] font-bold uppercase tracking-wider">support@anantnetra.com</span>
+                            <span className="text-[11px] font-bold uppercase tracking-wider">{site.email}</span>
                         </div>
                     </div>
                 </div>

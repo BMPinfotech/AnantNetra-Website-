@@ -1,0 +1,105 @@
+{
+  "slug": "what-is-security-decision-infrastructure-sdi",
+  "heading": "What Is Security Decision Infrastructure (SDI)?",
+  "category": "Security Decision Infrastructure",
+  "updatedAt": "2026-12-16",
+  "readTime": "8 minutes",
+  "description": "Modern organisations need more than security alerts. They need a structured way to understand security findings, evaluate risk and decide what requires attention. Explore the concept of Security Decision Infrastructure.",
+  "published": true,
+  "order": 4,
+  "keyTakeaways": [
+    "Security Decision Infrastructure (SDI) turns raw security findings into structured risk context and prioritised next actions.",
+    "SDI complements—rather than replaces—SIEM, EDR, firewalls, vulnerability scanners, and SOAR.",
+    "Effective risk assessment combines technical severity with asset criticality, exposure, exploitability, and business context."
+  ],
+  "sections": [
+    {
+      "title": "Overview",
+      "body": "Cybersecurity environments generate a significant amount of information.\n\nApplications produce logs, assessments identify vulnerabilities, monitoring systems generate alerts and security teams receive findings from different sources.\n\nBut collecting information is only one part of cybersecurity.\n\nOrganisations also need to understand what that information means, which risks deserve attention and what actions should follow.\n\nThis is the problem that the concept of Security Decision Infrastructure (SDI) aims to address.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "1. The Challenge: More Security Information, More Decisions",
+      "body": "A growing organisation may manage several applications, APIs, infrastructure components and digital services.\n\nEach asset can introduce different security considerations.\n\nSecurity teams may receive findings such as:\n• A vulnerability in an application component.\n• A configuration weakness.\n• An exposed service.\n• An authentication issue.\n• An access-control concern.\n• A potentially suspicious activity indicator.\n\nThe challenge is not simply identifying findings.\n\nIt is understanding their relevance to the organisation and deciding how to respond.\n\nA long list of findings does not automatically tell a team what matters most.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "2. Understanding Security Decision Infrastructure",
+      "body": "Security Decision Infrastructure is a way of thinking about the systems and processes that help organisations turn security information into structured decisions.\n\nIt focuses on connecting security findings with context, risk assessment and recommended next steps.\n\nA decision-oriented approach can help teams consider:\n• What is the affected asset?\n• What has been identified?\n• How serious is the issue?\n• What is its potential business impact?\n• What should be reviewed first?\n• What action is appropriate?\n• How will progress be tracked?\n\nThe goal is to improve the quality and clarity of security decisions.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "3. How SDI Differs from Traditional Security Categories",
+      "body": "SDI should not be confused with a conventional security product category.\n\nThese technologies may complement one another.\n\nSDI is not a replacement for endpoint protection, network security, vulnerability management or security operations.",
+      "tableHeaders": [
+        "Security category",
+        "Primary focus"
+      ],
+      "tableRows": [
+        [
+          "SIEM",
+          "Collecting and analysing security events and logs"
+        ],
+        [
+          "EDR",
+          "Endpoint detection and response"
+        ],
+        [
+          "Firewall",
+          "Controlling network traffic"
+        ],
+        [
+          "Vulnerability scanner",
+          "Identifying potential vulnerabilities"
+        ],
+        [
+          "SOAR",
+          "Automating defined security workflows"
+        ],
+        [
+          "SDI",
+          "Organising security information into decision-oriented risk context and actions"
+        ]
+      ]
+    },
+    {
+      "title": "4. From Findings to Decisions",
+      "body": "Consider a business that operates multiple applications.\n\nAn assessment identifies several findings.\n\nWithout structured prioritisation, a team may struggle to determine which issue deserves attention first.\n\nA decision-oriented process can help by:\n1. Associating findings with relevant assets.\n2. Reviewing the technical severity.\n3. Considering available business context.\n4. Identifying the potential impact.\n5. Prioritising remediation or further investigation.\n6. Recording the recommended next action.\n\nThis creates a more useful relationship between technical findings and business decisions.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "5. Why Context Matters in Cybersecurity",
+      "body": "A vulnerability's severity score is important, but it does not always describe the complete business risk.\n\nTwo findings with similar technical severity may affect assets with very different exposure and business importance.\n\nFor example:\n• One vulnerability may affect an internal test environment.\n• Another may affect a customer-facing application containing sensitive information.\n\nTheir remediation priorities may differ.\n\nRisk assessment should therefore consider technical severity alongside exposure, asset criticality, exploitability and other available context.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "6. Where QUANTIQEN Fits",
+      "body": "QUANTIQEN is positioned as a Security Decision Infrastructure platform.\n\nIts product direction focuses on helping organisations organise security information, understand risk and identify meaningful next steps.\n\nThe platform is intended to support a decision-oriented approach rather than act as a conventional antivirus, firewall, SIEM or vulnerability scanner.\n\nThe central idea is simple:\nEvery layer is a checkpoint. Every checkpoint is a decision.\n\nThe purpose is to make security information more useful to the people responsible for acting on it.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "7. Who Can Benefit from a Decision-Oriented Security Approach?",
+      "body": "Potential users include:\n• Startup founders.\n• CTOs and technology leaders.\n• IT administrators.\n• Security teams.\n• SMEs managing multiple digital assets.\n• Organisations seeking clearer security prioritisation.\n\nThe exact value depends on the organisation's existing security processes, available data and product requirements.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "body": "Is SDI the same as SIEM?\nNo. SIEM primarily focuses on collecting and analysing security events and logs. SDI focuses on supporting structured security decisions using relevant security information and context.\n\nIs SDI a vulnerability scanner?\nNo. Vulnerability scanners identify potential weaknesses. A decision-oriented platform can help organise and interpret security information, but should not be presented as a substitute for a dedicated scanner unless that functionality is specifically provided.\n\nDoes SDI replace a SOC?\nNo. It is not automatically a replacement for security operations teams or a SOC platform.\n\nWhy is risk prioritisation important?\nOrganisations have limited time and resources. Prioritisation helps them focus on issues that may require more urgent attention.\n\nWhat is QUANTIQEN?\nQUANTIQEN is AnantNetra's Security Decision Infrastructure product, designed around organising security information and supporting risk-informed decisions.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Conclusion",
+      "body": "Cybersecurity is not only about collecting more alerts or identifying more findings.\n\nIt is also about making informed decisions with the information available.\n\nSecurity Decision Infrastructure represents an approach to connecting technical security information with clearer risk context and actionable next steps.\n\nExplore QUANTIQEN and see how a decision-oriented approach can support your security workflow.",
+      "tableHeaders": [],
+      "tableRows": []
+    }
+  ]
+}

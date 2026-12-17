@@ -1,0 +1,658 @@
+{
+  "sections": [
+    {
+      "number": "01",
+      "title": "Introduction",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART A — EMPLOYMENT TERMS & WORKPLACE EXPECTATIONS"
+        },
+        {
+          "type": "paragraph",
+          "text": "At AnantNetra Technologies Private Limited (\"AnantNetra\", \"Company\", \"we\", \"our\" or \"us\"), we believe that building meaningful technology requires responsibility, integrity, professionalism and mutual respect. Our work involves artificial intelligence, cybersecurity, software engineering, research and technology product development. The people contributing to this work are expected to protect the trust placed in them by the Company, its customers, partners and colleagues. This policy outlines the general terms, professional standards, privacy expectations and confidentiality responsibilities applicable to individuals working with AnantNetra. It applies, as relevant to their engagement, to employees, interns, trainees, consultants, contractors and other authorised team members."
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Scope of Employment and Engagement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Employment or professional engagement with AnantNetra is governed by the applicable offer letter, appointment letter, employment agreement, internship agreement, consultancy agreement or other written arrangement. The nature of the engagement, responsibilities, compensation, duration, reporting structure, working arrangements and other applicable conditions will be communicated through the relevant written documentation. Nothing in this policy independently creates an employment relationship where one has not been agreed."
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Professional Responsibilities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every individual working with AnantNetra is expected to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Perform assigned responsibilities with honesty and accountability.",
+            "Maintain professional communication with colleagues, customers and business partners."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Respect organisational processes and reasonable management instructions.",
+            "Complete assigned work responsibly and communicate delays or difficulties.",
+            "Maintain accurate work records and provide genuine progress updates.",
+            "Respect intellectual property, confidentiality and customer interests.",
+            "Act in a manner that protects the Company's professional reputation. We value responsible execution, continuous learning, thoughtful problem-solving and ownership of work."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Working Hours, Attendance and Availability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Working schedules and attendance requirements will be communicated according to the individual's role, employment category and applicable agreement. Team members are expected to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Follow their assigned working schedule.",
+            "Attend required meetings and professional engagements.",
+            "Communicate planned leave and unexpected absence promptly.",
+            "Maintain reasonable availability during agreed working hours.",
+            "Inform their reporting manager about significant delays or work-related issues.",
+            "Follow the applicable attendance and leave procedures. Office-based, hybrid and remote-working arrangements will be determined by the Company and communicated through the applicable employment or engagement documentation. Working hours, weekly rest, holidays, leave and other employment conditions will be administered in accordance with applicable law and the relevant written agreement."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Compensation and Benefits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Compensation, payment schedules, incentives, allowances and benefits will be specified in the individual's applicable employment or engagement documentation. The Company will process wages and other payments in accordance with applicable law and agreed employment terms. Performance reviews, attendance records and work outcomes may be considered for performance management and future compensation decisions, where relevant. No deduction, withholding or adjustment of earned wages will be made except as permitted by applicable law. A performance concern, investigation, incomplete handover or policy dispute does not by itself authorise the Company to withhold earned wages contrary to law."
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Leave and Absence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Employees are expected to follow the leave and absence procedures communicated by the Company. Leave should be requested in advance wherever reasonably possible. In an emergency or unexpected situation, the employee should inform the appropriate reporting person as soon as practicable. Leave eligibility, approval procedures, holidays and applicable entitlements will be governed by the relevant employment terms and applicable labour laws."
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Performance and Accountability",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra encourages a work environment where expectations are communicated clearly and performance is evaluated fairly. Performance may be assessed through factors such as:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Quality and accuracy of work.",
+            "Responsibility and task completion.",
+            "Professional conduct.",
+            "Collaboration and communication.",
+            "Compliance with reasonable work requirements.",
+            "Contribution to assigned projects and organisational objectives. Where performance improvement is required, the Company may communicate concerns, provide feedback and establish reasonable improvement expectations. Performance management will be handled proportionately and in accordance with applicable employment terms and law."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Integrity and Ethical Behaviour",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART B — CODE OF CONDUCT"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every individual representing AnantNetra is expected to act honestly, responsibly and ethically. The following principles apply:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Do not misrepresent qualifications, work experience, project progress or professional achievements.",
+            "Do not falsify attendance, work reports, expenses or business records.",
+            "Do not engage in fraud, bribery, corruption or dishonest business practices.",
+            "Do not misuse the Company's name, identity, resources or authority.",
+            "Disclose actual or potential conflicts of interest."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Follow applicable laws, contractual commitments and professional standards."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Respectful Workplace",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra is committed to maintaining a professional workplace based on dignity, equality and mutual respect. Harassment, bullying, intimidation, discrimination, threats, abusive conduct and retaliation against individuals raising genuine concerns are not acceptable. Team members are expected to respect differences in professional opinions and resolve disagreements constructively. Concerns involving sexual harassment will be handled under the applicable Prevention of Sexual Harassment of Women at Workplace Act, 2013 (POSH Act) and the Company's applicable procedures."
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Conflict of Interest and Outside Engagements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Team members should avoid situations in which personal, financial or professional interests conflict with their responsibilities to AnantNetra. Potential conflicts should be disclosed to the appropriate Company representative. Without appropriate written permission, team members must not:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Use confidential Company information for personal or external business purposes.",
+            "Represent a competing business while acting in a position that creates a material conflict.",
+            "Divert Company opportunities, clients or resources for personal benefit.",
+            "Use Company property, time or intellectual property for unauthorised commercial activities. Any permitted outside professional engagement must respect existing confidentiality, intellectual property and contractual obligations."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Responsible Use of Company Resources",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Company-provided equipment, accounts, software, documents, communication channels and other resources should be used responsibly and for authorised purposes. Team members must not misuse, damage, transfer, disclose or exploit Company resources without appropriate permission. Personal use, where permitted, must not interfere with work responsibilities, compromise security or violate applicable policies."
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Public Communication and Company Representation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Only authorised individuals may make official statements, commitments or representations on behalf of AnantNetra. Team members must not:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Publish confidential Company or customer information.",
+            "Present personal opinions as official Company statements.",
+            "Make unauthorised commitments to customers, vendors or partners.",
+            "Disclose internal business information through public platforms.",
+            "Use Company branding or identity for misleading or unauthorised purposes. Professional achievements, projects and work contributions may be discussed publicly only where disclosure is authorised and does not violate confidentiality or intellectual property obligations."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "Employee Information We May Collect",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART C — EMPLOYEE PRIVACY & PERSONAL INFORMATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "AnantNetra may collect and process personal information reasonably required to manage employment, internships, professional engagements and related business operations. Depending on the nature of the engagement, this may include:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Name and contact information.",
+            "Residential or correspondence details where required.",
+            "Resume, qualifications and professional experience.",
+            "Employment and engagement records.",
+            "Attendance, leave and work-related records.",
+            "Compensation and payment-related information.",
+            "Bank and statutory information where necessary.",
+            "Performance and training records.",
+            "Emergency contact information where provided.",
+            "Information required for legal, regulatory or administrative purposes. The information collected will depend on the individual's role and applicable requirements."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "title": "Purpose of Processing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Employee information may be used for:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Recruitment and selection.",
+            "Employment and engagement administration."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Identity and document verification where appropriate.",
+            "Attendance, leave and work management.",
+            "Payroll and compensation administration.",
+            "Performance evaluation and professional development.",
+            "Internal communication and coordination.",
+            "Workplace safety and security.",
+            "Legal, statutory and regulatory compliance.",
+            "Resolving employment-related concerns and maintaining necessary records. We aim to handle employee information for legitimate employment, operational and legal purposes."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "title": "Confidentiality of Employee Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Employee personal information is treated as confidential and should be accessed only by authorised persons for legitimate purposes. We do not intend to make employee records publicly available or disclose personal information unnecessarily. Where information must be shared for payroll, administration, professional services or legal compliance, disclosure will be limited to the relevant purpose and applicable requirements."
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "title": "Data Retention and Security",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Employee information may be retained for the duration of the engagement and for an appropriate period afterwards where necessary for legal compliance, business records, dispute resolution or other legitimate purposes. We take reasonable measures intended to protect personal information against unauthorised access, misuse, alteration or disclosure. No digital system or information-handling process can be guaranteed to be completely secure."
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "title": "Privacy Rights and Applicable Law",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra recognises the importance of applicable Indian data protection requirements, including:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Digital Personal Data Protection Act, 2023.",
+            "Digital Personal Data Protection Rules, 2025.",
+            "Other applicable employment, privacy and information protection laws. Subject to applicable law and the commencement of relevant provisions, individuals may have rights concerning their personal data, including access, correction, updating,"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "erasure where applicable, withdrawal of consent where relevant and grievance redressal. Privacy-related requests may be directed to: contact@anantnetra.com The DPDP Act and Rules have a phased commencement schedule. This policy does not represent that every provision is already in force or that publication alone establishes compliance."
+        }
+      ]
+    },
+    {
+      "number": "18",
+      "title": "Meaning of Confidential Information",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART D — CONFIDENTIALITY & NON-DISCLOSURE"
+        },
+        {
+          "type": "paragraph",
+          "text": "During employment or professional engagement, individuals may receive or develop information that is not publicly available and that AnantNetra or its customers reasonably expect to remain confidential. Confidential Information may include:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Business plans, strategies and commercial information.",
+            "Customer, prospect and partner information.",
+            "Product concepts, roadmaps and development work.",
+            "Source code, software, algorithms and technical documentation.",
+            "Research, designs, inventions and development materials.",
+            "Security-related information and assessment findings.",
+            "Internal reports, operational information and financial records.",
+            "Credentials, access information and account-related records.",
+            "Contracts, proposals and unpublished business documents.",
+            "Information received from third parties under confidentiality obligations. Confidential Information may exist in written, digital, verbal, visual or other forms."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "19",
+      "title": "Confidentiality Responsibilities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "All individuals working with AnantNetra must:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Keep confidential information private and secure.",
+            "Use such information only for authorised professional responsibilities.",
+            "Avoid unnecessary copying, sharing or distribution.",
+            "Disclose information only to persons authorised to receive it.",
+            "Avoid discussing confidential matters in public or unsecured settings.",
+            "Protect customer and partner information from unauthorised disclosure.",
+            "Report suspected loss, misuse or unauthorised disclosure promptly.",
+            "Continue to respect confidentiality obligations after their engagement ends."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Access to information for work purposes does not create personal ownership or unrestricted permission to use that information."
+        }
+      ]
+    },
+    {
+      "number": "20",
+      "title": "Non-Disclosure and Restricted Use",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Without prior written authorisation, individuals must not:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Share confidential Company information with unauthorised persons.",
+            "Transfer internal documents or source materials to external parties.",
+            "Publish unpublished Company work or research.",
+            "Use customer information for personal or unrelated purposes.",
+            "Reproduce or distribute proprietary materials for unauthorised commercial use.",
+            "Disclose internal product or business information after leaving the Company. These responsibilities apply during the engagement and continue after its conclusion for as long as the information remains confidential or is otherwise protected by law or contract."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "21",
+      "title": "Exceptions to Confidentiality",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidentiality obligations do not prevent an individual from:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Disclosing information that has lawfully become public through no breach of an obligation.",
+            "Using information independently developed without unauthorised access to confidential material.",
+            "Making a disclosure required by law or a competent authority.",
+            "Reporting unlawful conduct or exercising a legally protected right.",
+            "Making a protected disclosure to an appropriate authority. Where legally permitted, the individual should notify the Company before making a legally required disclosure so that appropriate steps can be considered. Nothing in this policy is intended to restrict lawful whistleblowing, reporting of misconduct or cooperation with competent authorities."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "22",
+      "title": "Ownership of Work Created During Engagement",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART E — INTELLECTUAL PROPERTY & WORK OWNERSHIP"
+        },
+        {
+          "type": "paragraph",
+          "text": "Work created by an employee or other engaged individual in the course of assigned responsibilities, using Company resources, or under an applicable written agreement may be subject to intellectual property ownership and assignment provisions. This may include:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Software and source code."
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Product features and technical solutions.",
+            "Designs, documents and reports.",
+            "Research and development materials.",
+            "Technical architecture and engineering work.",
+            "Original content and other creative materials.",
+            "Inventions and work-related improvements. The precise ownership and assignment arrangements will be governed by applicable law and the individual's employment, consultancy, internship or intellectual property agreement."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "23",
+      "title": "Pre-existing Work and Third-Party Rights",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Individuals must disclose relevant pre-existing intellectual property where it may be incorporated into Company work. They must not introduce third-party software, code, research, confidential materials or licensed content into Company projects in violation of applicable licences or ownership rights. Personal projects and independently created work should not be represented as Company-owned unless ownership is established under applicable law or a written agreement."
+        }
+      ]
+    },
+    {
+      "number": "24",
+      "title": "Company Materials and Return of Property",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "All Company documents, equipment, records, credentials, access cards and other property must be used only for authorised purposes. Upon the end of an engagement, individuals are expected to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Return Company property in their possession.",
+            "Transfer relevant work materials through authorised channels.",
+            "Complete reasonable project and responsibility handover.",
+            "Stop using Company accounts and access.",
+            "Remove Company information from personal devices where legally and technically appropriate.",
+            "Confirm the return or deletion of Company materials when reasonably requested. Individuals must not retain unauthorised copies of confidential or proprietary information. Personal passwords should not be disclosed. Any required business access should be transferred through authorised account recovery, administrative access or credential- rotation procedures."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "25",
+      "title": "Raising Workplace Concerns",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART F — GRIEVANCES, DISCIPLINE & SEPARATION"
+        },
+        {
+          "type": "paragraph",
+          "text": "AnantNetra encourages employees and team members to raise genuine concerns relating to:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Workplace behaviour.",
+            "Unfair treatment.",
+            "Harassment or discrimination.",
+            "Confidentiality and information misuse.",
+            "Conflicts of interest.",
+            "Employment-related matters.",
+            "Safety or professional conduct. Concerns may be raised with the reporting manager or an authorised Company representative. Where a concern involves the reporting manager or another person who would ordinarily receive the complaint, it should be directed to an alternative appropriate representative."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "26",
+      "title": "Fair Disciplinary Process",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Where misconduct, policy violations or serious performance concerns arise, the Company may review the matter and take proportionate action. Depending on the circumstances, this may include:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Informal feedback.",
+            "Written clarification.",
+            "Formal warning.",
+            "Performance improvement measures.",
+            "Temporary restriction of access where reasonably necessary.",
+            "Further disciplinary action, including termination where justified. The individual will ordinarily be given an opportunity to explain their position before a final disciplinary decision, subject to the circumstances and applicable law. Serious incidents involving security, harassment, fraud or other misconduct may require immediate protective measures while the matter is reviewed. All disciplinary action will be subject to applicable employment terms and law."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "27",
+      "title": "Prevention of Sexual Harassment (POSH)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra does not tolerate sexual harassment in the workplace. Complaints will be handled in accordance with the POSH Act, 2013 and applicable rules."
+        },
+        {
+          "type": "paragraph",
+          "text": "Where the statutory requirements for an Internal Committee apply, the Company will establish and maintain the required committee and complaint-handling arrangements. Where a complaint must be directed to a Local Committee or another competent authority under applicable law, the relevant statutory process will apply. Confidentiality, protection against retaliation and fair handling of complaints will be respected in accordance with the law."
+        }
+      ]
+    },
+    {
+      "number": "28",
+      "title": "Resignation and Separation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Resignation, notice periods, termination and other separation conditions will be governed by the individual's written employment or engagement agreement and applicable law. During separation, individuals are expected to cooperate reasonably with:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Work and project handover.",
+            "Return of Company property.",
+            "Transfer of authorised business records.",
+            "Closure or transfer of Company access.",
+            "Protection of confidential information.",
+            "Completion of applicable exit formalities. The Company will process outstanding payments and applicable statutory or contractual dues in accordance with law. Completion of handover or exit procedures does not authorise unlawful withholding of earned wages or other legally payable amounts."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "29",
+      "title": "Continuing Obligations After Separation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Confidentiality, intellectual property, data protection and other obligations that are intended to survive the end of an engagement will continue according to their applicable terms and law. Former employees and team members must not misuse Company information, retain unauthorised confidential material or represent themselves as current authorised representatives of AnantNetra."
+        }
+      ]
+    },
+    {
+      "number": "30",
+      "title": "Compliance with Applicable Laws",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "PART G — GENERAL TERMS"
+        },
+        {
+          "type": "paragraph",
+          "text": "This policy is intended to operate consistently with applicable Indian laws, including relevant employment and workplace legislation, the Digital Personal Data Protection Act, 2023, the POSH Act, 2013 and other applicable legal requirements."
+        },
+        {
+          "type": "paragraph",
+          "text": "Where a provision of this policy conflicts with a mandatory legal requirement, the applicable law will prevail."
+        }
+      ]
+    },
+    {
+      "number": "31",
+      "title": "Policy Updates",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "AnantNetra may revise this policy to reflect changes in its business operations, workplace practices, legal requirements or organisational needs. The latest version will be made available through the Company's designated communication channels or website. Material changes affecting an individual's contractual rights or obligations will be communicated through the appropriate process."
+        }
+      ]
+    },
+    {
+      "number": "32",
+      "title": "Relationship with Individual Agreements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This policy provides general organisational standards and expectations. It does not replace an individual's:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Offer or appointment letter.",
+            "Employment or internship agreement.",
+            "Consultancy or contractor agreement.",
+            "Non-Disclosure Agreement (NDA).",
+            "Intellectual Property Assignment Agreement.",
+            "Other applicable written contractual arrangements. Where an individual agreement contains specific provisions on compensation, notice periods, ownership, confidentiality or other contractual matters, the relevant agreement will apply, subject to mandatory law."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "33",
+      "title": "Acknowledgement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Individuals working with AnantNetra are expected to read, understand and follow the provisions applicable to their role and engagement. Acknowledgement of this policy may be recorded through an appropriate written or electronic process."
+        }
+      ]
+    },
+    {
+      "number": "34",
+      "title": "Contact Information",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For questions relating to this policy, workplace expectations, employee privacy or confidentiality, contact: AnantNetra Technologies Private Limited Email: contact@anantnetra.com"
+        },
+        {
+          "type": "paragraph",
+          "text": "Website: https://anantnetra.com Location: Jaipur, Rajasthan, India"
+        },
+        {
+          "type": "paragraph",
+          "text": "AnantNetra Technologies Private Limited Beyond Technology. Towards Tomorrow."
+        }
+      ]
+    }
+  ]
+}

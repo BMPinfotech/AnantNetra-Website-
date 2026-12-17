@@ -1,0 +1,129 @@
+{
+  "slug": "cybersecurity-incident-readiness-business-guide",
+  "heading": "Cybersecurity Incident Readiness: What Businesses Should Prepare Before an Attack",
+  "category": "Security Operations & Risk Management",
+  "updatedAt": "2026-12-16",
+  "readTime": "9 minutes",
+  "description": "A cybersecurity incident can disrupt operations, expose information and affect customer trust. Learn what businesses should prepare before an incident occurs.",
+  "published": true,
+  "order": 6,
+  "keyTakeaways": [
+    "Structured incident response covers preparation, identification, containment, eradication, recovery, and lessons learned.",
+    "Well-maintained logs and evidence support investigation, recovery, and regulatory reporting.",
+    "Under India's CERT-In Directions 2022 (Section 70B of the IT Act 2000), specified incidents require reporting within six hours and ICT logs require 180-day rolling retention."
+  ],
+  "sections": [
+    {
+      "title": "Overview",
+      "body": "Cybersecurity incidents do not always begin with an obvious warning.\n\nAn employee may report a suspicious email. A system administrator may notice unusual login activity. A customer may identify unexpected account behaviour.\n\nThe organisation's response during the early stages can influence how effectively the situation is contained and investigated.\n\nIncident readiness is the preparation that helps an organisation respond in a structured manner when a cybersecurity incident occurs.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "1. What Is a Cybersecurity Incident?",
+      "body": "A cybersecurity incident is an event that affects or threatens the confidentiality, integrity or availability of information systems or data.\n\nExamples may include:\n• Unauthorised access to an account.\n• Malware infection.\n• Ransomware activity.\n• Exposure of confidential information.\n• Compromised credentials.\n• Unauthorised changes to systems.\n• Service disruption.\n• Suspicious activity involving business applications.\n\nNot every alert is a confirmed incident. Events should be assessed using appropriate investigation procedures.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "2. Why Preparation Matters",
+      "body": "Without an incident response plan, organisations may lose valuable time deciding who should act and what should happen next.\n\nPreparation helps establish:\n• Clear responsibilities.\n• Communication channels.\n• Escalation procedures.\n• Technical investigation processes.\n• Evidence preservation.\n• Recovery priorities.\n• External reporting responsibilities.\n\nA documented plan should be practical enough to use during a stressful situation.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "3. Establish an Incident Response Process",
+      "body": "A structured response process generally includes these stages.\n\nPreparation\nMaintain an incident response plan, asset inventory, contact list and recovery arrangements.\n\nIdentification\nReview alerts, reports and system activity to determine whether an incident may have occurred.\n\nContainment\nTake appropriate steps to limit further impact. Actions should be planned carefully to avoid unnecessary disruption or destruction of evidence.\n\nEradication\nRemove the identified threat or address the underlying cause.\n\nRecovery\nRestore affected services using verified systems and appropriate recovery procedures.\n\nLessons learned\nReview the incident, identify control weaknesses and improve the response process.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "4. Maintain Reliable Logs and Evidence",
+      "body": "Logs can help investigators understand what happened.\n\nRelevant sources may include:\n• Authentication records.\n• Application logs.\n• Server activity.\n• Network events.\n• Cloud audit logs.\n• Endpoint security alerts.\n• Database activity.\n\nOrganisations should consider log integrity, access restrictions, time synchronisation, retention and secure preservation.\n\nWhere an incident may involve legal or regulatory reporting, evidence handling should be coordinated with appropriate professionals.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "5. Understand India's CERT-In Directions",
+      "body": "CERT-In operates under Section 70B of the Information Technology Act, 2000.\n\nIts directions dated April 28, 2022 address specified information security practices, incident reporting and related matters.\n\nFor entities covered by the directions, certain listed cyber incidents must be reported to CERT-In within the prescribed six-hour period from noticing them or being brought to notice of them.\n\nThe directions also address maintaining logs of ICT systems for a rolling period of 180 days within Indian jurisdiction, subject to the applicable requirements.\n\nOrganisations should review the official directions and FAQs to understand their precise obligations and scope.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "6. Connect Incident Response with Business Continuity",
+      "body": "A cybersecurity incident can affect more than technology.\n\nIt may interrupt:\n• Customer services.\n• Internal operations.\n• Payment processing.\n• Business communications.\n• Employee productivity.\n• Third-party integrations.\n\nBusiness continuity planning should identify critical services, recovery priorities and acceptable downtime.\n\nBackup arrangements should be tested before they are needed.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "7. Common Incident Readiness Mistakes",
+      "body": "Businesses should avoid:\n• Keeping the response plan only as an unused document.\n• Relying on one employee to handle every incident.\n• Failing to maintain an asset inventory.\n• Not testing backup restoration.\n• Ignoring suspicious activity.\n• Delaying escalation.\n• Deleting relevant evidence without appropriate assessment.\n• Assuming every incident has the same reporting requirements.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "8. A Practical Incident Readiness Checklist",
+      "body": "Key readiness areas to prepare and maintain before an incident occurs.",
+      "tableHeaders": [
+        "Area",
+        "Preparation"
+      ],
+      "tableRows": [
+        [
+          "Ownership",
+          "Assign incident response responsibilities"
+        ],
+        [
+          "Assets",
+          "Maintain an updated inventory"
+        ],
+        [
+          "Monitoring",
+          "Identify relevant log sources"
+        ],
+        [
+          "Communication",
+          "Maintain internal and external contacts"
+        ],
+        [
+          "Evidence",
+          "Define preservation procedures"
+        ],
+        [
+          "Recovery",
+          "Test backups and restoration"
+        ],
+        [
+          "Reporting",
+          "Review applicable reporting obligations"
+        ],
+        [
+          "Training",
+          "Conduct response exercises"
+        ],
+        [
+          "Review",
+          "Update the plan after incidents and exercises"
+        ]
+      ]
+    },
+    {
+      "title": "9. The Role of Security Decision-Making",
+      "body": "During an incident, organisations need to make decisions using incomplete and sometimes conflicting information.\n\nThey must assess the affected assets, potential impact, available evidence and appropriate next steps.\n\nThis is closely connected to the broader Security Decision Infrastructure concept.\n\nQUANTIQEN focuses on organising security information and supporting structured, risk-informed decisions. It should not be confused with a complete incident response service or a replacement for a dedicated SOC.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "body": "Should every security alert be treated as an incident?\nNo. Alerts should be assessed and validated. However, suspicious activity should not be ignored.\n\nDoes CERT-In require every organisation to report every security alert?\nNo. The directions identify specified cyber incidents and apply according to their scope. Organisations should review the official requirements.\n\nWhy are logs important during an incident?\nLogs can help reconstruct activity, investigate potential compromise and support response decisions.\n\nShould a business pay a ransom after a ransomware incident?\nThere is no universal answer. Decisions require careful legal, operational and security assessment. Organisations should involve appropriate authorities and qualified incident response professionals.\n\nHow often should incident response plans be tested?\nThe frequency should reflect the organisation's risk and operational needs. Regular exercises help identify gaps before a real incident.",
+      "tableHeaders": [],
+      "tableRows": []
+    },
+    {
+      "title": "Conclusion",
+      "body": "Incident readiness is not about predicting every possible attack.\n\nIt is about preparing people, processes and technology so that an organisation can respond in a coordinated and informed manner.\n\nQUANTIQEN promotes a decision-oriented approach to security information, helping organisations think beyond isolated findings and towards clearer risk context.\n\nExplore how QUANTIQEN approaches security information and risk prioritisation.",
+      "tableHeaders": [],
+      "tableRows": []
+    }
+  ]
+}

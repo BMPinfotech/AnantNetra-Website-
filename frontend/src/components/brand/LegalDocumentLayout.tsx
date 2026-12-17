@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, FileText, Mail, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowRight, FileText, ShieldCheck } from "lucide-react";
 
 import { ContactModalTrigger } from "@/components/common/ContactModal";
 import { ButtonLink } from "@/components/brand/ButtonLink";
@@ -8,10 +8,7 @@ import { PageHero } from "@/components/brand/PageHero";
 import { Section } from "@/components/brand/Section";
 import {
   MotionReveal,
-  MotionStaggerGrid,
-  MotionStaggerItem,
 } from "@/components/motion/MotionPrimitives";
-import { site } from "@/lib/site";
 
 export type LegalSectionItem = {
   id: string;
@@ -30,6 +27,7 @@ type LegalDocumentLayoutProps = {
   companionHref: string;
   highlights: { label: string; value: string }[];
   sections: LegalSectionItem[];
+  disableAnimations?: boolean;
 };
 
 export function LegalDocumentLayout({
@@ -42,6 +40,7 @@ export function LegalDocumentLayout({
   companionHref,
   highlights,
   sections,
+  disableAnimations = false,
 }: LegalDocumentLayoutProps) {
   return (
     <div className="min-h-screen w-full bg-brand-ink text-brand-text">
@@ -50,6 +49,7 @@ export function LegalDocumentLayout({
         title={title}
         description={description}
         className="pt-24 pb-10 md:pt-28 md:pb-12"
+        disableAnimation={disableAnimations}
       >
         <div className="flex flex-wrap items-center gap-3">
           {highlights.map((item) => (
@@ -81,7 +81,7 @@ export function LegalDocumentLayout({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 items-start">
           {/* Sticky Quick-Jump Sidebar */}
           <aside className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <MotionReveal>
+            <MotionReveal disableAnimation={disableAnimations}>
               <div className="rounded-2xl border border-line-dark bg-brand-surface/65 p-5 md:p-6">
                 <div className="flex items-center justify-between gap-2 border-b border-line-dark pb-3.5">
                   <span className="brand-eyebrow text-brand-accent">
@@ -112,42 +112,11 @@ export function LegalDocumentLayout({
               </div>
             </MotionReveal>
 
-            <MotionReveal delay={0.08}>
-              <div className="rounded-2xl border border-line-dark bg-brand-surface/50 p-5 space-y-3.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line-dark bg-brand-ink/70 text-brand-lavender">
-                    <Building2 className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="font-heading text-sm font-semibold text-brand-text">
-                      {site.legalName}
-                    </p>
-                    <p className="font-mono text-[10px] text-brand-muted">
-                      CIN: {site.cin}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-2 border-t border-line-dark pt-3 text-xs text-brand-muted">
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="flex items-center gap-2 transition-colors hover:text-brand-accent"
-                  >
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-brand-accent" aria-hidden="true" />
-                    {site.email}
-                  </a>
-                  <p className="flex items-center gap-2">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-lavender" aria-hidden="true" />
-                    {site.location}
-                  </p>
-                </div>
-              </div>
-            </MotionReveal>
           </aside>
 
           {/* Main Clauses */}
           <div className="lg:col-span-8 space-y-6">
-            <MotionReveal>
+            <MotionReveal disableAnimation={disableAnimations}>
               <div className="relative overflow-hidden rounded-2xl border border-brand-accent/30 bg-brand-surface/70 p-6 md:p-8">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-accent/60 to-transparent" />
                 <div className="flex items-start gap-3.5">
@@ -166,31 +135,30 @@ export function LegalDocumentLayout({
               </div>
             </MotionReveal>
 
-            <MotionStaggerGrid stagger={0.04} className="space-y-5">
+            <div className="space-y-5">
               {sections.map((sec) => (
-                <MotionStaggerItem key={sec.id}>
-                  <article
-                    id={sec.id}
-                    className="scroll-mt-28 relative overflow-hidden rounded-2xl border border-line-dark bg-brand-surface/55 p-6 md:p-8 transition-colors hover:border-brand-accent/30"
-                  >
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lavender/35 to-transparent" />
-                    <div className="flex items-baseline gap-3 mb-4">
-                      <span className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent">
-                        {sec.number}
-                      </span>
-                      <h2 className="font-heading text-xl md:text-2xl font-semibold text-brand-text">
-                        {sec.title}
-                      </h2>
-                    </div>
-                    <div className="brand-prose space-y-3 text-sm md:text-base">
-                      {sec.content}
-                    </div>
-                  </article>
-                </MotionStaggerItem>
+                <article
+                  key={sec.id}
+                  id={sec.id}
+                  className="scroll-mt-28 relative overflow-hidden rounded-2xl border border-line-dark bg-brand-surface/55 p-6 md:p-8 transition-colors hover:border-brand-accent/30"
+                >
+                  <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-brand-lavender/35 to-transparent" />
+                  <div className="flex items-baseline gap-3 mb-4">
+                    <span className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent">
+                      {sec.number}
+                    </span>
+                    <h2 className="font-heading text-xl md:text-2xl font-semibold text-brand-text">
+                      {sec.title}
+                    </h2>
+                  </div>
+                  <div className="brand-prose space-y-3 text-sm md:text-base">
+                    {sec.content}
+                  </div>
+                </article>
               ))}
-            </MotionStaggerGrid>
+            </div>
 
-            <MotionReveal>
+            <MotionReveal disableAnimation={disableAnimations}>
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-line-dark bg-brand-surface/50 p-6 text-sm text-brand-muted">
                 <p>
                   Visit us at{" "}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
+import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import { getCategories, getPublishedPosts } from "@/sanity/lib/posts";
 import { BlogPage } from "./components/BlogPage";
 
@@ -26,10 +28,23 @@ export default async function BlogRoute() {
     getCategories(),
   ]);
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      createBreadcrumbList([
+        { name: "Home", url: new URL("/", site.url).toString() },
+        { name: "Blog", url: new URL("/blog", site.url).toString() },
+      ]),
+    ],
+  };
+
   return (
-    <BlogPage
-      posts={posts}
-      categories={categories.map((category) => category.title)}
-    />
+    <>
+      <JsonLd data={structuredData} />
+      <BlogPage
+        posts={posts}
+        categories={categories.map((category) => category.title)}
+      />
+    </>
   );
 }
