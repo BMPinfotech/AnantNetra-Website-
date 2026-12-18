@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import Script from "next/script";
-import { usePathname } from "next/navigation";
 
 import { InitialPageLoader } from "@/components/brand/InitialPageLoader";
 import { ContactModalProvider } from "@/components/common/ContactModal";
@@ -19,11 +18,6 @@ interface SiteChromeProps {
 }
 
 export function SiteChrome({ children, footer, live }: SiteChromeProps) {
-  const pathname = usePathname();
-  const isKeystaticRoute = pathname === "/keystatic" || pathname?.startsWith("/keystatic/");
-
-  if (isKeystaticRoute) return <>{children}</>;
-
   return (
     <>
       <InitialPageLoader />

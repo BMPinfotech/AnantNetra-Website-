@@ -192,7 +192,7 @@ export default async function KbDetailPage({
           >
             <div className="brand-surface space-y-10 rounded-xl p-6 sm:p-10">
               {article.sections.map((section, index) => (
-                <section key={index} className="space-y-4">
+                <section key={section._key ?? index} className="space-y-4">
                   <h2 className="brand-heading text-xl text-brand-text sm:text-2xl">
                     {section.title}
                   </h2>

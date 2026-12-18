@@ -1,5 +1,12 @@
 # Sanity Clean Content Studio
 
+## Content sections
+
+The Studio navigation separates Blog, Press & Newsroom, Knowledge Base, and
+Research. Knowledge Base contains its articles; its landing-page copy remains
+in the frontend. Research contains whitepapers. The corresponding document
+schemas are defined in `schemaTypes/`.
+
 ## Deploy on Vercel
 
 Create a Vercel project for this folder with:

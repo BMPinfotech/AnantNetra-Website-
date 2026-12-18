@@ -13,9 +13,6 @@
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "@keystatic/core": "^0.6.10",
-    "@keystatic/next": "^5.0.5",
-    "@markdoc/markdoc": "^0.7.0",
     "@next/swc-wasm-nodejs": "^16.2.11",
     "@portabletext/react": "^8.0.2",
     "@portabletext/types": "^4.0.3",

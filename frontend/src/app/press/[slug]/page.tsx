@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { DocumentRenderer } from "@keystatic/core/renderer";
+import {PortableText} from 'next-sanity'
 import { ArrowLeft } from "lucide-react";
 
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
@@ -142,7 +142,7 @@ export default async function PressReleasePage({
 
       <div className="mx-auto max-w-4xl px-6 py-12 md:py-16">
         <div className="space-y-6 leading-relaxed text-white/80">
-          <DocumentRenderer document={release.body} />
+          <PortableText value={release.body} />
         </div>
       </div>
     </article>

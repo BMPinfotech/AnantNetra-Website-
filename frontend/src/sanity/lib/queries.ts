@@ -94,3 +94,124 @@ export const RSS_QUERY = `
     "tags": coalesce(tags, keywords, [])
   }
 `
+
+export const PRESS_RELEASES_QUERY = `
+  *[_type == "pressRelease" && published == true && defined(slug.current)]
+    | order(date desc) {
+      _id,
+      title,
+      "slug": slug.current,
+      summary,
+      category,
+      date
+    }
+`
+
+export const PRESS_RELEASE_QUERY = `
+  *[_type == "pressRelease" && published == true && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    summary,
+    category,
+    date,
+    body
+  }
+`
+
+export const PRESS_RELEASE_SLUGS_QUERY = `
+  *[_type == "pressRelease" && published == true && defined(slug.current)] {
+    "slug": slug.current
+  }
+`
+
+export const KNOWLEDGE_BASE_ARTICLES_QUERY = `
+  *[
+    _type == "knowledgeBaseArticle"
+    && published == true
+    && defined(slug.current)
+  ] | order(order asc, heading asc) {
+    _id,
+    heading,
+    "slug": slug.current,
+    category,
+    updatedAt,
+    readTime,
+    description,
+    keyTakeaways,
+    sections[] {
+      _key,
+      title,
+      body,
+      tableHeaders,
+      tableRows[]{_key, cells}
+    }
+  }
+`
+
+export const KNOWLEDGE_BASE_ARTICLE_QUERY = `
+  *[
+    _type == "knowledgeBaseArticle"
+    && published == true
+    && slug.current == $slug
+  ][0] {
+    _id,
+    heading,
+    "slug": slug.current,
+    category,
+    updatedAt,
+    readTime,
+    description,
+    keyTakeaways,
+    sections[] {
+      _key,
+      title,
+      body,
+      tableHeaders,
+      tableRows[]{_key, cells}
+    }
+  }
+`
+
+export const KNOWLEDGE_BASE_ARTICLE_SLUGS_QUERY = `
+  *[
+    _type == "knowledgeBaseArticle"
+    && published == true
+    && defined(slug.current)
+  ] {
+    "slug": slug.current
+  }
+`
+
+export const WHITEPAPERS_QUERY = `
+  *[_type == "whitepaper" && published == true && defined(slug.current)]
+    | order(publishedAt desc) {
+      _id,
+      title,
+      "slug": slug.current,
+      category,
+      summary,
+      publishedAt,
+      coverImage,
+      "pdf": pdf.asset->url
+    }
+`
+
+export const WHITEPAPER_QUERY = `
+  *[_type == "whitepaper" && published == true && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    category,
+    summary,
+    publishedAt,
+    coverImage,
+    "pdf": pdf.asset->url
+  }
+`
+
+export const WHITEPAPER_SLUGS_QUERY = `
+  *[_type == "whitepaper" && published == true && defined(slug.current)] {
+    "slug": slug.current
+  }
+`
