@@ -106,6 +106,16 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                source: '/keystatic',
+                destination: '/studio',
+                permanent: true,
+            },
+            {
+                source: '/keystatic/:path*',
+                destination: '/studio/:path*',
+                permanent: true,
+            },
+            {
                 source: '/Services/IT-consult',
                 destination: '/services/it-consulting',
                 permanent: true,

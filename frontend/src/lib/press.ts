@@ -1,15 +1,10 @@
-import type { DocumentElement } from "@keystatic/core";
-
-import keystaticConfig from "../../keystatic.config";
+import {sanityFetch} from '@/sanity/lib/live'
 import {
-  isJsonRecord,
-  listGitHubDirectory,
-  readGitHubFile,
-  readGitHubJson,
-} from "@/lib/github-content";
-
-const pressContentPath = "frontend/content/press";
-const bodyField = keystaticConfig.collections.pressReleases.schema.body;
+  PRESS_RELEASE_QUERY,
+  PRESS_RELEASES_QUERY,
+  PRESS_RELEASE_SLUGS_QUERY,
+} from '@/sanity/lib/queries'
+import type {PortableTextBlock} from '@portabletext/types'
 
 interface PressReleaseEntry {
   title: string;
@@ -26,98 +21,47 @@ export interface PressRelease {
 
 export interface PressReleaseWithBody extends PressReleaseEntry {
   slug: string;
-  body: DocumentElement[];
+  body: PortableTextBlock[];
 }
 
-function isValidSlug(slug: string) {
-  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
-}
-
-function parsePressRelease(value: unknown, slug: string): PressRelease {
-  if (!isJsonRecord(value)) {
-    throw new Error(`Press release "${slug}" must contain a JSON object.`);
-  }
-
-  const summary = value.summary;
-  if (
-    typeof value.title !== "string" ||
-    typeof value.category !== "string" ||
-    typeof value.date !== "string" ||
-    typeof value.published !== "boolean" ||
-    (summary !== undefined && typeof summary !== "string")
-  ) {
-    throw new Error(`Press release "${slug}" has invalid fields.`);
-  }
-
-  return {
-    slug,
-    entry: {
-      title: value.title,
-      summary: typeof summary === "string" ? summary : undefined,
-      category: value.category,
-      date: value.date,
-      published: value.published,
-    },
-  };
-}
-
-async function getRelease(slug: string) {
-  if (!isValidSlug(slug)) return undefined;
-
-  const value = await readGitHubJson(
-    `${pressContentPath}/${slug}.json`,
-    { optional: true },
-  );
-  if (value === undefined) return undefined;
-
-  return parsePressRelease(value, slug);
+type PressReleaseDocument = PressReleaseEntry & {
+  slug: string
 }
 
 export async function getAllPressReleases(): Promise<PressRelease[]> {
-  const entries = await listGitHubDirectory(pressContentPath);
-  const slugs = entries
-    .filter(({ type, name }) => type === "file" && name.endsWith(".json"))
-    .map(({ name }) => name.slice(0, -".json".length));
+  const {data} = await sanityFetch({
+    query: PRESS_RELEASES_QUERY,
+    perspective: 'published',
+    stega: false,
+  })
 
-  for (const slug of slugs) {
-    if (!isValidSlug(slug)) {
-      throw new Error(`Press release filename "${slug}" is not a valid slug.`);
-    }
-  }
-
-  const releases = await Promise.all(slugs.map((slug) => getRelease(slug)));
-
-  return releases
-    .filter(
-      (release): release is PressRelease =>
-        release !== undefined && release.entry.published,
-    )
-    .sort(
-      (a, b) =>
-        new Date(b.entry.date).getTime() - new Date(a.entry.date).getTime(),
-    );
+  return (data as PressReleaseDocument[]).map(({slug, ...entry}) => ({
+    slug,
+    entry: {...entry, published: true},
+  }))
 }
 
 export async function getPressReleaseSlugs() {
-  const releases = await getAllPressReleases();
-  return releases.map(({ slug }) => slug);
+  const {data} = await sanityFetch({
+    query: PRESS_RELEASE_SLUGS_QUERY,
+    perspective: 'published',
+    stega: false,
+  })
+
+  return (data as {slug: string}[]).map(({slug}) => slug)
 }
 
 export async function getPressReleaseBySlug(
   slug: string,
 ): Promise<PressReleaseWithBody | undefined> {
-  const release = await getRelease(slug);
-  if (!release || !release.entry.published) return undefined;
+  const {data} = await sanityFetch({
+    query: PRESS_RELEASE_QUERY,
+    params: {slug},
+    perspective: 'published',
+    stega: false,
+  })
 
-  const bodyPath = `${pressContentPath}/${slug}/body.mdoc`;
-  const bodyContent = await readGitHubFile(bodyPath, { optional: true });
-  const body = bodyField.reader.parse(undefined, {
-    content: new TextEncoder().encode(bodyContent ?? ""),
-  });
+  if (!data) return undefined
 
-  return {
-    ...release.entry,
-    slug: release.slug,
-    body,
-  };
+  return {...data, published: true} as PressReleaseWithBody
 }

@@ -8,7 +8,7 @@ import {blogStructure} from './structure'
 
 export default defineConfig({
   name: 'default',
-  title: 'AnantNetra-Blog',
+  title: 'AnantNetra Content',
 
   projectId: 'z7yk6wed',
   dataset: 'production',

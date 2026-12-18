@@ -1,33 +1,75 @@
-import { createReader } from "@keystatic/core/reader";
+import {resolveImageUrl} from '@/sanity/lib/image'
+import {sanityFetch} from '@/sanity/lib/live'
+import {
+  WHITEPAPER_QUERY,
+  WHITEPAPER_SLUGS_QUERY,
+  WHITEPAPERS_QUERY,
+} from '@/sanity/lib/queries'
+import type {SanityImage} from '@/sanity/types'
 
-import keystaticConfig from "../../keystatic.config";
-import { keystaticRepoRoot } from "@/lib/keystatic-repo";
+type WhitepaperDocument = {
+  title: string
+  slug: string
+  category: string
+  summary: string
+  publishedAt: string
+  coverImage?: SanityImage
+  pdf?: string
+}
 
-export const whitepaperReader = createReader(keystaticRepoRoot, keystaticConfig);
+function toWhitepaperEntry(whitepaper: WhitepaperDocument) {
+  return {
+    title: whitepaper.title,
+    category: whitepaper.category,
+    summary: whitepaper.summary,
+    publishedAt: whitepaper.publishedAt,
+    coverImage: whitepaper.coverImage
+      ? resolveImageUrl(whitepaper.coverImage)
+      : '',
+    pdf: whitepaper.pdf ?? '',
+  }
+}
 
 export async function getAllWhitepapers() {
-  const whitepapers = await whitepaperReader.collections.whitepapers.all();
+  const {data} = await sanityFetch({
+    query: WHITEPAPERS_QUERY,
+    perspective: 'published',
+    stega: false,
+  })
 
-  return whitepapers
-    .filter(({ entry }) => entry.published && entry.pdf)
-    .sort(
-      (a, b) =>
-        new Date(b.entry.publishedAt).getTime() -
-        new Date(a.entry.publishedAt).getTime(),
-    );
+  return (data as WhitepaperDocument[])
+    .filter(({pdf}) => pdf)
+    .map((whitepaper) => ({
+      slug: whitepaper.slug,
+      entry: toWhitepaperEntry(whitepaper),
+    }))
 }
 
 export async function getWhitepaperBySlug(slug: string) {
-  const whitepaper = await whitepaperReader.collections.whitepapers.read(slug);
+  const {data} = await sanityFetch({
+    query: WHITEPAPER_QUERY,
+    params: {slug},
+    perspective: 'published',
+    stega: false,
+  })
 
-  if (!whitepaper || !whitepaper.published || !whitepaper.pdf) {
-    return undefined;
+  const whitepaper = data as WhitepaperDocument | undefined
+  if (!whitepaper?.pdf) {
+    return undefined
   }
 
-  return whitepaper;
+  return {
+    slug: whitepaper.slug,
+    ...toWhitepaperEntry(whitepaper),
+  }
 }
 
 export async function getWhitepaperSlugs() {
-  const whitepapers = await getAllWhitepapers();
-  return whitepapers.map(({ slug }) => slug);
+  const {data} = await sanityFetch({
+    query: WHITEPAPER_SLUGS_QUERY,
+    perspective: 'published',
+    stega: false,
+  })
+
+  return (data as {slug: string}[]).map(({slug}) => slug)
 }
