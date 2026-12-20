@@ -3,20 +3,92 @@ import Link from "next/link";
 import { ArrowRight, Briefcase, Cpu, ShieldCheck } from "lucide-react";
 
 import { Section } from "@/components/brand/Section";
+import {
+  createBreadcrumbList,
+  createOrganizationSchema,
+  JsonLd,
+} from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Services | AnantNetra Technologies",
+  title:
+    "Services | Cybersecurity, Technology & Business Consulting | AnantNetra",
   description:
-    "Explore AnantNetra Technologies services across Cybersecurity Services, Technology Consulting, and Business Consultancy.",
+    "Explore AnantNetra Technologies services across Cybersecurity Assessments & VAPT, AI & Technology Consulting, Cloud Architecture, and Business Consultancy in India.",
   path: "/services",
   keywords: [
     "AnantNetra Technologies services",
     "Cybersecurity Services in India",
+    "VAPT Services India",
     "Technology Consulting Services in India",
+    "AI Consulting India",
+    "Cloud and DevOps Consulting",
     "Business Consulting Services in India",
+    "IT Consulting Jaipur",
+    "Startup Advisory India",
   ],
 });
+
+const siteBase = site.url.replace(/\/+$/, "");
+const servicesUrl = `${siteBase}/services`;
+
+const servicesStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    createOrganizationSchema(),
+    {
+      "@type": "CollectionPage",
+      "@id": `${servicesUrl}#webpage`,
+      url: servicesUrl,
+      name: "Services | AnantNetra Technologies",
+      description:
+        "Cybersecurity Services, Technology Consulting, and Business Consultancy from AnantNetra Technologies.",
+      isPartOf: { "@id": `${siteBase}/#website` },
+      about: { "@id": `${siteBase}/#organization` },
+    },
+    createBreadcrumbList([
+      { name: "Home", url: `${siteBase}/` },
+      { name: "Services", url: servicesUrl },
+    ]),
+    {
+      "@type": "ItemList",
+      name: "AnantNetra Services",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "Service",
+            name: "Cybersecurity Services",
+            url: `${siteBase}/services/cyber-security`,
+            provider: { "@id": `${siteBase}/#organization` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "Service",
+            name: "Technology Consulting",
+            url: `${siteBase}/services/it-consulting`,
+            provider: { "@id": `${siteBase}/#organization` },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          item: {
+            "@type": "Service",
+            name: "Business Consultancy",
+            url: `${siteBase}/services/business-consulting`,
+            provider: { "@id": `${siteBase}/#organization` },
+          },
+        },
+      ],
+    },
+  ],
+};
 
 const servicePillars = [
   {
@@ -56,6 +128,7 @@ const servicePillars = [
 export default function ServicesOverviewPage() {
   return (
     <div className="min-h-screen bg-brand-ink text-brand-text">
+      <JsonLd data={servicesStructuredData} />
       <Section tone="dark" className="pt-24 pb-12 sm:pt-28 sm:pb-16">
         <div className="max-w-3xl">
           <span className="brand-eyebrow text-brand-accent">SERVICES</span>

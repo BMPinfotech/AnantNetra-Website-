@@ -7,16 +7,19 @@ import { getCategories, getPublishedPosts } from "@/sanity/lib/posts";
 import { BlogPage } from "./components/BlogPage";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Blog | AI, Cybersecurity & Technology Insights",
+  title: "Blog | AI, Cybersecurity & Technology Insights | AnantNetra",
   description:
-    "Explore practical insights on artificial intelligence, cybersecurity, cloud engineering and technology strategy from AnantNetra Technologies.",
+    "Explore practical insights on artificial intelligence, cybersecurity, Security Decision Infrastructure, cloud engineering and technology strategy from AnantNetra Technologies.",
   path: "/blog",
   keywords: [
     "AnantNetra blog",
-    "AI insights",
-    "Cybersecurity insights",
-    "Technology trends",
-    "Engineering articles",
+    "Cybersecurity blog India",
+    "AI engineering blog",
+    "Security Decision Infrastructure insights",
+    "QUANTIQEN articles",
+    "NetraSecure AI updates",
+    "Technology trends India",
+    "Software engineering articles",
   ],
 });
 
@@ -28,12 +31,28 @@ export default async function BlogRoute() {
     getCategories(),
   ]);
 
+  const siteBase = site.url.replace(/\/+$/, "");
+  const blogUrl = `${siteBase}/blog`;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${blogUrl}#blog`,
+        url: blogUrl,
+        name: "AnantNetra Technologies Blog",
+        description:
+          "Insights on AI, cybersecurity, Security Decision Infrastructure, and engineering.",
+        publisher: {
+          "@type": "Organization",
+          name: site.legalName,
+          url: siteBase,
+        },
+      },
       createBreadcrumbList([
-        { name: "Home", url: new URL("/", site.url).toString() },
-        { name: "Blog", url: new URL("/blog", site.url).toString() },
+        { name: "Home", url: `${siteBase}/` },
+        { name: "Blog", url: blogUrl },
       ]),
     ],
   };

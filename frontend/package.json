@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "next dev --webpack",
@@ -53,7 +53,7 @@
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@types/d3-scale": "^4.0.9",
-    "@types/node": "^20.19.33",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/react-simple-maps": "^3.0.6",

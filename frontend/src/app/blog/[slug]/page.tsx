@@ -44,21 +44,42 @@ export async function generateMetadata({
     }
   }
 
-  const url = post.canonicalUrl || `${site.url}/blog/${post.slug}`
+  const siteBase = site.url.replace(/\/+$/, '')
+  const url = post.canonicalUrl || `${siteBase}/blog/${post.slug}`
+  const title = post.seoTitle || post.title
+  const description = post.seoDescription || post.excerpt
   const imageUrl = resolveImageUrl(post.socialSharingImage || post.mainImage)
+  const keywords = [
+    ...(post.tags ?? []),
+    post.category.title,
+    site.shortName,
+    site.legalName,
+  ]
 
   return {
-    title: post.seoTitle,
-    description: post.seoDescription,
+    title,
+    description,
+    keywords,
     alternates: {canonical: url},
     authors: [{name: post.author.name}],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
     openGraph: {
-      title: post.seoTitle,
-      description: post.seoDescription,
+      title,
+      description,
       url,
       siteName: site.name,
       images: [{url: imageUrl, alt: post.mainImage.alt || post.title}],
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'article',
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
@@ -66,8 +87,10 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.seoTitle,
-      description: post.seoDescription,
+      title,
+      description,
+      site: '@anantnetra_tech',
+      creator: '@anantnetra_tech',
       images: [imageUrl],
     },
   }
@@ -96,10 +119,12 @@ export default async function ArticlePage({params}: ArticlePageProps) {
       {
         '@type': 'BlogPosting',
         headline: post.title,
-        description: post.seoDescription,
+        description: post.seoDescription || post.excerpt,
         image: imageUrl,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
+        articleSection: post.category.title,
+        keywords: tags,
         mainEntityOfPage: articleUrl,
         author: {
           '@type': 'Person',
@@ -108,8 +133,12 @@ export default async function ArticlePage({params}: ArticlePageProps) {
         },
         publisher: {
           '@type': 'Organization',
-          name: site.name,
+          name: site.legalName,
           url: site.url,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${site.url.replace(/\/+$/, '')}/logo.WebP`,
+          },
         },
       },
       createBreadcrumbList([

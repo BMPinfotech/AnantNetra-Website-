@@ -7,6 +7,12 @@ type BuildMetadataOptions = {
   path?: string;
   keywords?: string[];
   image?: string;
+  imageAlt?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  noIndex?: boolean;
 };
 
 export function buildMetadata({
@@ -15,16 +21,49 @@ export function buildMetadata({
   path = "/",
   keywords = [],
   image = "/logo.WebP",
+  imageAlt,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  authors,
+  noIndex = false,
 }: BuildMetadataOptions): Metadata {
-  const url = new URL(path, site.url).toString();
+  const siteBase = site.url.replace(/\/+$/, "");
+  const url = path.startsWith("http")
+    ? path
+    : new URL(path, `${siteBase}/`).toString();
+  const isDefaultLogo = image === "/logo.WebP";
+  const resolvedImage = image.startsWith("http")
+    ? image
+    : new URL(image, `${siteBase}/`).toString();
 
   return {
     title,
     description,
     keywords,
+    authors: authors?.map((name) => ({ name })) ?? [{ name: site.legalName }],
+    creator: site.legalName,
+    publisher: site.legalName,
+    category: "Technology & Cybersecurity",
     alternates: {
       canonical: url,
     },
+    robots: noIndex
+      ? {
+          index: false,
+          follow: false,
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-video-preview": -1,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
     openGraph: {
       title,
       description,
@@ -32,20 +71,28 @@ export function buildMetadata({
       siteName: site.name,
       images: [
         {
-          url: image,
-          width: 1024,
-          height: 1024,
-          alt: site.name,
+          url: resolvedImage,
+          ...(isDefaultLogo ? { width: 1024, height: 1024 } : {}),
+          alt: imageAlt ?? `${title} — ${site.shortName}`,
         },
       ],
-      locale: "en_US",
-      type: "website",
+      locale: "en_IN",
+      type,
+      ...(type === "article"
+        ? {
+            publishedTime,
+            modifiedTime,
+            authors,
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      site: "@anantnetra_tech",
+      creator: "@anantnetra_tech",
+      images: [resolvedImage],
     },
   };
 }

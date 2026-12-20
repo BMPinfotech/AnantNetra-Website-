@@ -26,12 +26,16 @@ export const metadata: Metadata = buildMetadata({
     "Business Consulting Services in India",
     "Business Consultancy",
     "Business Strategy Consulting",
+    "Business Consulting Jaipur",
     "Business Planning Services",
     "Market Research Services",
+    "Competitor Analysis Services",
     "Business Process Improvement",
     "Startup Business Consulting",
+    "Startup Advisory India",
     "Go-to-Market Strategy",
     "Business Growth Strategy",
+    "AnantNetra Technologies",
   ],
 });
 

@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {PortableText} from 'next-sanity'
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Mail } from "lucide-react";
 
+import { BlogContent } from "@/app/blog/components/BlogContent";
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
-import {
-  getPressReleaseBySlug,
-  getPressReleaseSlugs,
-} from "@/lib/press";
+import { buildMetadata } from "@/lib/metadata";
+import { getPressReleaseBySlug, getPressReleaseSlugs } from "@/lib/press";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
 export const dynamicParams = true;
 
-interface PressReleasePageProps {
-  params: Promise<{ slug: string }>;
+const COMPANY_BOILERPLATE =
+  "AnantNetra Technologies Private Limited builds AI-powered products, Security Decision Infrastructure (QUANTIQEN), and cybersecurity solutions designed to help organizations evaluate risk and act with clarity.";
+
+function formatDate(dateStr?: string | null) {
+  if (!dateStr) return "";
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
 export async function generateStaticParams() {
@@ -25,126 +31,166 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PressReleasePageProps): Promise<Metadata> {
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const release = await getPressReleaseBySlug(slug);
 
-  if (!release) return { title: "Press Release Not Found" };
+  if (!release) {
+    return {
+      title: "Press Release Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  const url = new URL(`/press/${slug}`, site.url).toString();
   const description =
-    release.summary || `Read the latest announcement from ${site.name}.`;
+    release.summary ||
+    `${release.title} — Official press release from ${site.legalName}.`;
 
-  return {
-    title: `${release.title} | Press & Newsroom`,
+  return buildMetadata({
+    title: `${release.title} | Press | ${site.shortName}`,
     description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: release.title,
-      description,
-      url,
-      siteName: site.name,
-      images: [
-        {
-          url: new URL("/logo.WebP", site.url).toString(),
-          alt: release.title,
-        },
-      ],
-      locale: "en_US",
-      type: "article",
-      publishedTime: release.date,
-      modifiedTime: release.date,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: release.title,
-      description,
-      images: [new URL("/logo.WebP", site.url).toString()],
-    },
-  };
-}
-
-function formatDate(date: string) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+    path: `/press/${slug}`,
+    type: "article",
+    publishedTime: release.date || undefined,
+    modifiedTime: release.date || undefined,
+    imageAlt: release.title,
+    keywords: [
+      release.category,
+      release.title,
+      "AnantNetra press release",
+      "AnantNetra newsroom",
+      site.shortName,
+      site.legalName,
+    ],
   });
 }
 
-export default async function PressReleasePage({
+export default async function PressReleaseDetailPage({
   params,
-}: PressReleasePageProps) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const release = await getPressReleaseBySlug(slug);
 
-  if (!release) notFound();
+  if (!release) {
+    notFound();
+  }
 
-  const releaseUrl = new URL(`/press/${slug}`, site.url).toString();
-  const breadcrumbs = createBreadcrumbList([
-    { name: "Home", url: new URL("/", site.url).toString() },
-    { name: "Press & Newsroom", url: new URL("/press", site.url).toString() },
-    { name: release.title, url: releaseUrl },
-  ]);
-  const structuredData = {
+  const siteBase = site.url.replace(/\/+$/, "");
+  const releaseUrl = `${siteBase}/press/${slug}`;
+
+  const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "NewsArticle",
         headline: release.title,
-        description:
-          release.summary || `Read the latest announcement from ${site.name}.`,
-        datePublished: release.date,
-        dateModified: release.date,
+        description: release.summary || release.title,
+        image: `${siteBase}/logo.WebP`,
+        datePublished: release.date || undefined,
+        dateModified: release.date || undefined,
+        articleSection: release.category,
         mainEntityOfPage: releaseUrl,
-        author: { "@type": "Organization", name: site.name },
+        author: {
+          "@type": "Organization",
+          name: site.legalName,
+          url: siteBase,
+        },
         publisher: {
           "@type": "Organization",
-          name: site.name,
-          url: site.url,
+          name: site.legalName,
+          url: siteBase,
+          logo: {
+            "@type": "ImageObject",
+            url: `${siteBase}/logo.WebP`,
+          },
         },
       },
-      breadcrumbs,
+      createBreadcrumbList([
+        { name: "Home", url: `${siteBase}/` },
+        { name: "Press & Newsroom", url: `${siteBase}/press` },
+        { name: release.title, url: releaseUrl },
+      ]),
     ],
   };
 
   return (
-    <article className="min-h-screen bg-[#171426] text-white">
-      <JsonLd data={structuredData} />
-      <header className="border-b border-white/10">
-        <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
+    <main className="min-h-screen bg-[#171426] pt-16 text-white print:bg-white print:text-black">
+      <JsonLd data={jsonLd} />
+
+      <article className="mx-auto max-w-3xl px-6 py-14 md:py-20 print:max-w-none print:py-4">
+        <div className="mb-10 print:hidden">
           <Link
             href="/press"
-            className="mb-10 inline-flex items-center gap-2 text-sm text-[#9b8bbf] transition-colors hover:text-white"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#9b8bbf] transition-colors hover:text-white"
           >
-            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-            Back to Press Releases
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All press releases
           </Link>
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-[#f47b35]">
-            {release.category}
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
+        </div>
+
+        <header className="mb-10 border-b border-white/10 pb-8 print:border-black/20">
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
+            <span className="font-semibold uppercase tracking-[0.18em] text-[#f47b35] print:text-black">
+              Press Release
+            </span>
+            <span className="text-white/30 print:text-black/40">•</span>
+            <span className="uppercase tracking-wider text-[#9b8bbf] print:text-black/70">
+              {release.category}
+            </span>
+          </div>
+
+          <h1 className="text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl print:text-black">
             {release.title}
           </h1>
-          {release.summary ? (
-            <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/70 md:text-lg">
+
+          {release.summary && (
+            <p className="mt-4 text-lg leading-relaxed text-[#9b8bbf] print:text-black/70">
               {release.summary}
             </p>
-          ) : null}
-          <time
-            dateTime={release.date}
-            className="mt-6 block text-sm text-[#9b8bbf]"
-          >
-            {formatDate(release.date)}
-          </time>
-        </div>
-      </header>
+          )}
 
-      <div className="mx-auto max-w-4xl px-6 py-12 md:py-16">
-        <div className="space-y-6 leading-relaxed text-white/80">
-          <PortableText value={release.body} />
+          <p className="mt-5 text-sm text-white/70 print:text-black/80">
+            <span className="font-medium text-white print:text-black">
+              {site.location}
+            </span>{" "}
+            — <time dateTime={release.date}>{formatDate(release.date)}</time>
+          </p>
+        </header>
+
+        <div className="text-[15px] leading-[1.8] text-white/85 print:text-black">
+          <BlogContent value={release.body} title={release.title} />
         </div>
-      </div>
-    </article>
+
+        <footer className="mt-12 space-y-6 border-t border-white/10 pt-8 text-sm text-white/75 print:border-black/20 print:text-black/80">
+          <div>
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#9b8bbf] print:text-black">
+              About {site.legalName}
+            </h2>
+            <p className="leading-relaxed">{COMPANY_BOILERPLATE}</p>
+          </div>
+
+          <div>
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#9b8bbf] print:text-black">
+              Media Contact
+            </h2>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 text-[#f47b35] hover:underline print:text-black"
+            >
+              <Mail className="h-4 w-4" />
+              {site.email}
+            </a>
+          </div>
+
+          <p className="pt-4 text-center text-sm font-medium tracking-[0.3em] text-white/40 print:text-black/50">
+            ###
+          </p>
+        </footer>
+      </article>
+    </main>
   );
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowDownToLine, ArrowLeft } from "lucide-react";
 
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 import {
   getWhitepaperBySlug,
   getWhitepaperSlugs,
@@ -25,35 +26,32 @@ export async function generateMetadata({
   const { slug } = await params;
   const whitepaper = await getWhitepaperBySlug(slug);
 
-  if (!whitepaper) return { title: "Whitepaper Not Found" };
+  if (!whitepaper) {
+    return {
+      title: "Whitepaper Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
-  const url = new URL(`/whitepapers/${slug}`, site.url).toString();
-  const image = whitepaper.coverImage
-    ? new URL(whitepaper.coverImage, site.url).toString()
-    : new URL("/logo.WebP", site.url).toString();
-
-  return {
-    title: `${whitepaper.title} | Whitepapers`,
+  return buildMetadata({
+    title: `${whitepaper.title} | Whitepapers | ${site.shortName}`,
     description: whitepaper.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      title: whitepaper.title,
-      description: whitepaper.summary,
-      url,
-      siteName: site.name,
-      images: [{ url: image, alt: whitepaper.title }],
-      locale: "en_US",
-      type: "article",
-      publishedTime: whitepaper.publishedAt,
-      modifiedTime: whitepaper.publishedAt,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: whitepaper.title,
-      description: whitepaper.summary,
-      images: [image],
-    },
-  };
+    path: `/whitepapers/${slug}`,
+    image: whitepaper.coverImage || "/logo.WebP",
+    imageAlt: whitepaper.title,
+    type: "article",
+    publishedTime: whitepaper.publishedAt,
+    modifiedTime: whitepaper.publishedAt,
+    keywords: [
+      whitepaper.category,
+      whitepaper.title,
+      "AnantNetra whitepapers",
+      "Cybersecurity research",
+      "AI research",
+      site.shortName,
+      site.legalName,
+    ],
+  });
 }
 
 function formatDate(date: string) {
@@ -88,14 +86,23 @@ export default async function WhitepaperDetailPage({
         "@type": "TechArticle",
         headline: whitepaper.title,
         description: whitepaper.summary,
+        articleSection: whitepaper.category,
         image,
         datePublished: whitepaper.publishedAt,
         dateModified: whitepaper.publishedAt,
         mainEntityOfPage: whitepaperUrl,
+        author: {
+          "@type": "Organization",
+          name: site.legalName,
+        },
         publisher: {
           "@type": "Organization",
-          name: site.name,
+          name: site.legalName,
           url: site.url,
+          logo: {
+            "@type": "ImageObject",
+            url: `${site.url.replace(/\/+$/, "")}/logo.WebP`,
+          },
         },
       },
       breadcrumbs,
