@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { createOrganizationSchema, JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
@@ -20,60 +21,44 @@ export const metadata: Metadata = buildMetadata({
     "Meet Parth Vyas, Founder & CTO of AnantNetra Technologies. Explore his journey, work in AI, cybersecurity and product engineering, and the development of QUANTIQEN and NetraSecure AI.",
   path: "/founder",
   image: founderProfile.photoUrl,
+  imageAlt: founderProfile.photoAlt,
   keywords: [
     "Parth Vyas",
     "Parth Vyas Founder",
+    "Parth Vyas CTO",
     "Parth Vyas AnantNetra",
+    "Parth Vyas Jaipur",
     "Founder and CTO of AnantNetra Technologies",
     "AnantNetra Technologies Founder",
     "AI Technology Founder India",
     "Cybersecurity Product Development",
     "Security Decision Infrastructure",
     "QUANTIQEN Founder",
+    "NetraSecure AI Founder",
     "AI and Cybersecurity",
   ],
 });
 
-const founderUrl = `${site.url}/founder`;
-const orgId = `${site.url}/#organization`;
+const siteBase = site.url.replace(/\/+$/, "");
+const founderUrl = `${siteBase}/founder`;
+const orgId = `${siteBase}/#organization`;
 const personId = `${founderUrl}#parth-vyas`;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": orgId,
-      name: site.legalName,
-      legalName: site.legalName,
-      url: `${site.url}/`,
-      logo: `${site.url}/logo.WebP`,
-      foundingDate: "2026-03",
-      description:
-        "AnantNetra Technologies Private Limited is an India-based technology company focused on artificial intelligence, cybersecurity and product engineering.",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
-      email: site.email,
+      ...createOrganizationSchema(),
       founder: {
         "@id": personId,
       },
-      sameAs: [
-        site.social.linkedin,
-        site.social.instagram,
-        site.social.x,
-        site.social.youtube,
-      ],
     },
     {
       "@type": "Person",
       "@id": personId,
       name: founderProfile.name,
       url: founderUrl,
-      image: `${site.url}${founderProfile.photoUrl}`,
+      image: `${siteBase}${founderProfile.photoUrl}`,
       jobTitle: "Founder & CTO",
       description:
         "Parth Vyas is the Founder & CTO of AnantNetra Technologies Private Limited, working across artificial intelligence, cybersecurity, software engineering and product development.",
@@ -100,7 +85,7 @@ const structuredData = {
         "@id": personId,
       },
       isPartOf: {
-        "@id": `${site.url}/#website`,
+        "@id": `${siteBase}/#website`,
       },
     },
     {
@@ -111,7 +96,7 @@ const structuredData = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: `${site.url}/`,
+          item: `${siteBase}/`,
         },
         {
           "@type": "ListItem",
@@ -139,10 +124,7 @@ const structuredData = {
 export default function FounderPage() {
   return (
     <div className="bg-brand-ink text-brand-text">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
       <FounderHero />
       <FounderVisionOrigin />
       <FounderCoreFocus />

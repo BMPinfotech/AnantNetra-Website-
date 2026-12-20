@@ -1,36 +1,36 @@
 import type { MetadataRoute } from "next";
 
-import { client } from "@/sanity/lib/client";
-import { POST_SLUGS_QUERY } from "@/sanity/lib/queries";
-import { getAllPressReleases } from "@/lib/press";
-import { getKnowledgeBaseData } from "@/app/knowledge-base/kb";
-import { getAllWhitepapers } from "@/lib/whitepapers";
 import { site } from "@/lib/site";
+import { client } from "@/sanity/lib/client";
+import {
+  KNOWLEDGE_BASE_ARTICLE_SLUGS_QUERY,
+  POST_SLUGS_QUERY,
+  PRESS_RELEASE_SLUGS_QUERY,
+  WHITEPAPER_SLUGS_QUERY,
+} from "@/sanity/lib/queries";
 
 const siteUrl = site.url.replace(/\/+$/, "");
 
-export const revalidate = 300;
-
 const routes = [
   "",
-  "/about-us",
-  "/founder",
   "/quantiqen",
   "/netrasecure-ai",
-  "/events",
-  "/incident-response",
   "/services",
   "/services/cyber-security",
   "/services/it-consulting",
   "/services/business-consulting",
-  "/quantiqen-privacy",
-  "/employee-rules",
+  "/about-us",
+  "/founder",
+  "/events",
+  "/incident-response",
+  "/blog",
+  "/knowledge-base",
+  "/press",
+  "/whitepapers",
   "/privacy-policy",
   "/terms",
-  "/blog",
-  "/press",
-  "/knowledge-base",
-  "/whitepapers",
+  "/quantiqen-privacy",
+  "/employee-rules",
 ] as const;
 
 type PostSitemapEntry = {
@@ -39,38 +39,82 @@ type PostSitemapEntry = {
   updatedAt: string;
 };
 
+type SlugEntry = {
+  slug: string;
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, pressReleases, knowledgeBase, whitepapers] = await Promise.all([
-    client.fetch<PostSitemapEntry[]>(
-      POST_SLUGS_QUERY,
-      {},
-      {
-        next: {
-          revalidate: 60,
-          tags: ["post"],
+  const lastModified = new Date();
+  const fetchOptions = {
+    next: {
+      revalidate: 300,
+    },
+  };
+
+  const [postsResult, kbResult, pressResult, whitepapersResult] =
+    await Promise.allSettled([
+      client.fetch<PostSitemapEntry[]>(
+        POST_SLUGS_QUERY,
+        {},
+        {
+          next: {
+            revalidate: 60,
+            tags: ["post"],
+          },
         },
-      },
-    ),
-    getAllPressReleases(),
-    getKnowledgeBaseData(),
-    getAllWhitepapers(),
-  ]);
+      ),
+      client.fetch<SlugEntry[]>(
+        KNOWLEDGE_BASE_ARTICLE_SLUGS_QUERY,
+        {},
+        fetchOptions,
+      ),
+      client.fetch<SlugEntry[]>(PRESS_RELEASE_SLUGS_QUERY, {}, fetchOptions),
+      client.fetch<SlugEntry[]>(WHITEPAPER_SLUGS_QUERY, {}, fetchOptions),
+    ]);
+
+  const posts = postsResult.status === "fulfilled" ? postsResult.value : [];
+  const kbSlugs = kbResult.status === "fulfilled" ? kbResult.value : [];
+  const pressSlugs =
+    pressResult.status === "fulfilled" ? pressResult.value : [];
+  const whitepaperSlugs =
+    whitepapersResult.status === "fulfilled" ? whitepapersResult.value : [];
+
+  const getPriority = (route: (typeof routes)[number]) => {
+    if (route === "") return 1.0;
+    if (
+      route === "/quantiqen" ||
+      route === "/netrasecure-ai" ||
+      route === "/services" ||
+      route === "/services/cyber-security" ||
+      route === "/services/it-consulting" ||
+      route === "/services/business-consulting" ||
+      route === "/blog"
+    ) {
+      return 0.9;
+    }
+    if (
+      route === "/about-us" ||
+      route === "/founder" ||
+      route === "/knowledge-base" ||
+      route === "/press" ||
+      route === "/whitepapers" ||
+      route === "/events" ||
+      route === "/incident-response"
+    ) {
+      return 0.8;
+    }
+    return 0.4;
+  };
 
   return [
     ...routes.map((route) => ({
       url: `${siteUrl}${route}`,
+      lastModified,
       changeFrequency:
         route === "" || route === "/blog"
           ? ("weekly" as const)
           : ("monthly" as const),
-      priority:
-        route === ""
-          ? 1
-          : route === "/quantiqen" ||
-              route === "/netrasecure-ai" ||
-              route === "/blog"
-            ? 0.9
-            : 0.7,
+      priority: getPriority(route),
     })),
     ...posts.map((post) => ({
       url: `${siteUrl}/blog/${post.slug}`,
@@ -78,23 +122,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...pressReleases.map(({ slug, entry }) => ({
+    ...kbSlugs.map(({ slug }) => ({
+      url: `${siteUrl}/knowledge-base/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...pressSlugs.map(({ slug }) => ({
       url: `${siteUrl}/press/${slug}`,
-      lastModified: new Date(entry.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-    ...knowledgeBase.articles.map((article) => ({
-      url: `${siteUrl}/knowledge-base/${article.slug}`,
-      lastModified: new Date(article.updatedAt),
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...whitepapers.map(({ slug, entry }) => ({
+    ...whitepaperSlugs.map(({ slug }) => ({
       url: `${siteUrl}/whitepapers/${slug}`,
-      lastModified: new Date(entry.publishedAt),
+      lastModified,
       changeFrequency: "monthly" as const,
-      priority: 0.7,
+      priority: 0.75,
     })),
   ];
 }

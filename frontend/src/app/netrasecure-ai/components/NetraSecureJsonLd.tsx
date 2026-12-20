@@ -1,65 +1,34 @@
+import {
+  createBreadcrumbList,
+  createOrganizationSchema,
+  JsonLd,
+} from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 import { netraSecureFaqs, netraSecureSeo } from "../netrasecure.data";
 
 export function NetraSecureJsonLd() {
-  const fullPageUrl = `${site.url}${netraSecureSeo.path}`;
-  const orgId = `${site.url}/#organization`;
+  const siteBase = site.url.replace(/\/+$/, "");
+  const fullPageUrl = `${siteBase}${netraSecureSeo.path}`;
+  const orgId = `${siteBase}/#organization`;
 
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": orgId,
-        name: site.legalName,
-        legalName: site.legalName,
-        url: `${site.url}/`,
-        logo: `${site.url}/logo.WebP`,
-        description:
-          "AnantNetra Technologies Private Limited is an AI and cybersecurity-focused technology company building intelligent products, cybersecurity solutions, and consulting services.",
-        email: site.email,
-        telephone: site.phone,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Jaipur",
-          addressRegion: "Rajasthan",
-          addressCountry: "IN",
-        },
-        sameAs: [
-          site.social.linkedin,
-          site.social.instagram,
-          site.social.x,
-          site.social.youtube,
-        ],
-      },
+      createOrganizationSchema(),
       {
         "@type": "WebPage",
         "@id": `${fullPageUrl}#webpage`,
         url: fullPageUrl,
         name: netraSecureSeo.title,
         description: netraSecureSeo.description,
-        isPartOf: { "@id": `${site.url}/#website` },
+        isPartOf: { "@id": `${siteBase}/#website` },
         about: { "@id": `${fullPageUrl}#software` },
         publisher: { "@id": orgId },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${fullPageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: `${site.url}/`,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "NetraSecure AI",
-            item: fullPageUrl,
-          },
-        ],
-      },
+      createBreadcrumbList([
+        { name: "Home", url: `${siteBase}/` },
+        { name: "NetraSecure AI", url: fullPageUrl },
+      ]),
       {
         "@type": "SoftwareApplication",
         "@id": `${fullPageUrl}#software`,
@@ -88,10 +57,5 @@ export function NetraSecureJsonLd() {
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-    />
-  );
+  return <JsonLd data={structuredData} />;
 }

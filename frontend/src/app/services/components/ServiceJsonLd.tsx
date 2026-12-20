@@ -1,3 +1,7 @@
+import {
+  createOrganizationSchema,
+  JsonLd,
+} from "@/components/seo/JsonLd";
 import { site } from "@/lib/site";
 
 export type FaqItem = {
@@ -26,42 +30,21 @@ export function ServiceJsonLd({
   breadcrumbName,
   faqs,
 }: ServiceJsonLdProps) {
-  const fullPageUrl = `${site.url}${pageUrl}`;
-  const orgId = `${site.url}/#organization`;
+  const siteBase = site.url.replace(/\/+$/, "");
+  const fullPageUrl = `${siteBase}${pageUrl}`;
+  const orgId = `${siteBase}/#organization`;
 
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": orgId,
-        name: site.legalName,
-        url: `${site.url}/`,
-        logo: `${site.url}/logo.WebP`,
-        description:
-          "AnantNetra Technologies Private Limited is an AI and cybersecurity-focused technology company building intelligent products, cybersecurity solutions, and consulting services.",
-        email: site.email,
-        telephone: site.phone,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Jaipur",
-          addressRegion: "Rajasthan",
-          addressCountry: "IN",
-        },
-        sameAs: [
-          site.social.linkedin,
-          site.social.instagram,
-          site.social.x,
-          site.social.youtube,
-        ],
-      },
+      createOrganizationSchema(),
       {
         "@type": "WebPage",
         "@id": `${fullPageUrl}#webpage`,
         url: fullPageUrl,
         name: pageName,
         description: pageDescription,
-        isPartOf: { "@id": `${site.url}/#website` },
+        isPartOf: { "@id": `${siteBase}/#website` },
         about: { "@id": `${fullPageUrl}#service` },
       },
       {
@@ -72,13 +55,13 @@ export function ServiceJsonLd({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${site.url}/`,
+            item: `${siteBase}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Services",
-            item: `${site.url}/services`,
+            item: `${siteBase}/services`,
           },
           {
             "@type": "ListItem",
@@ -116,10 +99,5 @@ export function ServiceJsonLd({
     ],
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-    />
-  );
+  return <JsonLd data={structuredData} />;
 }

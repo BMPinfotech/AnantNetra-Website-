@@ -9,15 +9,18 @@ import { getAllWhitepapers } from "@/lib/whitepapers";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Whitepapers | AnantNetra Technologies",
+  title:
+    "Whitepapers | Cybersecurity, AI & Data Protection Research | AnantNetra",
   description:
-    "Download research and in-depth whitepapers on cybersecurity, AI, data protection, and technology.",
+    "Download research and in-depth whitepapers on cybersecurity, artificial intelligence, Security Decision Infrastructure, and data protection from AnantNetra Technologies.",
   path: "/whitepapers",
   keywords: [
     "AnantNetra whitepapers",
-    "Cybersecurity research",
-    "AI research",
-    "Data protection",
+    "Cybersecurity research papers India",
+    "AI security whitepapers",
+    "Security Decision Infrastructure research",
+    "Data protection whitepapers",
+    "AnantNetra Technologies",
   ],
 });
 
@@ -31,14 +34,25 @@ function formatDate(date: string) {
 
 export default async function WhitepapersPage() {
   const whitepapers = await getAllWhitepapers();
+  const siteBase = site.url.replace(/\/+$/, "");
+  const whitepapersUrl = `${siteBase}/whitepapers`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${whitepapersUrl}#webpage`,
+        url: whitepapersUrl,
+        name: "Whitepapers | AnantNetra Technologies",
+        description:
+          "Research and whitepapers on cybersecurity, AI, and data protection.",
+        isPartOf: { "@id": `${siteBase}/#website` },
+      },
       createBreadcrumbList([
-        { name: "Home", url: new URL("/", site.url).toString() },
+        { name: "Home", url: `${siteBase}/` },
         {
           name: "Whitepapers",
-          url: new URL("/whitepapers", site.url).toString(),
+          url: whitepapersUrl,
         },
       ]),
     ],

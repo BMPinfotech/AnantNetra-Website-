@@ -8,6 +8,7 @@ import {
   formatKbDate,
 } from "../kb";
 import { createBreadcrumbList, JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
@@ -35,34 +36,23 @@ export async function generateMetadata({
     };
   }
 
-  const url = new URL(`/knowledge-base/${slug}`, site.url).toString();
-
-  return {
+  return buildMetadata({
     title: `${article.heading} | AnantNetra Knowledge Base`,
     description: article.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: article.heading,
-      description: article.description,
-      url,
-      siteName: site.name,
-      images: [
-        {
-          url: new URL("/logo.WebP", site.url).toString(),
-          alt: article.heading,
-        },
-      ],
-      locale: "en_US",
-      type: "article",
-      modifiedTime: article.updatedAt,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: article.heading,
-      description: article.description,
-      images: [new URL("/logo.WebP", site.url).toString()],
-    },
-  };
+    path: `/knowledge-base/${slug}`,
+    type: "article",
+    modifiedTime: article.updatedAt,
+    imageAlt: article.heading,
+    keywords: [
+      article.category,
+      article.heading,
+      "AnantNetra Knowledge Base",
+      "Cybersecurity guide",
+      "AI guide",
+      site.shortName,
+      site.legalName,
+    ],
+  });
 }
 
 export default async function KbDetailPage({
@@ -91,13 +81,19 @@ export default async function KbDetailPage({
         "@type": "TechArticle",
         headline: article.heading,
         description: article.description,
+        articleSection: article.category,
+        keywords: [article.category, "Cybersecurity", "AI", site.shortName],
         dateModified: article.updatedAt,
         mainEntityOfPage: articleUrl,
-        author: { "@type": "Organization", name: site.name },
+        author: { "@type": "Organization", name: site.legalName },
         publisher: {
           "@type": "Organization",
-          name: site.name,
+          name: site.legalName,
           url: site.url,
+          logo: {
+            "@type": "ImageObject",
+            url: `${site.url.replace(/\/+$/, "")}/logo.WebP`,
+          },
         },
       },
       breadcrumbs,

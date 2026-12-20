@@ -10,14 +10,18 @@ import { site } from "@/lib/site";
 export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Press & Newsroom | AnantNetra Technologies",
+  title: "Press & Newsroom | Official Announcements | AnantNetra Technologies",
   description:
-    "Official press releases, product announcements, and media statements from AnantNetra Technologies.",
+    "Official press releases, QUANTIQEN & NetraSecure AI product announcements, and media statements from AnantNetra Technologies.",
   path: "/press",
   keywords: [
     "AnantNetra press releases",
     "AnantNetra newsroom",
-    "Company announcements",
+    "AnantNetra announcements",
+    "QUANTIQEN news",
+    "NetraSecure AI news",
+    "Cybersecurity startup news India",
+    "AnantNetra Technologies",
   ],
 });
 
@@ -32,14 +36,25 @@ function formatDate(dateStr?: string | null) {
 
 export default async function PressPage() {
   const releases = await getAllPressReleases();
+  const siteBase = site.url.replace(/\/+$/, "");
+  const pressUrl = `${siteBase}/press`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pressUrl}#webpage`,
+        url: pressUrl,
+        name: "Press & Newsroom | AnantNetra Technologies",
+        description:
+          "Official press releases, product announcements, and media updates from AnantNetra Technologies.",
+        isPartOf: { "@id": `${siteBase}/#website` },
+      },
       createBreadcrumbList([
-        { name: "Home", url: new URL("/", site.url).toString() },
+        { name: "Home", url: `${siteBase}/` },
         {
           name: "Press & Newsroom",
-          url: new URL("/press", site.url).toString(),
+          url: pressUrl,
         },
       ]),
     ],

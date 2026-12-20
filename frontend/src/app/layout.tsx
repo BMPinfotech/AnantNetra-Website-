@@ -28,26 +28,36 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const metadataTitle = `${site.name} — ${site.positioning}`;
+const metadataDescription =
+  "AnantNetra Technologies builds AI-powered products, Security Decision Infrastructure (QUANTIQEN), cybersecurity solutions, and scalable digital systems that help businesses solve complex challenges and operate with confidence.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: metadataTitle,
-  description:
-    "AnantNetra Technologies builds AI-powered products, cybersecurity solutions and scalable digital systems that help businesses solve complex challenges and operate with confidence.",
+  title: {
+    default: metadataTitle,
+    template: "%s",
+  },
+  description: metadataDescription,
   applicationName: site.name,
-  authors: [{ name: site.legalName }],
+  authors: [{ name: site.legalName, url: `${site.url}/about-us` }],
   creator: site.legalName,
   publisher: site.legalName,
+  category: "Technology & Cybersecurity",
+  referrer: "origin-when-cross-origin",
   icons: {
     icon: "/favicon.png",
+    apple: "/logo.WebP",
   },
+  manifest: "/manifest.webmanifest",
   alternates: {
     canonical: site.url,
+    types: {
+      "application/rss+xml": `${site.url}/rss.xml`,
+    },
   },
   openGraph: {
     title: metadataTitle,
-    description:
-      "AnantNetra Technologies builds AI-powered products, cybersecurity solutions and scalable digital systems that help businesses solve complex challenges and operate with confidence.",
+    description: metadataDescription,
     url: site.url,
     siteName: site.name,
     images: [
@@ -58,30 +68,52 @@ export const metadata: Metadata = {
         alt: `${site.name} logo`,
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: metadataTitle,
-    description:
-      "AnantNetra Technologies builds AI-powered products, cybersecurity solutions and scalable digital systems that help businesses solve complex challenges and operate with confidence.",
+    description: metadataDescription,
+    site: "@anantnetra_tech",
+    creator: "@anantnetra_tech",
     images: ["/logo.WebP"],
   },
   keywords: [
+    "AnantNetra",
     "AnantNetra Technologies",
-    "Artificial Intelligence Solutions",
-    "Cybersecurity Solutions",
+    "AnantNetra Technologies Private Limited",
+    "QUANTIQEN",
+    "NetraSecure AI",
     "Security Decision Infrastructure",
-    "Security API",
-    "AI Product Development",
-    "Technology Consulting",
-    "Software Engineering",
+    "Artificial Intelligence Solutions India",
+    "Cybersecurity Company India",
+    "Cybersecurity Company Jaipur",
+    "AI Product Engineering",
+    "Vulnerability Assessment and Penetration Testing",
+    "Security Risk Scoring API",
+    "Technology Consulting India",
+    "Software Engineering Company India",
+    "Business Consultancy India",
   ],
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({

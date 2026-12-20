@@ -23,14 +23,19 @@ export const metadata: Metadata = buildMetadata({
   path: "/services/cyber-security",
   keywords: [
     "Cybersecurity Services in India",
+    "Cybersecurity Services Jaipur",
     "Cybersecurity Assessment",
     "Website Security Assessment",
     "Web Application Security Testing",
+    "VAPT Services India",
     "Vulnerability Assessment",
     "Penetration Testing",
+    "Cloud Security Review",
+    "API Security Assessment",
     "Cyber Risk Assessment",
     "Security Audit Services",
     "Cybersecurity Consulting for Businesses",
+    "AnantNetra Technologies",
   ],
 });
 

@@ -10,28 +10,41 @@ import { site } from "@/lib/site";
 export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
-  title: "Knowledge Base | AnantNetra Technologies",
+  title: "Knowledge Base | AI, Security & Data Protection Guides | AnantNetra",
   description:
-    "Practical guides and resources on cybersecurity, artificial intelligence, data protection and technology from AnantNetra Technologies.",
+    "Practical guides and documentation on cybersecurity, artificial intelligence, Security Decision Infrastructure, DPDP Act data protection, and digital safety from AnantNetra Technologies.",
   path: "/knowledge-base",
   keywords: [
     "AnantNetra knowledge base",
-    "Cybersecurity guides",
-    "AI resources",
-    "Data protection guides",
+    "Cybersecurity guides India",
+    "AI engineering resources",
+    "Security Decision Infrastructure documentation",
+    "DPDP Act data protection guides",
+    "Digital safety tutorials",
+    "AnantNetra Technologies",
   ],
 });
 
 export default async function KnowledgeBasePage() {
   const { eyebrow, title, description, articles } = await getKnowledgeBaseData();
+  const siteBase = site.url.replace(/\/+$/, "");
+  const kbUrl = `${siteBase}/knowledge-base`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${kbUrl}#webpage`,
+        url: kbUrl,
+        name: "AnantNetra Knowledge Base",
+        description,
+        isPartOf: { "@id": `${siteBase}/#website` },
+      },
       createBreadcrumbList([
-        { name: "Home", url: new URL("/", site.url).toString() },
+        { name: "Home", url: `${siteBase}/` },
         {
           name: "Knowledge Base",
-          url: new URL("/knowledge-base", site.url).toString(),
+          url: kbUrl,
         },
       ]),
     ],

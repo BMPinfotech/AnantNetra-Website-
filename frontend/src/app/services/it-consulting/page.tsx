@@ -23,13 +23,19 @@ export const metadata: Metadata = buildMetadata({
   keywords: [
     "Technology Consulting Services in India",
     "IT Consulting Services",
-    "AI Consulting",
+    "IT Consulting Jaipur",
+    "AI Consulting India",
+    "AI and Machine Learning Solutions",
     "Software Development Consulting",
+    "Custom Software Engineering India",
     "Technology Strategy",
     "Software Architecture Consulting",
+    "API Engineering",
     "Cloud Consulting",
+    "DevOps Consulting India",
     "Digital Transformation Consulting",
     "Product Development Consulting",
+    "AnantNetra Technologies",
   ],
 });
 

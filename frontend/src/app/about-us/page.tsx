@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 
+import {
+  createBreadcrumbList,
+  createOrganizationSchema,
+  createWebSiteSchema,
+  JsonLd,
+} from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { founderProfile } from "../founder/founder.data";
 
@@ -10,125 +17,76 @@ import { OurProductsSection } from "./components/OurProductsSection";
 import { OurStorySection } from "./components/OurStorySection";
 import { WhatWeDoSection } from "./components/WhatWeDoSection";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: "About AnantNetra Technologies | AI & Cybersecurity Company in India",
+export const metadata: Metadata = buildMetadata({
+  title:
+    "About AnantNetra Technologies | AI & Cybersecurity Company in India",
   description:
-    "Learn about AnantNetra Technologies, an India-based AI and cybersecurity company founded in 2026, building QUANTIQEN Security Decision Infrastructure and developing NetraSecure AI.",
-  alternates: {
-    canonical: "https://anantnetra.com/about-us",
-  },
+    "Learn about AnantNetra Technologies Private Limited, an India-based AI and cybersecurity company founded in 2026 in Jaipur, building QUANTIQEN Security Decision Infrastructure and NetraSecure AI.",
+  path: "/about-us",
   keywords: [
     "AnantNetra Technologies",
+    "AnantNetra Technologies Private Limited",
     "AI and cybersecurity company in India",
     "Cybersecurity technology company",
     "Security Decision Infrastructure",
     "QUANTIQEN",
+    "NetraSecure AI",
     "AI product development company",
     "Cybersecurity solutions for businesses",
     "Technology company in Jaipur",
-    "NetraSecure AI",
+    "Startup India technology company",
+    "Parth Vyas AnantNetra",
   ],
-  openGraph: {
-    title: "About AnantNetra | Building Practical AI & Cybersecurity Technology",
-    description:
-      "We are AnantNetra Technologies. Founded in 2026, we build practical technology across AI, cybersecurity, and software development.",
-    url: "https://anantnetra.com/about-us",
-    siteName: site.name,
-    images: [
-      {
-        url: "/logo.WebP",
-        width: 1024,
-        height: 1024,
-        alt: "AnantNetra Technologies company introduction",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About AnantNetra | Building Practical AI & Cybersecurity Technology",
-    description:
-      "We are AnantNetra Technologies. Founded in 2026, we build practical technology across AI, cybersecurity, and software development.",
-    images: ["/logo.WebP"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+});
+
+const siteBase = site.url.replace(/\/+$/, "");
+const aboutUrl = `${siteBase}/about-us`;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://anantnetra.com/#organization",
-      name: "AnantNetra Technologies Private Limited",
-      url: "https://anantnetra.com/",
-      logo: `${site.url}/logo.WebP`,
-      description:
-        "An India-based technology company working across artificial intelligence, cybersecurity, and software development.",
-      foundingDate: "2026",
+      ...createOrganizationSchema(),
       founder: {
-        "@id": "https://anantnetra.com/founder#parth-vyas",
+        "@id": `${siteBase}/founder#parth-vyas`,
       },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
-      email: site.email,
-      telephone: site.phone,
-      sameAs: [
-        site.social.linkedin,
-        site.social.instagram,
-        site.social.x,
-        site.social.youtube,
-      ],
     },
     {
       "@type": "Person",
-      "@id": "https://anantnetra.com/founder#parth-vyas",
-      name: "Parth Vyas",
+      "@id": `${siteBase}/founder#parth-vyas`,
+      name: founderProfile.name,
       jobTitle: "Founder & CTO",
-      url: "https://anantnetra.com/founder",
-      image: `${site.url}${founderProfile.photoUrl}`,
+      url: `${siteBase}/founder`,
+      image: `${siteBase}${founderProfile.photoUrl}`,
       worksFor: {
-        "@id": "https://anantnetra.com/#organization",
+        "@id": `${siteBase}/#organization`,
       },
-      sameAs: ["https://www.linkedin.com/in/parth-vyas-769b06206/"],
+      sameAs: [founderProfile.linkedinUrl],
     },
     {
       "@type": "AboutPage",
-      "@id": "https://anantnetra.com/about-us#about",
-      url: "https://anantnetra.com/about-us",
+      "@id": `${aboutUrl}#about`,
+      url: aboutUrl,
       name: "About AnantNetra Technologies",
       isPartOf: {
-        "@id": "https://anantnetra.com/#website",
+        "@id": `${siteBase}/#website`,
       },
       about: {
-        "@id": "https://anantnetra.com/#organization",
+        "@id": `${siteBase}/#organization`,
       },
     },
-    {
-      "@type": "WebSite",
-      "@id": "https://anantnetra.com/#website",
-      url: "https://anantnetra.com/",
-      name: "AnantNetra Technologies",
-    },
+    createBreadcrumbList([
+      { name: "Home", url: `${siteBase}/` },
+      { name: "About Us", url: aboutUrl },
+    ]),
+    createWebSiteSchema(),
   ],
 };
 
 export default function AboutUsPage() {
   return (
     <div className="relative overflow-x-clip bg-brand-ink text-brand-text">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <JsonLd data={structuredData} />
 
       <div
         aria-hidden="true"
