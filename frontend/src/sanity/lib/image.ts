@@ -12,17 +12,20 @@ export function resolveImageUrl(
   source: SanityImageSource | null | undefined,
   fallback = '/logo.WebP',
 ) {
-  if (
-    !source ||
-    typeof source !== 'object' ||
-    !('asset' in source) ||
-    !source.asset ||
-    typeof source.asset !== 'object' ||
-    !('_ref' in source.asset) ||
-    typeof source.asset._ref !== 'string'
-  ) {
+  if (!source || typeof source !== 'object') {
     return fallback
   }
 
-  return urlForImage(source).url()
+  if (
+    'asset' in source &&
+    source.asset &&
+    typeof source.asset === 'object' &&
+    (('_ref' in source.asset && typeof source.asset._ref === 'string') ||
+      ('_id' in source.asset && typeof source.asset._id === 'string') ||
+      ('url' in source.asset && typeof source.asset.url === 'string'))
+  ) {
+    return urlForImage(source).url()
+  }
+
+  return fallback
 }

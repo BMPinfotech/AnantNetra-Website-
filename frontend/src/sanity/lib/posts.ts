@@ -26,7 +26,7 @@ function toSummary(post: SanityPostSummaryRaw): BlogPostSummary {
     updatedAt: post.updatedAt,
     readTime: post.readTime,
     imageUrl: resolveImageUrl(post.mainImage),
-    imageAlt: post.mainImage.alt || post.title,
+    imageAlt: post.mainImage?.alt || post.title,
     featured: post.featured,
     tags: post.tags ?? [],
   }

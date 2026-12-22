@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import {
   ArrowRight,
@@ -13,9 +12,10 @@ import {
   X,
 } from "lucide-react";
 
-import { MotionReveal, MotionStaggerGrid, MotionStaggerItem } from "@/components/motion/MotionPrimitives";
+import { MotionReveal } from "@/components/motion/MotionPrimitives";
 import { cn } from "@/lib/utils";
 import type { BlogPostSummary } from "@/sanity/types";
+import { BlogImage } from "./BlogImage";
 
 const ARTICLES_PER_PAGE = 6;
 
@@ -38,6 +38,7 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
   const [newsletterState, setNewsletterState] = useState<
     "idle" | "success" | "error"
   >("idle");
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
   const featured = posts.find((article) => article.featured);
   const filteredArticles = useMemo(() => {
@@ -63,6 +64,27 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
   }, [activeCategory, posts, query]);
 
   const visibleArticles = filteredArticles.slice(0, visibleCount);
+  const hasMore = visibleCount < filteredArticles.length;
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const target = loadMoreRef.current;
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisibleCount((count) =>
+            Math.min(count + ARTICLES_PER_PAGE, filteredArticles.length),
+          );
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount, filteredArticles.length]);
 
   function selectCategory(category: string) {
     setActiveCategory(category);
@@ -97,7 +119,8 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
           <MotionReveal className="mx-auto max-w-4xl text-center">
             <p className="brand-eyebrow text-brand-accent">ANANTNETRA JOURNAL</p>
             <h1 className="mt-4 font-heading text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Explore Our Latest <span className="brand-text-gradient">Insights</span>
+              Explore Our Latest{" "}
+              <span className="brand-text-gradient">Insights</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg">
               Practical perspectives on artificial intelligence, cybersecurity,
@@ -147,16 +170,15 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
               href={`/blog/${featured.slug}`}
               className="group grid overflow-hidden rounded-[2rem] border border-line-dark bg-black p-3 shadow-2xl shadow-black/25 transition duration-300 hover:border-brand-accent/45 hover:shadow-brand-accent/10 sm:p-4 lg:grid-cols-[1.08fr_0.92fr]"
             >
-              <div className="relative min-h-[17rem] overflow-hidden rounded-[1.45rem] sm:min-h-[23rem] lg:min-h-[30rem]">
-                <Image
+              <div className="relative isolate flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-[1.45rem] bg-brand-surface/40 lg:self-center">
+                <BlogImage
                   src={featured.imageUrl}
                   alt={featured.imageAlt}
-                  fill
+                  fallbackAlt={featured.title}
                   priority
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.035]"
+                  imageClassName="transition duration-500 group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/60 via-transparent to-transparent" />
               </div>
               <div className="flex flex-col justify-center px-3 py-7 sm:px-6 sm:py-9 lg:px-10 lg:py-12">
                 <span className="w-fit rounded-full border border-brand-accent/35 bg-brand-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">
@@ -183,7 +205,10 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
                 </div>
                 <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand-accent">
                   Read featured article
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </Link>
@@ -194,7 +219,9 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
       <section className="brand-container relative pb-20 sm:pb-28">
         <div className="flex flex-col gap-6 border-b border-line-dark pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="brand-eyebrow text-brand-lavender">EXPLORE THE JOURNAL</p>
+            <p className="brand-eyebrow text-brand-lavender">
+              EXPLORE THE JOURNAL
+            </p>
             <h2 className="mt-3 font-heading text-3xl font-bold sm:text-4xl">
               Latest articles
             </h2>
@@ -228,25 +255,31 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
         </div>
 
         {visibleArticles.length ? (
-          <MotionStaggerGrid
+          <div
             key={`${activeCategory}-${query}`}
             className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4"
           >
-            {visibleArticles.map((article) => (
-              <MotionStaggerItem key={article.slug}>
+            {visibleArticles.map((article, index) => (
+              <MotionReveal
+                key={article.slug}
+                once
+                y={18}
+                delay={Math.min((index % ARTICLES_PER_PAGE) * 0.05, 0.25)}
+                className="h-full"
+              >
                 <Link
                   href={`/blog/${article.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line-dark bg-black shadow-lg shadow-black/15 transition duration-300 hover:-translate-y-1 hover:border-brand-lavender/45 hover:shadow-xl hover:shadow-black/25"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    <Image
+                  <div className="relative isolate aspect-[16/9] w-full shrink-0 overflow-hidden rounded-t-3xl bg-brand-surface/40">
+                    <BlogImage
                       src={article.imageUrl}
                       alt={article.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition duration-500 group-hover:scale-105"
+                      fallbackAlt={article.title}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                      imageClassName="transition duration-500 group-hover:scale-[1.02]"
                     />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-brand-ink/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-text backdrop-blur-md">
+                    <span className="pointer-events-none absolute left-4 top-4 z-10 rounded-full border border-white/15 bg-brand-ink/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-text backdrop-blur-md">
                       {article.category.title}
                     </span>
                   </div>
@@ -263,17 +296,22 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
                       </time>
                       <span className="inline-flex items-center gap-1.5 font-semibold text-brand-accent">
                         Read more
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
                       </span>
                     </div>
                   </div>
                 </Link>
-              </MotionStaggerItem>
+              </MotionReveal>
             ))}
-          </MotionStaggerGrid>
+          </div>
         ) : (
           <div className="mt-8 rounded-3xl border border-line-dark bg-black px-6 py-12 text-center">
-            <h3 className="font-heading text-xl font-semibold">No articles found</h3>
+            <h3 className="font-heading text-xl font-semibold">
+              No articles found
+            </h3>
             <p className="mt-2 text-sm text-brand-muted">
               Try a different keyword or browse another category.
             </p>
@@ -290,18 +328,12 @@ export function BlogPage({ posts, categories }: BlogPageProps) {
           </div>
         )}
 
-        {visibleCount < filteredArticles.length ? (
-          <div className="mt-10 text-center">
-            <button
-              type="button"
-              onClick={() =>
-                setVisibleCount((count) => count + ARTICLES_PER_PAGE)
-              }
-              className="rounded-full border border-brand-lavender/45 bg-brand-surface/60 px-6 py-3 text-sm font-semibold text-brand-text transition hover:border-brand-accent hover:bg-brand-accent hover:text-brand-ink"
-            >
-              Load more articles
-            </button>
-          </div>
+        {hasMore ? (
+          <div
+            ref={loadMoreRef}
+            aria-hidden="true"
+            className="mt-6 h-4 w-full"
+          />
         ) : null}
       </section>
 

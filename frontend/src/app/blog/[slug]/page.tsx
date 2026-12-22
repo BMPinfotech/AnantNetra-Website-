@@ -13,6 +13,7 @@ import {
   getRelatedPosts,
 } from '@/sanity/lib/posts'
 import {BlogContent} from '../components/BlogContent'
+import {BlogImage} from '../components/BlogImage'
 
 type ArticlePageProps = {
   params: Promise<{slug: string}>
@@ -78,7 +79,7 @@ export async function generateMetadata({
       description,
       url,
       siteName: site.name,
-      images: [{url: imageUrl, alt: post.mainImage.alt || post.title}],
+      images: [{url: imageUrl, alt: post.mainImage?.alt || post.title}],
       locale: 'en_IN',
       type: 'article',
       publishedTime: post.publishedAt,
@@ -197,14 +198,13 @@ export default async function ArticlePage({params}: ArticlePageProps) {
           ) : null}
         </header>
 
-        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-[2rem] border border-line-dark shadow-2xl shadow-black/30">
-          <Image
+        <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-[2rem] border border-line-dark bg-brand-surface/40 shadow-2xl shadow-black/30">
+          <BlogImage
             src={imageUrl}
-            alt={post.mainImage.alt || post.title}
-            fill
+            alt={post.mainImage?.alt || post.title}
+            fallbackAlt={post.title}
             priority
             sizes="(max-width: 1280px) 100vw, 1200px"
-            className="object-cover"
           />
         </div>
 
