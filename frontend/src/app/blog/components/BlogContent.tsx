@@ -1,9 +1,9 @@
 import type {PortableTextBlock} from '@portabletext/types'
 import type {PortableTextComponents} from '@portabletext/react'
-import Image from 'next/image'
 import {PortableText} from 'next-sanity'
 
 import {resolveImageUrl} from '@/sanity/lib/image'
+import {BlogImage} from './BlogImage'
 
 const createComponents = (fallbackImageAlt: string): PortableTextComponents => ({
   block: {
@@ -61,16 +61,16 @@ const createComponents = (fallbackImageAlt: string): PortableTextComponents => (
   },
   types: {
     image: ({value}) => {
-      const imageUrl = resolveImageUrl(value)
+      const imageUrl = resolveImageUrl(value, '')
+      if (!imageUrl) return null
       return (
         <figure className="my-9">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line-dark">
-            <Image
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line-dark bg-brand-surface/40">
+            <BlogImage
               src={imageUrl}
               alt={value.alt || value.caption || fallbackImageAlt}
-              fill
+              fallbackAlt={fallbackImageAlt}
               sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
             />
           </div>
           {value.caption ? (
