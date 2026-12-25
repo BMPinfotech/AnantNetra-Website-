@@ -138,7 +138,7 @@ export default async function ArticlePage({params}: ArticlePageProps) {
           url: site.url,
           logo: {
             '@type': 'ImageObject',
-            url: `${site.url.replace(/\/+$/, '')}/logo.WebP`,
+            url: `${site.url.replace(/\/+$/, '')}/favicon.png`,
           },
         },
       },

@@ -89,7 +89,7 @@ export default async function PressReleaseDetailPage({
         "@type": "NewsArticle",
         headline: release.title,
         description: release.summary || release.title,
-        image: `${siteBase}/logo.WebP`,
+        image: `${siteBase}/favicon.png`,
         datePublished: release.date || undefined,
         dateModified: release.date || undefined,
         articleSection: release.category,
@@ -105,7 +105,7 @@ export default async function PressReleaseDetailPage({
           url: siteBase,
           logo: {
             "@type": "ImageObject",
-            url: `${siteBase}/logo.WebP`,
+            url: `${siteBase}/favicon.png`,
           },
         },
       },

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   referrer: "origin-when-cross-origin",
   icons: {
     icon: "/favicon.png",
-    apple: "/logo.WebP",
+    apple: "/favicon.png",
   },
   manifest: "/manifest.webmanifest",
   alternates: {
@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     images: [
       {
-        url: "/logo.WebP",
-        width: 1024,
-        height: 1024,
+        url: "/favicon.png",
+        width: 625,
+        height: 625,
         alt: `${site.name} logo`,
       },
     ],
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     description: metadataDescription,
     site: "@anantnetra_tech",
     creator: "@anantnetra_tech",
-    images: ["/logo.WebP"],
+    images: ["/favicon.png"],
   },
   keywords: [
     "AnantNetra",

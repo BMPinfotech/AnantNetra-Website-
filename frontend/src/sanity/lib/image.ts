@@ -10,7 +10,7 @@ export function urlForImage(source: SanityImageSource) {
 
 export function resolveImageUrl(
   source: SanityImageSource | null | undefined,
-  fallback = '/logo.WebP',
+  fallback = '/favicon.png',
 ) {
   if (!source || typeof source !== 'object') {
     return fallback

@@ -29,11 +29,11 @@ export function createOrganizationSchema() {
     url: `${siteBase}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${siteBase}/logo.WebP`,
-      width: 1024,
-      height: 1024,
+      url: `${siteBase}/favicon.png`,
+      width: 625,
+      height: 625,
     },
-    image: `${siteBase}/logo.WebP`,
+    image: `${siteBase}/favicon.png`,
     description:
       "AnantNetra Technologies Private Limited is an India-based technology company building AI-powered products, cybersecurity solutions, Security Decision Infrastructure (QUANTIQEN), NetraSecure AI, and technology & business consulting services.",
     foundingDate: "2026-03",

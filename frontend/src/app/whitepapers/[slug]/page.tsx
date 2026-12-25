@@ -37,7 +37,7 @@ export async function generateMetadata({
     title: `${whitepaper.title} | Whitepapers | ${site.shortName}`,
     description: whitepaper.summary,
     path: `/whitepapers/${slug}`,
-    image: whitepaper.coverImage || "/logo.WebP",
+    image: whitepaper.coverImage || "/favicon.png",
     imageAlt: whitepaper.title,
     type: "article",
     publishedTime: whitepaper.publishedAt,
@@ -73,7 +73,7 @@ export default async function WhitepaperDetailPage({
   const whitepaperUrl = new URL(`/whitepapers/${slug}`, site.url).toString();
   const image = whitepaper.coverImage
     ? new URL(whitepaper.coverImage, site.url).toString()
-    : new URL("/logo.WebP", site.url).toString();
+    : new URL("/favicon.png", site.url).toString();
   const breadcrumbs = createBreadcrumbList([
     { name: "Home", url: new URL("/", site.url).toString() },
     { name: "Whitepapers", url: new URL("/whitepapers", site.url).toString() },
@@ -101,7 +101,7 @@ export default async function WhitepaperDetailPage({
           url: site.url,
           logo: {
             "@type": "ImageObject",
-            url: `${site.url.replace(/\/+$/, "")}/logo.WebP`,
+            url: `${site.url.replace(/\/+$/, "")}/favicon.png`,
           },
         },
       },

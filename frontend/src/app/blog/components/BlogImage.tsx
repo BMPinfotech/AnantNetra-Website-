@@ -48,7 +48,7 @@ export function BlogImage({
     );
   }
 
-  const isFallbackLogo = validSrc === "/logo.WebP";
+  const isFallbackLogo = validSrc === "/favicon.png";
 
   return (
     <div
