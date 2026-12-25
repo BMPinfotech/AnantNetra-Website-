@@ -19,9 +19,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: "image/png",
       },
       {
-        src: "/logo.WebP",
-        sizes: "1024x1024",
-        type: "image/webp",
+        src: "/favicon.png",
+        sizes: "625x625",
+        type: "image/png",
       },
     ],
   };

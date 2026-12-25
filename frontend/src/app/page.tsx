@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import HeroSection from "@/components/home/HeroSection";
 import HomeContent from "@/components/home/HomeContent";
+import OfferPopup from "@/components/home/OfferPopup";
 import {
   createOrganizationSchema,
   createWebSiteSchema,
@@ -54,7 +55,7 @@ const homeStructuredData = {
         "AnantNetra Technologies builds AI-powered products, Security Decision Infrastructure (QUANTIQEN), cybersecurity solutions, and scalable digital systems.",
       isPartOf: { "@id": `${siteBase}/#website` },
       about: { "@id": `${siteBase}/#organization` },
-      primaryImageOfPage: `${siteBase}/logo.WebP`,
+      primaryImageOfPage: `${siteBase}/favicon.png`,
       inLanguage: "en-IN",
     },
     {
@@ -132,17 +133,20 @@ const homeStructuredData = {
 
 export default function Page() {
   return (
-    <div className="relative overflow-x-clip bg-brand-ink text-brand-text">
-      <JsonLd data={homeStructuredData} />
-      {/* Continuous ambient grid running seamlessly across the entire home page */}
-      <div
-        aria-hidden="true"
-        className="brand-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-[0.14]"
-      />
-      <div className="relative z-10">
-        <HeroSection />
-        <HomeContent />
+    <>
+      <div className="relative overflow-x-clip bg-brand-ink text-brand-text">
+        <JsonLd data={homeStructuredData} />
+        {/* Continuous ambient grid running seamlessly across the entire home page */}
+        <div
+          aria-hidden="true"
+          className="brand-grid-pattern pointer-events-none absolute inset-0 z-0 opacity-[0.14]"
+        />
+        <div className="relative z-10">
+          <HeroSection />
+          <HomeContent />
+        </div>
       </div>
-    </div>
+      <OfferPopup />
+    </>
   );
 }

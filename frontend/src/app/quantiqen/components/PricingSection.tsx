@@ -3,7 +3,10 @@
 import { useState } from "react";
 import {
   Check,
+  Calendar,
+  Gift,
   ArrowRight,
+  ArrowUpRight,
   Sparkles,
   Building2,
   Zap,
@@ -14,10 +17,15 @@ import QuantiqenPricingAccessModal, {
   type QuantiqenPricingPlan,
 } from "./QuantiqenPricingAccessModal";
 
+const DEMO_CALENDLY_URL =
+  "https://calendly.com/quantiqen_demo/quantiqen-15-minute-introduction";
+
 interface Plan {
   name: string;
   billingPeriod: "yearly" | "monthly";
   price: string;
+  newPrice: string;
+  discountAmount: string;
   highlighted?: boolean;
   disabled?: boolean;
   accent: string;
@@ -25,6 +33,7 @@ interface Plan {
   badge?: string;
   includes: string[];
   cta: string;
+  demoHref?: string;
   note?: string | null;
 }
 
@@ -33,6 +42,8 @@ const plans: Plan[] = [
     name: "Signal",
     billingPeriod: "yearly",
     price: "₹3,999/Year",
+    newPrice: "₹3,599.10/Year",
+    discountAmount: "₹399.90",
     highlighted: false,
     accent: "#f47b35",
     icon: Zap,
@@ -49,6 +60,8 @@ const plans: Plan[] = [
     name: "Context",
     billingPeriod: "yearly",
     price: "₹9,999/Year",
+    newPrice: "₹8,999.10/Year",
+    discountAmount: "₹999.90",
     highlighted: false,
     accent: "#9b8bbf",
     icon: SlidersHorizontal,
@@ -66,6 +79,8 @@ const plans: Plan[] = [
     name: "Command",
     billingPeriod: "monthly",
     price: "₹14,499/Month",
+    newPrice: "₹13,049/Month",
+    discountAmount: "₹1,449.90",
     highlighted: false,
     accent: "#9b8bbf",
     icon: Sparkles,
@@ -78,11 +93,14 @@ const plans: Plan[] = [
       "Overview & security reports",
     ],
     cta: "Discuss Access & Pricing",
+    demoHref: DEMO_CALENDLY_URL,
   },
   {
     name: "Decision",
     billingPeriod: "monthly",
     price: "₹69,499/Month",
+    newPrice: "₹62,549.10/Month",
+    discountAmount: "₹6,949.90",
     highlighted: false,
     accent: "#9b8bbf",
     icon: Building2,
@@ -95,6 +113,7 @@ const plans: Plan[] = [
       "Centralized asset visibility",
     ],
     cta: "Discuss Access & Pricing",
+    demoHref: DEMO_CALENDLY_URL,
   },
 ];
 
@@ -102,10 +121,10 @@ const comparisonRows = [
   {
     feature: "Pricing",
     values: [
-      "₹3,999/Year",
-      "₹9,999/Year",
-      "₹14,499/Month",
-      "₹69,499/Month",
+      "₹3,599.10/Year (was ₹3,999/Year)",
+      "₹8,999.10/Year (was ₹9,999/Year)",
+      "₹13,049/Month (was ₹14,499/Month)",
+      "₹62,549.10/Month (was ₹69,499/Month)",
     ],
   },
   {
@@ -259,14 +278,76 @@ export default function PricingSection() {
           </motion.div>
         </div>
 
-        <div className="mb-5 pb-4 border-b border-white/10">
-          <div className="text-2xl font-bold text-[#f5f3f8] whitespace-nowrap">
-            {plan.price}
+        {/* Pricing Block with Decorative Lining + Strikethrough & New Offer Pricing */}
+        <div
+          className="relative z-10 mb-5 rounded-xl border p-3.5 sm:p-4"
+          style={{
+            backgroundColor: "#161324",
+            borderColor: "rgba(255, 255, 255, 0.16)",
+          }}
+        >
+          {/* Top Accent Hairline */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 left-3 right-3 h-[2px] rounded-full"
+            style={{
+              background: isOrange
+                ? "linear-gradient(90deg, transparent, #f47b35, #ffab73, transparent)"
+                : "linear-gradient(90deg, transparent, #9b8bbf, #f47b35, transparent)",
+            }}
+          />
+
+          <div className="flex items-center justify-between gap-2">
+            <span
+              className="text-sm font-semibold whitespace-nowrap"
+              style={{
+                color: "#c4bdd4",
+                textDecorationLine: "line-through",
+                textDecorationColor: "#f47b35",
+                textDecorationThickness: "2px",
+              }}
+            >
+              {plan.price}
+            </span>
+            <span
+              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide whitespace-nowrap"
+              style={{
+                backgroundColor: "#2d1d24",
+                borderColor: "rgba(244, 123, 53, 0.65)",
+                color: "#ffb384",
+              }}
+            >
+              10% OFF · -{plan.discountAmount}
+            </span>
           </div>
-          <div className="mt-1 text-xs text-[#b7b0c5]">
-            {plan.billingPeriod === "yearly"
-              ? "Billed yearly"
-              : "Billed monthly"}
+
+          <div
+            aria-hidden="true"
+            className="my-2.5 h-px w-full"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(244, 123, 53, 0.75), rgba(155, 139, 191, 0.45), transparent)",
+            }}
+          />
+
+          <div className="flex flex-col">
+            <span
+              className="font-mono text-[10px] font-bold uppercase tracking-[0.16em]"
+              style={{ color: "#ff9e64" }}
+            >
+              New Pricing
+            </span>
+            <div className="mt-0.5 text-2xl sm:text-[1.7rem] font-extrabold tracking-tight text-white whitespace-nowrap">
+              {plan.newPrice}
+            </div>
+            <div
+              className="mt-1 text-xs font-medium"
+              style={{ color: "#d4cde3" }}
+            >
+              {plan.billingPeriod === "yearly"
+                ? "Billed yearly · New Year Drop"
+                : "Billed monthly · New Year Drop"}
+            </div>
           </div>
         </div>
 
@@ -307,30 +388,67 @@ export default function PricingSection() {
           </p>
         )}
 
-        {!plan.disabled ? (
-          <button
-            type="button"
-            onClick={() =>
-              setSelectedPlan({
-                name: plan.name,
-                price: plan.price,
-                billingPeriod: plan.billingPeriod,
-              })
-            }
-            className={`group mt-auto w-full inline-flex cursor-pointer justify-center items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-200 ${
-              plan.highlighted
-                ? "bg-[#f47b35] text-[#171426] hover:brightness-110 shadow-[0_8px_24px_rgba(244,123,53,0.35)]"
-                : "border border-[#9b8bbf]/35 bg-[#171426]/70 text-[#f5f3f8] hover:border-[#f47b35] hover:text-[#f47b35]"
-            }`}
-          >
-            <span>{plan.cta}</span>
-            <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
-          </button>
-        ) : (
-          <span className="mt-auto w-full inline-flex justify-center items-center px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap border border-white/10 bg-[#171426]/40 text-[#b7b0c5]/60 cursor-not-allowed">
-            {plan.cta}
-          </span>
-        )}
+        <div
+          className="mt-auto"
+          style={
+            plan.demoHref
+              ? {
+                  display: "grid",
+                  gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                  gap: "8px",
+                }
+              : undefined
+          }
+        >
+          {!plan.disabled ? (
+            <button
+              type="button"
+              aria-label={plan.cta}
+              onClick={() =>
+                setSelectedPlan({
+                  name: plan.name,
+                  price: `${plan.newPrice} (QEN NEW YEAR DROP · 10% OFF)`,
+                  billingPeriod: plan.billingPeriod,
+                })
+              }
+              className={`group w-full min-h-[44px] inline-flex cursor-pointer justify-center items-center gap-1.5 rounded-xl font-bold whitespace-nowrap transition-all duration-200 ${
+                plan.demoHref ? "px-2.5 py-2.5 text-xs" : "px-4 py-3 text-sm"
+              } ${
+                plan.highlighted
+                  ? "bg-[#f47b35] text-[#171426] hover:brightness-110 shadow-[0_8px_24px_rgba(244,123,53,0.35)]"
+                  : "border border-[#9b8bbf]/35 bg-[#171426]/70 text-[#f5f3f8] hover:border-[#f47b35] hover:text-[#f47b35]"
+              }`}
+            >
+              <span>{plan.demoHref ? "Get Access" : plan.cta}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+          ) : (
+            <span className="w-full min-h-[44px] inline-flex justify-center items-center px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap border border-white/10 bg-[#171426]/40 text-[#b7b0c5]/60 cursor-not-allowed">
+              {plan.cta}
+            </span>
+          )}
+
+          {plan.demoHref && (
+            <a
+              href={plan.demoHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group w-full min-h-[44px] inline-flex cursor-pointer justify-center items-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition-all duration-200 hover:brightness-110"
+              style={{
+                backgroundColor: "#f47b35",
+                color: "#171426",
+                boxShadow: "0 8px 24px rgba(244, 123, 53, 0.3)",
+              }}
+            >
+              <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Book Demo</span>
+              <ArrowUpRight
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          )}
+        </div>
       </motion.div>
     );
   };
@@ -373,6 +491,30 @@ export default function PricingSection() {
               workflows. Contact our team to discuss access, usage requirements
               and pilot options.
             </p>
+
+            {/* Christmas & New Year Drop Banner */}
+            <div
+              className="mt-6 mx-auto max-w-2xl rounded-2xl border px-4 py-3.5 sm:px-6 backdrop-blur-xl"
+              style={{
+                backgroundColor: "rgba(28, 23, 46, 0.95)",
+                borderColor: "rgba(244, 123, 53, 0.55)",
+                boxShadow: "0 12px 36px rgba(244, 123, 53, 0.18)",
+              }}
+            >
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3.5">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em]"
+                  style={{ backgroundColor: "#f47b35", color: "#171426" }}
+                >
+                  <Gift className="h-3.5 w-3.5" aria-hidden="true" />
+                  Christmas &amp; New Year Offer
+                </span>
+                <span className="text-xs sm:text-sm font-bold text-white">
+                  <span style={{ color: "#ff9e64" }}>QEN NEW YEAR DROP</span> —
+                  Flat 10% OFF Applied Automatically
+                </span>
+              </div>
+            </div>
           </motion.div>
 
           {/* MOBILE VIEW (below 640px) */}
@@ -550,7 +692,26 @@ export default function PricingSection() {
                                     : "text-[#b7b0c5]"
                                 }`}
                               >
-                                {row.values[planIndex]}
+                                {row.feature === "Pricing" ? (
+                                  <div className="flex flex-col">
+                                    <span
+                                      className="text-xs font-medium"
+                                      style={{
+                                        color: "#c4bdd4",
+                                        textDecorationLine: "line-through",
+                                        textDecorationColor: "#f47b35",
+                                        textDecorationThickness: "2px",
+                                      }}
+                                    >
+                                      {plan.price}
+                                    </span>
+                                    <span className="font-extrabold text-white">
+                                      {plan.newPrice}
+                                    </span>
+                                  </div>
+                                ) : (
+                                  row.values[planIndex]
+                                )}
                               </td>
                             ))}
                           </tr>

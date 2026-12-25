@@ -20,7 +20,7 @@ export function buildMetadata({
   description,
   path = "/",
   keywords = [],
-  image = "/logo.WebP",
+  image = "/favicon.png",
   imageAlt,
   type = "website",
   publishedTime,
@@ -32,7 +32,7 @@ export function buildMetadata({
   const url = path.startsWith("http")
     ? path
     : new URL(path, `${siteBase}/`).toString();
-  const isDefaultLogo = image === "/logo.WebP";
+  const isDefaultLogo = image === "/favicon.png";
   const resolvedImage = image.startsWith("http")
     ? image
     : new URL(image, `${siteBase}/`).toString();
@@ -72,7 +72,7 @@ export function buildMetadata({
       images: [
         {
           url: resolvedImage,
-          ...(isDefaultLogo ? { width: 1024, height: 1024 } : {}),
+          ...(isDefaultLogo ? { width: 625, height: 625 } : {}),
           alt: imageAlt ?? `${title} — ${site.shortName}`,
         },
       ],
